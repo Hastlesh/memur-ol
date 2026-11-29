@@ -1,5 +1,5 @@
 {
-"sonGun": "20261128",
+"sonGun": "20261129",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -620,7 +620,16 @@
 "20261128-4-11": "akademik",
 "20261128-4-12": "alım ilanı değil",
 "20261128-4-9": "rekabet-kurumu-baskanligi-rekabet-uzman-yardimciligi-giris-s-ed7c12e7",
-"20261128-4-10": "saglik-bakanligi-teftis-kurulu-baskanligi-mufettis-yardimcil-8b7903d7"
+"20261128-4-10": "saglik-bakanligi-teftis-kurulu-baskanligi-mufettis-yardimcil-8b7903d7",
+"20261129-4-1": "alım ilanı değil",
+"20261129-4-2": "alım ilanı değil",
+"20261129-4-3": "alım ilanı değil",
+"20261129-4-9": "akademik",
+"20261129-4-10": "alım ilanı değil",
+"20261129-4-4": "hakimler-ve-savcilar-kurulu-personel-alim-ilani-446eb608",
+"20261129-4-6": "istanbul-buyuksehir-belediye-baskanligi-istanbul-su-ve-kanal-26556cbf",
+"20261129-4-7": "bursa-buyuksehir-belediye-baskanligi-ilk-defa-atanmak-uzere--943dc6c0",
+"20261129-4-8": "karaman-ili-basyayla-belediye-baskanligi-ilk-defa-atanmak-uz-17611f48"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1078,6 +1087,38 @@
 "kurum": "Sağlık Bakanlığı Teftiş Kurulu Başkanlığı: MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAVI İLANI",
 "son": "2027-01-01",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261128-4-10.pdf"
+},
+"hakimler-ve-savcilar-kurulu-personel-alim-ilani-446eb608": {
+"ad": "20261129-4-4",
+"gun": "20261129",
+"anahtar": "hakimler ve savcilar kurulu",
+"kurum": "Hakimler ve Savcılar Kurulu: PERSONEL ALIM İLANI",
+"son": "2026-12-19",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-4.pdf"
+},
+"istanbul-buyuksehir-belediye-baskanligi-istanbul-su-ve-kanal-26556cbf": {
+"ad": "20261129-4-6",
+"gun": "20261129",
+"anahtar": "istanbul buyuksehir belediye baskanligi istanbul su ve kanalizasyon idaresi genel",
+"kurum": "İstanbul Büyükşehir Belediye Başkanlığı İstanbul Su ve Kanalizasyon İdaresi Genel: MÜFETTİŞ YARDIMCISI GİRİŞ SINAVI İLANI",
+"son": "2026-12-14",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-6.pdf"
+},
+"bursa-buyuksehir-belediye-baskanligi-ilk-defa-atanmak-uzere--943dc6c0": {
+"ad": "20261129-4-7",
+"gun": "20261129",
+"anahtar": "bursa buyuksehir belediye baskanligi",
+"kurum": "Bursa Büyükşehir Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI",
+"son": "2027-01-09",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-7.pdf"
+},
+"karaman-ili-basyayla-belediye-baskanligi-ilk-defa-atanmak-uz-17611f48": {
+"ad": "20261129-4-8",
+"gun": "20261129",
+"anahtar": "karaman ili basyayla belediye baskanligi",
+"kurum": "Karaman İli Başyayla Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2027-01-09",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-8.pdf"
 }
 },
 "notlar": [
