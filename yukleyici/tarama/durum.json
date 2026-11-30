@@ -1,5 +1,5 @@
 {
-"sonGun": "20261129",
+"sonGun": "20261130",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -629,7 +629,20 @@
 "20261129-4-4": "hakimler-ve-savcilar-kurulu-personel-alim-ilani-446eb608",
 "20261129-4-6": "istanbul-buyuksehir-belediye-baskanligi-istanbul-su-ve-kanal-26556cbf",
 "20261129-4-7": "bursa-buyuksehir-belediye-baskanligi-ilk-defa-atanmak-uzere--943dc6c0",
-"20261129-4-8": "karaman-ili-basyayla-belediye-baskanligi-ilk-defa-atanmak-uz-17611f48"
+"20261129-4-8": "karaman-ili-basyayla-belediye-baskanligi-ilk-defa-atanmak-uz-17611f48",
+"20261130-4-1": "akademik",
+"20261130-4-2": "iptal",
+"20261130-4-3": "akademik",
+"20261130-4-4": "akademik",
+"20261130-4-7": "akademik",
+"20261130-4-8": "akademik",
+"20261130-4-9": "akademik",
+"20261130-4-10": "akademik",
+"20261130-4-11": "akademik",
+"20261130-4-12": "akademik",
+"20261130-4-13": "akademik",
+"20261130-4-5": "turk-alman-universitesi-rektorlugu-sozlesmeli-bilisim-person-24f729af",
+"20261130-4-6": "bandirma-onyedi-eylul-universitesi-rektorlugu-4-b-sozlesmeli-c19cd7f1"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -984,14 +997,6 @@
 "son": "2026-12-23",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261124-4-6.pdf"
 },
-"kariyer-kapisi-7cc8cb95-4799-4879-a104-8362bf62ca4d": {
-"ad": "kk-7cc8cb95-4799-4879-a104-8362bf62ca4d",
-"gun": "20261124",
-"anahtar": "turk alman universitesi rektorlugu",
-"kurum": "TÜRK-ALMAN ÜNİVERSİTESİ REKTÖRLÜĞÜ: SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 30.11.2026",
-"son": null,
-"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=7cc8cb95-4799-4879-a104-8362bf62ca4d"
-},
 "afyonkarahisar-ili-ozburun-belediye-baskanligi-surekli-isci--7ffe29f3": {
 "ad": "20261126-4-11",
 "gun": "20261126",
@@ -1119,6 +1124,22 @@
 "kurum": "Karaman İli Başyayla Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
 "son": "2027-01-09",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-8.pdf"
+},
+"turk-alman-universitesi-rektorlugu-sozlesmeli-bilisim-person-24f729af": {
+"ad": "20261130-4-5",
+"gun": "20261130",
+"anahtar": "turk alman universitesi rektorlugu",
+"kurum": "Türk-Alman Üniversitesi Rektörlüğü: SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI",
+"son": "2026-12-15",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-5.pdf"
+},
+"bandirma-onyedi-eylul-universitesi-rektorlugu-4-b-sozlesmeli-c19cd7f1": {
+"ad": "20261130-4-6",
+"gun": "20261130",
+"anahtar": "bandirma onyedi eylul universitesi rektorlugu",
+"kurum": "Bandırma Onyedi Eylül Üniversitesi Rektörlüğü: 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)",
+"son": "2026-12-15",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-6.pdf"
 }
 },
 "notlar": [
@@ -1523,6 +1544,12 @@
 "tarihler": [
 "20260918"
 ]
+},
+{
+"tur": "iptal",
+"ad": "20261130-4-2",
+"anahtar": "konya teknik universitesi rektorlugu",
+"tarihler": []
 }
 ]
 }
