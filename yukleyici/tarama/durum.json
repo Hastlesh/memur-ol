@@ -1,5 +1,5 @@
 {
-"sonGun": "20261130",
+"sonGun": "20261201",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -642,7 +642,18 @@
 "20261130-4-12": "akademik",
 "20261130-4-13": "akademik",
 "20261130-4-5": "turk-alman-universitesi-rektorlugu-sozlesmeli-bilisim-person-24f729af",
-"20261130-4-6": "bandirma-onyedi-eylul-universitesi-rektorlugu-4-b-sozlesmeli-c19cd7f1"
+"20261130-4-6": "bandirma-onyedi-eylul-universitesi-rektorlugu-4-b-sozlesmeli-c19cd7f1",
+"20261201-4-1": "alım ilanı değil",
+"20261201-4-2": "alım ilanı değil",
+"20261201-4-3": "alım ilanı değil",
+"20261201-4-4": "alım ilanı değil",
+"20261201-4-5": "alım ilanı değil",
+"20261201-4-6": "alım ilanı değil",
+"20261201-4-7": "akademik",
+"20261201-4-8": "akademik",
+"20261201-4-11": "akademik",
+"20261201-4-9": "gelir-idaresi-baskanligi-devlet-gelir-uzman-yardimciligi-gir-22210c4c",
+"20261201-4-10": "turkiye-bilimler-akademisi-baskanligi-2026-yili-tuba-uzmani--ce9ca43f"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1140,6 +1151,22 @@
 "kurum": "Bandırma Onyedi Eylül Üniversitesi Rektörlüğü: 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)",
 "son": "2026-12-15",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-6.pdf"
+},
+"gelir-idaresi-baskanligi-devlet-gelir-uzman-yardimciligi-gir-22210c4c": {
+"ad": "20261201-4-9",
+"gun": "20261201",
+"anahtar": "gelir idaresi baskanligi",
+"kurum": "Gelir İdaresi Başkanlığı: DEVLET GELİR UZMAN YARDIMCILIĞI GİRİŞ SINAVI İLANI I- SINAVA İLİŞKİN BİLGİLER",
+"son": "2027-01-21",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261201-4-9.pdf"
+},
+"turkiye-bilimler-akademisi-baskanligi-2026-yili-tuba-uzmani--ce9ca43f": {
+"ad": "20261201-4-10",
+"gun": "20261201",
+"anahtar": "turkiye bilimler akademisi baskanligi",
+"kurum": "Türkiye Bilimler Akademisi Başkanlığı: 2026 YILI TÜBA UZMANI ALIM İLANI",
+"son": "2026-12-15",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261201-4-10.pdf"
 }
 },
 "notlar": [
