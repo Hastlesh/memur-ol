@@ -1,5 +1,5 @@
 {
-"sonGun": "20261201",
+"sonGun": "20261202",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -654,7 +654,26 @@
 "20261201-4-11": "akademik",
 "20261201-4-9": "gelir-idaresi-baskanligi-devlet-gelir-uzman-yardimciligi-gir-22210c4c",
 "20261201-4-10": "turkiye-bilimler-akademisi-baskanligi-2026-yili-tuba-uzmani--ce9ca43f",
-"20261201-4-12": "alım ilanı değil"
+"20261201-4-12": "alım ilanı değil",
+"20261202-4-1": "iptal",
+"20261202-4-2": "iptal",
+"20261202-4-3": "iptal",
+"20261202-4-4": "alım ilanı değil",
+"20261202-4-5": "alım ilanı değil",
+"20261202-4-6": "alım ilanı değil",
+"20261202-4-7": "alım ilanı değil",
+"20261202-4-8": "alım ilanı değil",
+"20261202-4-9": "alım ilanı değil",
+"20261202-4-10": "alım ilanı değil",
+"20261202-4-11": "alım ilanı değil",
+"20261202-4-12": "alım ilanı değil",
+"20261202-4-14": "alım ilanı değil",
+"20261202-4-15": "alım ilanı değil",
+"20261202-4-17": "akademik",
+"20261202-4-18": "akademik",
+"20261202-4-19": "akademik",
+"20261202-4-20": "alım ilanı değil",
+"20261202-4-16": "yurtdisi-turkler-ve-akraba-topluluklar-baskanligi-alan-uzman-fdfe91e6"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1160,6 +1179,14 @@
 "kurum": "Türkiye Bilimler Akademisi Başkanlığı: 2026 YILI TÜBA UZMANI ALIM İLANI",
 "son": "2026-12-15",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261201-4-10.pdf"
+},
+"yurtdisi-turkler-ve-akraba-topluluklar-baskanligi-alan-uzman-fdfe91e6": {
+"ad": "20261202-4-16",
+"gun": "20261202",
+"anahtar": "yurtdisi turkler ve akraba topluluklar baskanligi",
+"kurum": "Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı: ALAN UZMANI ALIM İLANI I. GENEL BİLGİLER",
+"son": "2026-12-25",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261202-4-16.pdf"
 }
 },
 "notlar": [
@@ -1570,6 +1597,31 @@
 "ad": "20261130-4-2",
 "anahtar": "konya teknik universitesi rektorlugu",
 "tarihler": []
+},
+{
+"tur": "iptal",
+"ad": "20261202-4-1",
+"anahtar": "acibadem mehmet ali aydinlar universitesi rektorlugu",
+"tarihler": [
+"20261112"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261202-4-2",
+"anahtar": "necmettin erbakan universitesi rektorlugu",
+"tarihler": [
+"20261105"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261202-4-3",
+"anahtar": "nigde omer halisdemir universitesi rektorlugu",
+"tarihler": [
+"20260918",
+"20261128"
+]
 }
 ]
 }
