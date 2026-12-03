@@ -31,7 +31,7 @@ fun AnaEkran(d: UygulamaDurum) {
             // Şerit reklam: yalnız liste ekranlarında, alt menünün hemen üstünde (bilgi girişi ve ilan ayrıntısında yok)
             if (d.profil != null) ReklamSeridi()
             NavigationBar {
-                listOf(Triple("İlanlar", Icons.AutoMirrored.Rounded.ListAlt, 0), Triple("Sana uygun", Icons.Rounded.TaskAlt, 1), Triple("Profil", Icons.Rounded.Person, 2)).forEach { (ad, ik, i) ->
+                listOf(Triple("İlanlar", Icons.AutoMirrored.Rounded.ListAlt, 0), Triple("Sana uygun", Icons.Rounded.TaskAlt, 1), Triple("Rehber", Icons.Rounded.MenuBook, 3), Triple("Profil", Icons.Rounded.Person, 2)).forEach { (ad, ik, i) ->
                     NavigationBarItem(d.sekme == i, { d.sekme = i }, { Icon(ik, null) }, label = { Text(ad) })
                 }
             }
@@ -44,6 +44,8 @@ fun AnaEkran(d: UygulamaDurum) {
                 color = LocalDurum.current.bak, fontSize = 13.sp)
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 when {
+                    // Rehber her zaman açılır (ilan/motor yüklenmese, çevrimdışı olsa bile hep dolu içerik)
+                    d.sekme == 3 -> RehberSekmesi(d)
                     d.sonuc == null && d.hata != null -> Column(Modifier.padding(24.dp).statusBarsPadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Baslik("Bir sorun var"); Soluk(d.hata!!); Button(onClick = { d.yenileBaslat() }) { Text("Yeniden dene") }
                     }

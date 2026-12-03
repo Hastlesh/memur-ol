@@ -6,6 +6,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.TaskAlt
 import androidx.compose.material3.*
@@ -34,6 +35,10 @@ fun KarsilamaEkrani(d: UygulamaDurum) {
         Spacer(Modifier.height(8.dp))
         Button(onClick = { d.sihirbazAc(0) }, Modifier.fillMaxWidth().height(56.dp)) {
             Text("Başla", fontWeight = FontWeight.Bold); Spacer(Modifier.width(8.dp)); Icon(Icons.Rounded.ArrowForward, null)
+        }
+        // Bilgi girmeden içeriğe göz atma: KPSS / atama / terimler rehberi
+        OutlinedButton(onClick = { d.sekme = 3; d.git(Ekran.Ana) }, Modifier.fillMaxWidth().height(52.dp)) {
+            Icon(Icons.Rounded.MenuBook, null); Spacer(Modifier.width(8.dp)); Text("Önce rehbere göz at")
         }
         Soluk(RESMI_DEGIL)
     }

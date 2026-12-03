@@ -23,6 +23,7 @@ fun App(d: UygulamaDurum) {
                 is Ekran.Sihirbaz -> SihirbazEkrani(d, e.adim)
                 Ekran.Ana -> AnaEkran(d)
                 is Ekran.IlanAyrinti -> AyrintiEkrani(d, e.ilanId, e.pozAnahtar)
+                is Ekran.RehberYazi -> RehberYaziEkrani(d, e.id)
             }
             if (!d.istatistikSoruldu) IstatistikIzni(d)
         }

@@ -37,6 +37,8 @@ sealed interface Ekran {
     data object Ana : Ekran
     /** disaridan: bildirim/kısayoldan açıldı (dönüşte tam ekran reklam gösterilmez) */
     data class IlanAyrinti(val ilanId: String, val pozAnahtar: String? = null, val disaridan: Boolean = false) : Ekran
+    /** Rehber yazısı (tam ekran, geri tuşlu) */
+    data class RehberYazi(val id: String) : Ekran
 }
 
 /** Uygulamanın tüm durumu. Ekranlar yalnız bunu okur; değişiklik buradaki fonksiyonlarla yapılır. */
