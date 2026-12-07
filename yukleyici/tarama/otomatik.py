@@ -263,7 +263,9 @@ for f in glob.glob(os.path.join(Y, 'kayitlar', '*.json')):
         else: bizim.append(sade(k.get('ad', '') + ' ' + k.get('metin', '')))
     except Exception: pass
 kelime = lambda kurum: [w for w in kurum.split() if len(w) > 2 and w not in ('ili', 'baskanligi', 'baskanlik', 'mudurlugu', 'genel', 've', 'rektorlugu', 'universitesi')]
-GENEL = {'alacak', 'personel', 'ilani', 'alimi', 'temin', 'temini', 'edilecektir', 'sozlesmeli', 'yili', 'giris', 'sinavi', 'alim', 'duyurusu', 'basvuru'}
+GENEL = {'alacak', 'personel', 'ilani', 'alimi', 'temin', 'temini', 'edilecektir', 'sozlesmeli', 'yili', 'giris', 'sinavi', 'alim', 'duyurusu', 'basvuru',
+         # Kariyer Kapısı başlıklarındaki "(5 ARALIK 2026)" gibi tarih ekleri konu sayılmaz (yoksa tam ilan bulunamaz, duyuru ikinci kez eklenir)
+         'ocak', 'subat', 'nisan', 'mayis', 'haziran', 'temmuz', 'agustos', 'eylul', 'kasim', 'aralik'}
 def bizdeVar(kurum, baslik, liste):
     K_ = kelime(sade(kurum))
     konu = [w for w in sade(baslik).split() if len(w) > 4 and w not in GENEL and not w.isdigit() and w not in K_]
