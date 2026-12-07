@@ -230,7 +230,15 @@ for id_, x in list(durum['yuklu'].items()):
         elif n['tur'] == 'iptal': bak.append({**x, 'id': id_, 'neden': 'kurumun tarihsiz iptal ilanı geldi: ' + n['ad']})
         elif v == 'evet':
             a = {'ad': x['ad'], 'gun': x['gun'], 'url': x['url'], 'anahtar': x['anahtar'], 'ocr': os.path.exists(os.path.join(IS, 'ocr', x['ad'] + '_25.txt'))}
-            a['metin'] = open(os.path.join(IS, 'ocr', x['ad'] + '_25.txt'), encoding='utf-8').read() if a['ocr'] else '\n'.join(p.get_text() for p in pymupdf.open(f"{IS}/pdf/{x['ad']}.pdf"))
+            try:
+                if a['ocr']: a['metin'] = open(os.path.join(IS, 'ocr', x['ad'] + '_25.txt'), encoding='utf-8').read()
+                else:
+                    # Eski ilanın PDF'i bu makinede olmayabilir (bulutta her koşu temiz başlar) → yeniden indir
+                    f = f"{IS}/pdf/{x['ad']}.pdf"
+                    if not os.path.exists(f): getir(x['url'], f)
+                    a['metin'] = '\n'.join(p.get_text() for p in pymupdf.open(f))
+            except Exception as e:
+                bak.append({**x, 'id': id_, 'neden': 'düzeltme geldi ama eski ilan açılamadı: ' + str(e)[:60]}); continue
             r = yukle(a, [n['ad']])
             if 'neden' in r: bak.append(r); continue
             r['duzeltme'] = [n['ad']]; hazir.append(r); kaldir.append({'id': id_, **x, 'neden': 'düzeltme ile yeniden yüklendi (' + n['ad'] + ')'})

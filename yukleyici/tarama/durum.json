@@ -1,5 +1,5 @@
 {
-"sonGun": "20261202",
+"sonGun": "20261207",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -673,7 +673,81 @@
 "20261202-4-18": "akademik",
 "20261202-4-19": "akademik",
 "20261202-4-20": "alım ilanı değil",
-"20261202-4-16": "yurtdisi-turkler-ve-akraba-topluluklar-baskanligi-alan-uzman-fdfe91e6"
+"20261202-4-16": "yurtdisi-turkler-ve-akraba-topluluklar-baskanligi-alan-uzman-fdfe91e6",
+"20261203-4-1": "iptal",
+"20261203-4-2": "alım ilanı değil",
+"20261203-4-3": "alım ilanı değil",
+"20261203-4-4": "alım ilanı değil",
+"20261203-4-5": "alım ilanı değil",
+"20261203-4-6": "alım ilanı değil",
+"20261203-4-7": "alım ilanı değil",
+"20261203-4-9": "iptal",
+"20261203-4-10": "duzeltme",
+"20261203-4-11": "akademik",
+"20261203-4-12": "akademik",
+"20261203-4-13": "akademik",
+"20261203-4-15": "akademik",
+"20261203-4-16": "akademik",
+"20261203-4-17": "akademik",
+"20261203-4-18": "akademik",
+"20261203-4-19": "akademik",
+"20261203-4-20": "alım ilanı değil",
+"20261204-4-1": "alım ilanı değil",
+"20261204-4-2": "alım ilanı değil",
+"20261204-4-3": "alım ilanı değil",
+"20261204-4-4": "alım ilanı değil",
+"20261204-4-5": "alım ilanı değil",
+"20261204-4-6": "alım ilanı değil",
+"20261204-4-7": "alım ilanı değil",
+"20261204-4-8": "alım ilanı değil",
+"20261204-4-9": "alım ilanı değil",
+"20261204-4-10": "alım ilanı değil",
+"20261204-4-11": "alım ilanı değil",
+"20261204-4-12": "alım ilanı değil",
+"20261204-4-13": "akademik",
+"20261204-4-14": "alım ilanı değil",
+"20261204-4-15": "alım ilanı değil",
+"20261204-4-18": "akademik",
+"20261204-4-19": "akademik",
+"20261204-4-21": "akademik",
+"20261204-4-22": "akademik",
+"20261204-4-23": "akademik",
+"20261204-4-24": "akademik",
+"20261204-4-25": "akademik",
+"20261204-4-26": "alım ilanı değil",
+"20261204-4-27": "alım ilanı değil",
+"20261205-4-1": "alım ilanı değil",
+"20261205-4-2": "alım ilanı değil",
+"20261205-4-3": "alım ilanı değil",
+"20261205-4-4": "alım ilanı değil",
+"20261205-4-5": "alım ilanı değil",
+"20261205-4-6": "alım ilanı değil",
+"20261205-4-7": "alım ilanı değil",
+"20261205-4-8": "alım ilanı değil",
+"20261205-4-9": "alım ilanı değil",
+"20261205-4-10": "alım ilanı değil",
+"20261205-4-10-1": "iptal",
+"20261205-4-11": "alım ilanı değil",
+"20261205-4-12": "duzeltme",
+"20261205-4-13": "alım ilanı değil",
+"20261205-4-17": "alım ilanı değil",
+"20261206-4-1": "akademik",
+"20261206-4-2": "alım ilanı değil",
+"20261206-4-3": "akademik",
+"20261206-4-4": "alım ilanı değil",
+"20261207-4-3": "akademik",
+"20261207-4-4": "akademik",
+"20261207-4-5": "akademik",
+"20261207-4-6": "akademik",
+"20261207-4-7": "alım ilanı değil",
+"20261129-4-5": "gelir-idaresi-baskanligi-sozlesmeli-avukat-giris-sinavi-ilan-398197ff",
+"20261203-4-8": "karayollari-genel-mudurlugu-sozlesmeli-personel-alim-ilani-a-af528c21",
+"20261203-4-14": "kirsehir-ili-mucur-belediye-baskanligi-ilk-defa-atanmak-uzer-788a6134",
+"20261204-4-20": "selcuk-universitesi-rektorlugu-sozlesmeli-4-b-personel-alim--c144efc0",
+"20261205-4-14": "ankara-kalkinma-ajansi-personel-alim-ilani-8de2838f",
+"20261205-4-15": "bolu-ili-gerede-belediye-baskanligi-ilk-defa-atanmak-uzere-z-cd66baa6",
+"20261207-4-1": "karayollari-genel-mudurlugu-mufettis-yardimciligi-giris-sina-4f5b7e5e",
+"20261207-4-2": "tarim-ve-orman-bakanligi-yarisma-sinav-ilani-46a232a3"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -843,14 +917,6 @@
 "kurum": "İzmir Büyükşehir Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI",
 "son": null,
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261025-4-5.pdf"
-},
-"izmir-ili-bergama-belediye-baskanligi-ilk-defa-atanmak-uzere-13ffe685": {
-"ad": "20261027-4-10",
-"gun": "20261027",
-"anahtar": "izmir ili bergama belediye baskanligi",
-"kurum": "İzmir İli Bergama Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
-"son": null,
-"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261027-4-10.pdf"
 },
 "izmir-ili-karabaglar-belediye-baskanligi-ilk-defa-atanmak-uz-8ab91689": {
 "ad": "20261018-4-3",
@@ -1084,14 +1150,6 @@
 "son": null,
 "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=26bdd65d-ebb3-4070-b9d4-2b8e46fa4fa4"
 },
-"kariyer-kapisi-d6665f54-0008-46c3-b9c5-a8eb809e7c42": {
-"ad": "kk-d6665f54-0008-46c3-b9c5-a8eb809e7c42",
-"gun": "20261127",
-"anahtar": "gelir idaresi baskanligi",
-"kurum": "GELİR İDARESİ BAŞKANLIĞI: Sözleşmeli Avukat",
-"son": null,
-"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=d6665f54-0008-46c3-b9c5-a8eb809e7c42"
-},
 "kariyer-kapisi-fbe6dbe7-e178-4680-8509-e91d11d9e505": {
 "ad": "kk-fbe6dbe7-e178-4680-8509-e91d11d9e505",
 "gun": "20261127",
@@ -1187,6 +1245,110 @@
 "kurum": "Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı: ALAN UZMANI ALIM İLANI I. GENEL BİLGİLER",
 "son": "2026-12-25",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261202-4-16.pdf"
+},
+"gelir-idaresi-baskanligi-sozlesmeli-avukat-giris-sinavi-ilan-398197ff": {
+"ad": "20261129-4-5",
+"gun": "20261129",
+"anahtar": "gelir idaresi baskanligi",
+"kurum": "Gelir İdaresi Başkanlığı: SÖZLEŞMELİ AVUKAT GİRİŞ SINAVI İLANI",
+"son": "2026-12-09",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-5.pdf"
+},
+"karayollari-genel-mudurlugu-sozlesmeli-personel-alim-ilani-a-af528c21": {
+"ad": "20261203-4-8",
+"gun": "20261203",
+"anahtar": "karayollari genel mudurlugu",
+"kurum": "Karayolları Genel Müdürlüğü: SÖZLEŞMELİ PERSONEL ALIM İLANI AÇIKLAMA",
+"son": "2026-12-17",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-8.pdf"
+},
+"kirsehir-ili-mucur-belediye-baskanligi-ilk-defa-atanmak-uzer-788a6134": {
+"ad": "20261203-4-14",
+"gun": "20261203",
+"anahtar": "kirsehir ili mucur belediye baskanligi",
+"kurum": "Kırşehir İli Mucur Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+"son": "2027-01-20",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-14.pdf"
+},
+"selcuk-universitesi-rektorlugu-sozlesmeli-4-b-personel-alim--c144efc0": {
+"ad": "20261204-4-20",
+"gun": "20261204",
+"anahtar": "selcuk universitesi rektorlugu",
+"kurum": "Selçuk Üniversitesi Rektörlüğü: SÖZLEŞMELİ (4/B) PERSONEL ALIM İLANI",
+"son": "2026-12-21",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4-20.pdf"
+},
+"ankara-kalkinma-ajansi-personel-alim-ilani-8de2838f": {
+"ad": "20261205-4-14",
+"gun": "20261205",
+"anahtar": "ankara kalkinma ajansi",
+"kurum": "Ankara Kalkınma Ajansı: PERSONEL ALIM İLANI",
+"son": "2027-01-11",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261205-4-14.pdf"
+},
+"bolu-ili-gerede-belediye-baskanligi-ilk-defa-atanmak-uzere-z-cd66baa6": {
+"ad": "20261205-4-15",
+"gun": "20261205",
+"anahtar": "bolu ili gerede belediye baskanligi",
+"kurum": "Bolu İli Gerede Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI",
+"son": "2027-01-08",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261205-4-15.pdf"
+},
+"karayollari-genel-mudurlugu-mufettis-yardimciligi-giris-sina-4f5b7e5e": {
+"ad": "20261207-4-1",
+"gun": "20261207",
+"anahtar": "karayollari genel mudurlugu",
+"kurum": "Karayolları Genel Müdürlüğü: MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAVI İLANI",
+"son": "2026-12-18",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4-1.pdf"
+},
+"tarim-ve-orman-bakanligi-yarisma-sinav-ilani-46a232a3": {
+"ad": "20261207-4-2",
+"gun": "20261207",
+"anahtar": "tarim ve orman bakanligi",
+"kurum": "Tarım ve Orman Bakanlığı: YARIŞMA SINAV İLANI",
+"son": "2026-12-31",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4-2.pdf"
+},
+"izmir-ili-bergama-belediye-baskanligi-ilk-defa-atanmak-uzere-c94e091b": {
+"ad": "20261027-4-10",
+"gun": "20261027",
+"anahtar": "izmir ili bergama belediye baskanligi",
+"kurum": "İzmir İli Bergama Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+"son": "2026-12-11",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261027-4-10.pdf"
+},
+"kariyer-kapisi-5f3773b0-4c3d-403d-9194-f5878d185959": {
+"ad": "kk-5f3773b0-4c3d-403d-9194-f5878d185959",
+"gun": "20261207",
+"anahtar": "tarim ve orman bakanligi",
+"kurum": "TARIM VE ORMAN BAKANLIĞI: DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ- SÖZLEŞMELİ PERSONEL ALIMI İLANI",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=5f3773b0-4c3d-403d-9194-f5878d185959"
+},
+"kariyer-kapisi-9e1c1ab0-0c95-417a-989a-6a18168c1f8a": {
+"ad": "kk-9e1c1ab0-0c95-417a-989a-6a18168c1f8a",
+"gun": "20261207",
+"anahtar": "emniyet genel mudurlugu",
+"kurum": "EMNİYET GENEL MÜDÜRLÜĞÜ: SÖZLEŞMELİ PİLOT (UÇAK) ALIM İLANI",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=9e1c1ab0-0c95-417a-989a-6a18168c1f8a"
+},
+"istanbul-universitesi-cerrahpasa-rektorlugu-sozlesmeli-perso-66786240": {
+"ad": "20261205-4-16",
+"gun": "20261205",
+"anahtar": "istanbul universitesi cerrahpasa rektorlugu",
+"kurum": "İstanbul Üniversitesi-Cerrahpaşa Rektörlüğü: SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2026-12-22",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261205-4-16.pdf"
+},
+"kuzey-anadolu-kalkinma-ajansi-personel-alim-ilani-028077f2": {
+"ad": "20261204-4-17",
+"gun": "20261204",
+"anahtar": "kuzey anadolu kalkinma ajansi",
+"kurum": "Kuzey Anadolu Kalkınma Ajansı: PERSONEL ALIM İLANI",
+"son": "2027-01-14",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4-17.pdf"
 }
 },
 "notlar": [
@@ -1621,6 +1783,48 @@
 "tarihler": [
 "20260918",
 "20261128"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261203-4-1",
+"anahtar": "bartin universitesi rektorlugu",
+"tarihler": []
+},
+{
+"tur": "iptal",
+"ad": "20261203-4-9",
+"anahtar": "ankara universitesi rektorlugu",
+"tarihler": [
+"20260928"
+]
+},
+{
+"tur": "duzeltme",
+"ad": "20261203-4-10",
+"anahtar": "izmir ili bergama belediye baskanligi",
+"tarihler": [
+"20261027"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261205-4-10-1",
+"anahtar": "cevre sehircilik ve iklim degisikligi bakanligi yapi isleri genel mudurlugu",
+"tarihler": [
+"20260413",
+"20260418",
+"20261104",
+"20261201"
+]
+},
+{
+"tur": "duzeltme",
+"ad": "20261205-4-12",
+"anahtar": "kirsehir ili mucur belediye baskanligi",
+"tarihler": [
+"20261203",
+"20270218"
 ]
 }
 ]
