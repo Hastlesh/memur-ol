@@ -747,7 +747,9 @@
 "20261205-4-14": "ankara-kalkinma-ajansi-personel-alim-ilani-8de2838f",
 "20261205-4-15": "bolu-ili-gerede-belediye-baskanligi-ilk-defa-atanmak-uzere-z-cd66baa6",
 "20261207-4-1": "karayollari-genel-mudurlugu-mufettis-yardimciligi-giris-sina-4f5b7e5e",
-"20261207-4-2": "tarim-ve-orman-bakanligi-yarisma-sinav-ilani-46a232a3"
+"20261207-4-2": "tarim-ve-orman-bakanligi-yarisma-sinav-ilani-46a232a3",
+"20261204-4-17": "kuzey-anadolu-kalkinma-ajansi-personel-alim-ilani-028077f2",
+"20261205-4-16": "istanbul-universitesi-cerrahpasa-rektorlugu-sozlesmeli-perso-66786240"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1134,30 +1136,6 @@
 "son": "2026-12-15",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261127-4-11.pdf"
 },
-"kariyer-kapisi-01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd": {
-"ad": "kk-01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd",
-"gun": "20261127",
-"anahtar": "gelir idaresi baskanligi",
-"kurum": "GELİR İDARESİ BAŞKANLIĞI: SÖZLEŞMELİ DESTEK PERSONELİ (HİZMETLİ)",
-"son": null,
-"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd"
-},
-"kariyer-kapisi-26bdd65d-ebb3-4070-b9d4-2b8e46fa4fa4": {
-"ad": "kk-26bdd65d-ebb3-4070-b9d4-2b8e46fa4fa4",
-"gun": "20261127",
-"anahtar": "gelir idaresi baskanligi",
-"kurum": "GELİR İDARESİ BAŞKANLIĞI: SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) GİRİŞ SINAVI",
-"son": null,
-"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=26bdd65d-ebb3-4070-b9d4-2b8e46fa4fa4"
-},
-"kariyer-kapisi-fbe6dbe7-e178-4680-8509-e91d11d9e505": {
-"ad": "kk-fbe6dbe7-e178-4680-8509-e91d11d9e505",
-"gun": "20261127",
-"anahtar": "gelir idaresi baskanligi",
-"kurum": "GELİR İDARESİ BAŞKANLIĞI: SÖZLEŞMELİ TEKNİKER GİRİŞ SINAVI",
-"son": null,
-"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505"
-},
 "rekabet-kurumu-baskanligi-rekabet-uzman-yardimciligi-giris-s-ed7c12e7": {
 "ad": "20261128-4-9",
 "gun": "20261128",
@@ -1349,6 +1327,14 @@
 "kurum": "Kuzey Anadolu Kalkınma Ajansı: PERSONEL ALIM İLANI",
 "son": "2027-01-14",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4-17.pdf"
+},
+"kariyer-kapisi-30316ddf-e3f1-47a3-8bed-5b994ccd26f4": {
+"ad": "kk-30316ddf-e3f1-47a3-8bed-5b994ccd26f4",
+"gun": "20261207",
+"anahtar": "istanbul universitesi cerrahpasa rektorlugu",
+"kurum": "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA REKTÖRLÜĞÜ: SÖZLEŞMELİ PERSONEL ALIM İLANI (5 ARALIK 2026)",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=30316ddf-e3f1-47a3-8bed-5b994ccd26f4"
 }
 },
 "notlar": [
