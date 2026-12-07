@@ -259,7 +259,8 @@ for f in glob.glob(os.path.join(Y, 'kayitlar', '*.json')):
     try:
         k = json.loads(json.load(open(f, encoding='utf-8'))['json'])
         if k['id'] not in durum['yuklu']: continue
-        if k.get('duyuru'): duyurular[k['id']] = (sade(k.get('ad', '')), k.get('guid'), *(k.get('ad', '').split(':', 1) + [''])[:2])
+        # Kariyer Kapısı duyurusu (guid'li) beslemeden düşünce kalkar; SBB listesinden elle eklenen duyuru (guid yok) son gününe kadar kalır
+        if k.get('duyuru') and k.get('guid'): duyurular[k['id']] =(sade(k.get('ad', '')), k.get('guid'), *(k.get('ad', '').split(':', 1) + [''])[:2])
         else: bizim.append(sade(k.get('ad', '') + ' ' + k.get('metin', '')))
     except Exception: pass
 kelime = lambda kurum: [w for w in kurum.split() if len(w) > 2 and w not in ('ili', 'baskanligi', 'baskanlik', 'mudurlugu', 'genel', 've', 'rektorlugu', 'universitesi')]
