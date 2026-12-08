@@ -1,5 +1,5 @@
 {
-"sonGun": "20261207",
+"sonGun": "20261208",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -749,7 +749,23 @@
 "20261207-4-1": "karayollari-genel-mudurlugu-mufettis-yardimciligi-giris-sina-4f5b7e5e",
 "20261207-4-2": "tarim-ve-orman-bakanligi-yarisma-sinav-ilani-46a232a3",
 "20261204-4-17": "kuzey-anadolu-kalkinma-ajansi-personel-alim-ilani-028077f2",
-"20261205-4-16": "istanbul-universitesi-cerrahpasa-rektorlugu-sozlesmeli-perso-66786240"
+"20261205-4-16": "istanbul-universitesi-cerrahpasa-rektorlugu-sozlesmeli-perso-66786240",
+"20261208-4-1": "alım ilanı değil",
+"20261208-4-2": "alım ilanı değil",
+"20261208-4-3": "alım ilanı değil",
+"20261208-4-4": "alım ilanı değil",
+"20261208-4-5": "alım ilanı değil",
+"20261208-4-6": "iptal",
+"20261208-4-7": "alım ilanı değil",
+"20261208-4-8": "alım ilanı değil",
+"20261208-4-10": "akademik",
+"20261208-4-11": "akademik",
+"20261208-4-14": "iptal",
+"20261208-4-16": "akademik",
+"20261208-4-17": "akademik",
+"20261208-4-18": "alım ilanı değil",
+"20261208-4-9": "alanya-alaaddin-keykubat-universitesi-rektorlugu-sozlesmeli--0a2f35a6",
+"20261208-4-12": "kultur-ve-turizm-bakanligi-6-sozlesmeli-restorator-alim-ilan-8bd3f92a"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1367,6 +1383,22 @@
 "kurum": "Eti Maden İşletmeleri Genel Müdürlüğü: 7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ SÜREKLİ İŞÇİ ALIMI",
 "son": "2026-12-11",
 "url": "https://kamuilan.sbb.gov.tr/"
+},
+"alanya-alaaddin-keykubat-universitesi-rektorlugu-sozlesmeli--0a2f35a6": {
+"ad": "20261208-4-9",
+"gun": "20261208",
+"anahtar": "alanya alaaddin keykubat universitesi rektorlugu",
+"kurum": "Alanya Alaaddin Keykubat Üniversitesi Rektörlüğü: SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2026-12-22",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-9.pdf"
+},
+"kultur-ve-turizm-bakanligi-6-sozlesmeli-restorator-alim-ilan-8bd3f92a": {
+"ad": "20261208-4-12",
+"gun": "20261208",
+"anahtar": "kultur ve turizm bakanligi",
+"kurum": "Kültür ve Turizm Bakanlığı: 6 SÖZLEŞMELİ RESTORATÖR ALIM İLANI",
+"son": "2026-12-31",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-12.pdf"
 }
 },
 "notlar": [
@@ -1843,6 +1875,23 @@
 "tarihler": [
 "20261203",
 "20270218"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261208-4-6",
+"anahtar": "giresun universitesi rektorlugu",
+"tarihler": [
+"20261204",
+"20261218"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261208-4-14",
+"anahtar": "kutahya saglik bilimleri universitesi rektorlugu",
+"tarihler": [
+"20261130"
 ]
 }
 ]
