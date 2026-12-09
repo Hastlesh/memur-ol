@@ -195,6 +195,8 @@ private fun SinavTakvimi() {
 private const val AYLIK_KATSAYI = 1.575512
 private const val TABAN_KATSAYI = 25.794915
 private val KATSAYI_SON = LocalDate(2026, 12, 31)
+private val AK = AYLIK_KATSAYI.toString().replace('.', ',')
+private val TK = TABAN_KATSAYI.toString().replace('.', ',')
 
 private fun tl(x: Double): String {
     val k = kotlin.math.round(x * 100).toLong()
@@ -226,10 +228,10 @@ private fun MaasHesap() {
     Sonuc(tl(aylik + taban + kidem + ekG), "Temel kalemlerin brüt toplamı (vergi ve kesintiler düşülmeden)")
     Kart {
         Baslik("Kalemler")
-        Text("Aylık: $G × $AYLIK_KATSAYI = ${tl(aylik)}", fontSize = 14.sp)
-        Text("Taban aylık: 1000 × $TABAN_KATSAYI = ${tl(taban)}", fontSize = 14.sp)
-        Text("Kıdem aylığı: ${kotlin.math.min(Y, 25)} yıl × 20 × $AYLIK_KATSAYI = ${tl(kidem)}", fontSize = 14.sp)
-        if (E > 0) Text("Ek gösterge: $E × $AYLIK_KATSAYI = ${tl(ekG)}", fontSize = 14.sp)
+        Text("Aylık: $G × $AK = ${tl(aylik)}", fontSize = 14.sp)
+        Text("Taban aylık: 1000 × $TK = ${tl(taban)}", fontSize = 14.sp)
+        Text("Kıdem aylığı: ${kotlin.math.min(Y, 25)} yıl × 20 × $AK = ${tl(kidem)}", fontSize = 14.sp)
+        if (E > 0) Text("Ek gösterge: $E × $AK = ${tl(ekG)}", fontSize = 14.sp)
     }
     Kart {
         Baslik("Eline geçecek maaş neden farklı?")
@@ -240,7 +242,7 @@ private fun MaasHesap() {
             "Kıdem aylığı en fazla 25 yıl için ödenir.",
         ).forEach { Text("• $it", fontSize = 14.sp) }
     }
-    Soluk("Katsayılar: Temmuz–Aralık 2026 (aylık $AYLIK_KATSAYI, taban aylık $TABAN_KATSAYI). Kesin tutar için kurumunun maaş birimine sor.")
+    Soluk("Katsayılar: Temmuz–Aralık 2026 (aylık $AK, taban aylık $TK). Kesin tutar için kurumunun maaş birimine sor.")
 }
 
 // --- Boy-kilo
