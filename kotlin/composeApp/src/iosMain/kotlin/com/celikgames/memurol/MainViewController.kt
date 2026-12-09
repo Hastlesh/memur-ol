@@ -21,6 +21,7 @@ fun MainViewController(kopru: IosKopru?) = ComposeUIViewController {
                 "pano" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Pano) }
                 "calisma" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Calisma) }
                 "net" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.NetHesap) }
+                "kasa" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Kasa) }
                 "ayarlar" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Ayarlar) }
                 "yas", "maas", "sinav" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Hesap(e)) }
                 else -> d.hedefAc(null, null, e)

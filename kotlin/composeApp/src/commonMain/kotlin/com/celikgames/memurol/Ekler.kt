@@ -159,7 +159,7 @@ class Ekler {
     fun yeniliklerBitti() { yeniliklerGoruldu = true; Depo.yaz("yenilikler", YENILIK_SURUM) }
 }
 
-const val YENILIK_SURUM = "3.1"
+const val YENILIK_SURUM = "3.2"
 
 // ======================= Yedekleme (dışa / içe aktar) =======================
 /** Telefondaki tüm kullanıcı verisi tek metinde. İçe aktarırken yalnız bilinen anahtarlar yazılır. */

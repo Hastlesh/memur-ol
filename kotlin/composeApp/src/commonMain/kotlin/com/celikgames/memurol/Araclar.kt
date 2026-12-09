@@ -36,6 +36,7 @@ fun AraclarBolumu(d: UygulamaDurum) {
     Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Araçlar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
         AracKart(Icons.Rounded.Dashboard, "Başvuru panom", "Takip, başvuru, sınav ve sonuçların tek yerde; notların ve sınav tarihlerin.") { d.git(Ekran.Pano) }
+        AracKart(Icons.Rounded.FolderShared, "Belge kasam", "Kimlik, diploma, KPSS sonuç belgesi… fotoğrafları yalnız bu telefonda, elinin altında.") { d.git(Ekran.Kasa) }
         AracKart(Icons.Rounded.CalendarMonth, "Başvuru takvimi", "Açık ilanların son günleri ay ay; dokun, takvimine ekle.") { d.git(Ekran.Takvim) }
         AracKart(Icons.Rounded.School, "KPSS çalışma", "Konu takibi, odak sayacı, çalışma serisi, yanlış defteri, bilgi kartları.") { d.git(Ekran.Calisma) }
         AracKart(Icons.Rounded.Calculate, "KPSS net hesaplayıcı", "Ders ders doğru-yanlışını gir, netini gör; denemelerini kaydet, gelişimini izle.") { d.git(Ekran.NetHesap) }

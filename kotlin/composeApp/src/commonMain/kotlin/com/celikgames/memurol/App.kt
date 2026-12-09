@@ -45,6 +45,7 @@ fun App(d: UygulamaDurum) {
                 Ekran.Calisma -> CalismaEkrani(d)
                 is Ekran.Hesap -> HesapEkrani(d, e.tur)
                 Ekran.Ayarlar -> AyarlarEkrani(d)
+                Ekran.Kasa -> KasaEkrani(d)
             }
             if (!d.istatistikSoruldu) IstatistikIzni(d)
         }

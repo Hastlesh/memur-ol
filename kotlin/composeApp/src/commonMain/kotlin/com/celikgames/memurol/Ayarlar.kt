@@ -174,7 +174,8 @@ fun YeniliklerPenceresi(d: UygulamaDurum) {
         title = { Text("Memur Ol $YENILIK_SURUM'de yeni", fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("Başvuru panosu: takip, başvuru, sınav ve sonuç", "Başvuru takvimi ve son günü takvime ekleme", "Süzgeçler, sıralama ve kayıtlı aramalar",
+                listOf("Belge kasası: başvuru belgelerinin fotoğrafları yalnız telefonunda", "Uygulama kilidi: parmak izi, yüz ya da telefon şifresi",
+                    "KPSS 2027 sınav takvimi ve memur maaşı hesaplayıcı", "Başvuru panosu: takip, başvuru, sınav ve sonuç", "Başvuru takvimi ve son günü takvime ekleme", "Süzgeçler, sıralama ve kayıtlı aramalar",
                     "İki ilanı karşılaştırma, benzer ilanlar", "KPSS çalışma: konular, odak sayacı, yanlış defteri, kartlar",
                     "Hesaplayıcılar: yaş, net, derece-kademe, izin, boy-kilo", "Mülakat soruları, dilekçe örnekleri, belge rehberi",
                     "Birden çok profil, yedekleme, yazı boyutu ve yüksek karşıtlık").forEach { Text("• $it", fontSize = 14.sp) }

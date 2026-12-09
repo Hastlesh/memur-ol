@@ -23,11 +23,21 @@ class MainActivity : ComponentActivity() {
         kilitSonuc?.invoke(r.resultCode == RESULT_OK); kilitSonuc = null
     }
 
+    // Belge kasası: Android'in fotoğraf seçicisi (izin istemez)
+    private var resimSonuc: ((android.net.Uri?) -> Unit)? = null
+    private val resimSecici = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        resimSonuc?.invoke(uri); resimSonuc = null
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         AndroidBaglam.ctx = applicationContext
         AndroidBaglam.etkinlik = java.lang.ref.WeakReference(this)
+        Kasa.seciciAc = { sonuc ->
+            resimSonuc = sonuc
+            resimSecici.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
         AndroidBaglam.kilitIsteyici = { neden, sonuc ->
             @Suppress("DEPRECATION")
             val i = (getSystemService(KEYGUARD_SERVICE) as android.app.KeyguardManager).createConfirmDeviceCredentialIntent("Memur Ol", neden)

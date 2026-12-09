@@ -53,6 +53,8 @@ sealed interface Ekran {
     data class Hesap(val tur: String) : Ekran
     /** Ayarlar: görünüm, bildirim, profiller, yedek */
     data object Ayarlar : Ekran
+    /** Belge kasası: başvuru belgelerinin fotoğrafları (yalnız telefonda) */
+    data object Kasa : Ekran
 }
 
 /** "Örnek profille dene": bilgi girmeden uygulamanın tamamını görmek için (kendi bilgilerini girince silinir) */

@@ -82,6 +82,7 @@ jobs:
           ac SIMCTL_CHILD_MEMUROL_EKRAN=yas; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_yas.png
           ac SIMCTL_CHILD_MEMUROL_EKRAN=maas; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_maas.png
           ac SIMCTL_CHILD_MEMUROL_EKRAN=sinav; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_sinav.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=kasa; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_kasa.png
           echo "=== ÇALIŞIYOR MU ==="; xcrun simctl spawn "$CIHAZ" launchctl list | grep -i memurol || echo "UYGULAMA ÇALIŞMIYOR — çökmüş olabilir"
           echo "=== HATA KAYITLARI ==="; xcrun simctl spawn "$CIHAZ" log show --last 3m --style compact --predicate 'process == "MemurOl"' 2>/dev/null | grep -iE "error|fault|crash|exception|uncaught|kotlin" | head -n 60 || true
           ls -la ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i memurol || echo "çökme raporu yok"

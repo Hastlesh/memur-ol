@@ -41,6 +41,25 @@ expect fun cihazKilitli(): Boolean
 /** Telefonun kendi kimlik doğrulama penceresi (parmak izi, yüz ya da telefon şifresi). sonuc(true) = doğrulandı. Ana iş parçacığında çağrılır. */
 expect fun kimlikDogrula(neden: String, sonuc: (Boolean) -> Unit)
 
+/** Belge kasasından seçilen fotoğraf: büyük (en çok 1600 px, JPEG) + liste için küçük (320 px). */
+class KasaResim(val buyuk: ByteArray, val kucuk: ByteArray)
+
+/**
+ * Belge kasası: fotoğraflar YALNIZ bu telefonda, uygulamanın kendi klasöründe (başka uygulama göremez; iOS'ta kilitliyken şifreli).
+ * Hiçbir yere gönderilmez; kişi isterse "Paylaş" ile kendisi gönderir.
+ */
+expect object Kasa {
+    /** Telefonun fotoğraf seçicisi (izin istemez). Seçim + küçültme arka planda; sonuc ana iş parçacığında, vazgeçilirse null. */
+    fun resimSec(sonuc: (KasaResim?) -> Unit)
+    fun yaz(ad: String, veri: ByteArray): Boolean
+    fun oku(ad: String): ByteArray?
+    fun sil(ad: String)
+    /** JPEG → ekranda gösterilecek resim */
+    fun coz(veri: ByteArray): androidx.compose.ui.graphics.ImageBitmap?
+    /** Dosyayı telefonun paylaş menüsüyle gönder (kişinin kendi isteğiyle) */
+    fun paylas(ad: String, baslik: String)
+}
+
 /** Şu anki zaman, ISO 8601 (çekirdeğe "bugün" olarak verilir). */
 expect fun simdiIso(): String
 
