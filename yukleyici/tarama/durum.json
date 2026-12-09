@@ -1,5 +1,5 @@
 {
-"sonGun": "20261208",
+"sonGun": "20261209",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -765,7 +765,19 @@
 "20261208-4-17": "akademik",
 "20261208-4-18": "alım ilanı değil",
 "20261208-4-9": "alanya-alaaddin-keykubat-universitesi-rektorlugu-sozlesmeli--0a2f35a6",
-"20261208-4-12": "kultur-ve-turizm-bakanligi-6-sozlesmeli-restorator-alim-ilan-8bd3f92a"
+"20261208-4-12": "kultur-ve-turizm-bakanligi-6-sozlesmeli-restorator-alim-ilan-8bd3f92a",
+"20261209-4-1": "alım ilanı değil",
+"20261209-4-2": "alım ilanı değil",
+"20261209-4-3": "alım ilanı değil",
+"20261209-4-4": "alım ilanı değil",
+"20261209-4-5": "alım ilanı değil",
+"20261209-4-6": "alım ilanı değil",
+"20261209-4-8": "akademik",
+"20261209-4-9": "akademik",
+"20261209-4-10": "akademik",
+"20261209-4-12": "alım ilanı değil",
+"20261209-4-7": "istanbul-ili-zeytinburnu-belediye-baskanligi-ilk-defa-atanma-88d5fa02",
+"20261209-4-11": "munzur-universitesi-rektorlugu-657-4-b-sozlesmeli-personel-a-da28cce0"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1407,6 +1419,22 @@
 "kurum": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ: 3 KİŞİLİK MÜFETTİŞ YARDIMCISI ALIMI",
 "son": null,
 "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=1db8aa27-5562-4aba-9392-d02382e84c8f"
+},
+"istanbul-ili-zeytinburnu-belediye-baskanligi-ilk-defa-atanma-88d5fa02": {
+"ad": "20261209-4-7",
+"gun": "20261209",
+"anahtar": "istanbul ili zeytinburnu belediye baskanligi",
+"kurum": "İstanbul İli Zeytinburnu Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI",
+"son": "2027-01-14",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-7.pdf"
+},
+"munzur-universitesi-rektorlugu-657-4-b-sozlesmeli-personel-a-da28cce0": {
+"ad": "20261209-4-11",
+"gun": "20261209",
+"anahtar": "munzur universitesi rektorlugu",
+"kurum": "Munzur Üniversitesi Rektörlüğü: 657 / 4-B SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2026-12-23",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-11.pdf"
 }
 },
 "notlar": [
