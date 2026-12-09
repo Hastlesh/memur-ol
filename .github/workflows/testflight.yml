@@ -28,7 +28,10 @@ jobs:
           sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
           xcodebuild -showsdks | grep -i iphoneos
       - name: Java 17 (macOS imajında hazır)
-        run: echo "JAVA_HOME=${JAVA_HOME_17_arm64:-$JAVA_HOME_17_X64}" >> "$GITHUB_ENV"
+        run: |
+          echo "JAVA_HOME=${JAVA_HOME_17_arm64:-$JAVA_HOME_17_X64}" >> "$GITHUB_ENV"
+          # Bulut Mac'te bellek bol: release bağlama (link) 2 GB'a sığmıyor (yerel ayar restoran PC'si için düşük)
+          mkdir -p ~/.gradle && echo "org.gradle.jvmargs=-Xmx6g -Dfile.encoding=UTF-8" >> ~/.gradle/gradle.properties
       - name: Çekirdek ve ilan listesi (uygulamanın içine giden dosyalar)
         run: |
           chmod +x gradlew
