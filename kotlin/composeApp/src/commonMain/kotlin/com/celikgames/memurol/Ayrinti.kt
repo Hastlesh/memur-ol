@@ -244,7 +244,7 @@ fun gunCoz(s: String): String? {
     val p = s.trim().split(".")
     if (p.size != 3) return null
     val g = p[0].toIntOrNull() ?: return null; val a = p[1].toIntOrNull() ?: return null; val y = p[2].toIntOrNull() ?: return null
-    if (y !in 2020..2100) return null
+    if (y !in 1900..2100) return null   // doğum tarihi de bu okuyucudan geçer
     return runCatching { kotlinx.datetime.LocalDate(y, a, g).toString() }.getOrNull()
 }
 
