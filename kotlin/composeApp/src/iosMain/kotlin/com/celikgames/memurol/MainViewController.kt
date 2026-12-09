@@ -31,12 +31,13 @@ fun MainViewController(kopru: IosKopru?) = ComposeUIViewController {
     // Uygulama kilidi: 2 dakikadan uzun arka planda kaldıysa yeniden sorulur
     androidx.compose.runtime.DisposableEffect(Unit) {
         val m = platform.Foundation.NSNotificationCenter.defaultCenter
-        var arka = 0.0
+        var arka: kotlin.time.TimeSource.Monotonic.ValueTimeMark? = null
         val g1 = m.addObserverForName(platform.UIKit.UIApplicationDidEnterBackgroundNotification, null, platform.Foundation.NSOperationQueue.mainQueue) { _ ->
-            arka = platform.Foundation.NSDate().timeIntervalSince1970
+            arka = kotlin.time.TimeSource.Monotonic.markNow()
         }
         val g2 = m.addObserverForName(platform.UIKit.UIApplicationWillEnterForegroundNotification, null, platform.Foundation.NSOperationQueue.mainQueue) { _ ->
-            if (arka > 0 && platform.Foundation.NSDate().timeIntervalSince1970 - arka > 120) durum.ek.kilitAcik = false
+            val a = arka
+            if (a != null && a.elapsedNow().inWholeSeconds > 120) durum.ek.kilitAcik = false
         }
         onDispose { m.removeObserver(g1); m.removeObserver(g2) }
     }
