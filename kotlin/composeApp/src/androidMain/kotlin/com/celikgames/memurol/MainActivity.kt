@@ -18,10 +18,21 @@ class MainActivity : ComponentActivity() {
         izinSonuc?.invoke(izin && Telefon.bildirimIzni()); izinSonuc = null
     }
 
+    private var kilitSonuc: ((Boolean) -> Unit)? = null
+    private val kilitPenceresi = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        kilitSonuc?.invoke(r.resultCode == RESULT_OK); kilitSonuc = null
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         AndroidBaglam.ctx = applicationContext
+        AndroidBaglam.etkinlik = java.lang.ref.WeakReference(this)
+        AndroidBaglam.kilitIsteyici = { neden, sonuc ->
+            @Suppress("DEPRECATION")
+            val i = (getSystemService(KEYGUARD_SERVICE) as android.app.KeyguardManager).createConfirmDeviceCredentialIntent("Memur Ol", neden)
+            if (i == null) sonuc(false) else { kilitSonuc = sonuc; kilitPenceresi.launch(i) }
+        }
         Telefon.izinIsteyici = { sonuc ->
             if (Build.VERSION.SDK_INT >= 33) { izinSonuc = sonuc; izinPenceresi.launch(Manifest.permission.POST_NOTIFICATIONS) } else sonuc(Telefon.bildirimIzni())
         }
@@ -37,6 +48,14 @@ class MainActivity : ComponentActivity() {
             }
         })
         setContent { App(durum) }
+    }
+
+    // Uygulama kilidi: 2 dakikadan uzun arka planda kaldıysa yeniden sorulur
+    private var arkaPlan = 0L
+    override fun onStop() { super.onStop(); arkaPlan = System.currentTimeMillis() }
+    override fun onStart() {
+        super.onStart()
+        if (arkaPlan > 0 && System.currentTimeMillis() - arkaPlan > 120_000 && ::durum.isInitialized) durum.ek.kilitAcik = false
     }
 
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); hedef(intent) }

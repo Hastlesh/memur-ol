@@ -3,6 +3,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Reklam kimliği izni AdMob için gerekli (istatistik tarafında yine KULLANILMAZ: aşağıdaki Firebase ayarları kapalı) -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- Uygulama kilidi: telefonun parmak izi/yüz penceresi (normal izin, kullanıcıya sorulmaz) -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- Android 13+: bildirim göstermek için kullanıcıdan izin istenir (ilk kayıtta bir kez, sonra Profil'den aç/kapat) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />

@@ -16,7 +16,38 @@ import java.time.Instant
 
 /** Uygulama bağlamı: MainActivity açılırken atanır. */
 @SuppressLint("StaticFieldLeak")
-object AndroidBaglam { lateinit var ctx: Context }
+object AndroidBaglam {
+    lateinit var ctx: Context
+    /** Açık ekran (kimlik doğrulama penceresi bir Activity ister). Sızıntı olmasın diye zayıf başvuru. */
+    var etkinlik: java.lang.ref.WeakReference<android.app.Activity>? = null
+    /** Android 10 ve altı: telefon şifresi ekranını MainActivity açar, sonucu buraya verir */
+    var kilitIsteyici: ((String, (Boolean) -> Unit) -> Unit)? = null
+}
+
+actual fun cihazKilitli(): Boolean = runCatching {
+    (AndroidBaglam.ctx.getSystemService(Context.KEYGUARD_SERVICE) as android.app.KeyguardManager).isDeviceSecure
+}.getOrDefault(false)
+
+actual fun kimlikDogrula(neden: String, sonuc: (Boolean) -> Unit) {
+    val act = AndroidBaglam.etkinlik?.get()
+    if (act == null || !cihazKilitli()) { sonuc(false); return }
+    if (android.os.Build.VERSION.SDK_INT >= 30) {
+        runCatching {
+            val bp = android.hardware.biometrics.BiometricPrompt.Builder(act)
+                .setTitle("Memur Ol")
+                .setSubtitle(neden)
+                .setAllowedAuthenticators(android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_WEAK or
+                    android.hardware.biometrics.BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+                .build()
+            bp.authenticate(android.os.CancellationSignal(), act.mainExecutor, object : android.hardware.biometrics.BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(result: android.hardware.biometrics.BiometricPrompt.AuthenticationResult?) = sonuc(true)
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence?) = sonuc(false)
+            })
+        }.onFailure { sonuc(false) }
+    } else {
+        AndroidBaglam.kilitIsteyici?.invoke(neden, sonuc) ?: sonuc(false)
+    }
+}
 
 /** Android: WebView'in yalıtılmış JS motoru (sayfa, ağ, dosya erişimi yok — yalnız hesap). */
 actual class JsMotor actual constructor() {

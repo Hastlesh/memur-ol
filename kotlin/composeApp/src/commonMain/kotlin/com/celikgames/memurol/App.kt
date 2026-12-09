@@ -3,6 +3,11 @@ package com.celikgames.memurol
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +28,8 @@ fun App(d: UygulamaDurum) {
           androidx.compose.ui.unit.Density(yogunluk.density, yogunluk.fontScale * d.ek.yaziOlcek)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             // İlk açılış: kısa tanıtım (yeni kullanıcı). Var olan kullanıcıya bir kez "yenilikler".
+            // Uygulama kilidi: açılışta telefonun parmak izi/yüz/şifre penceresi
+            if (d.ek.kilit && !d.ek.kilitAcik) { KilitEkrani(d); return@Surface }
             if (d.profil == null && !d.ek.tanitimGoruldu) { TanitimTuru(d); return@Surface }
             if (d.profil != null && !d.ek.yeniliklerGoruldu && !d.ornek && d.istatistikSoruldu) YeniliklerPenceresi(d)
             when (val e = d.ekran) {
@@ -42,6 +49,25 @@ fun App(d: UygulamaDurum) {
             if (!d.istatistikSoruldu) IstatistikIzni(d)
         }
       }
+    }
+}
+
+@Composable
+private fun KilitEkrani(d: UygulamaDurum) {
+    var hata by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val ac = {
+        // Telefonda kilit kaldırıldıysa kişi dışarıda kalmasın: uygulama kilidi de kapanır
+        if (!cihazKilitli()) { d.ek.kilitYaz(false); d.ek.kilitAcik = true }
+        else kimlikDogrula("Memur Ol'u açmak için doğrula") { ok -> if (ok) d.ek.kilitAcik = true else hata = true }
+    }
+    androidx.compose.runtime.LaunchedEffect(Unit) { ac() }
+    Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Lock, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.primary)
+        androidx.compose.foundation.layout.Spacer(Modifier.size(16.dp))
+        Text("Memur Ol kilitli", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
+        Soluk(if (hata) "Doğrulama yapılmadı. Yeniden dene." else "Parmak izi, yüz ya da telefon şifrenle aç.")
+        androidx.compose.foundation.layout.Spacer(Modifier.size(16.dp))
+        Button(onClick = { hata = false; ac() }) { Text("Kilidi aç") }
     }
 }
 

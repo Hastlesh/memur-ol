@@ -35,6 +35,12 @@ expect fun paylas(metin: String)
  */
 expect fun takvimeEkle(baslik: String, not: String, gun: String)
 
+/** Telefonda ekran kilidi (şifre/desen/parmak izi/yüz) kurulu mu — kurulu değilse uygulama kilidi açılamaz. */
+expect fun cihazKilitli(): Boolean
+
+/** Telefonun kendi kimlik doğrulama penceresi (parmak izi, yüz ya da telefon şifresi). sonuc(true) = doğrulandı. Ana iş parçacığında çağrılır. */
+expect fun kimlikDogrula(neden: String, sonuc: (Boolean) -> Unit)
+
 /** Şu anki zaman, ISO 8601 (çekirdeğe "bugün" olarak verilir). */
 expect fun simdiIso(): String
 

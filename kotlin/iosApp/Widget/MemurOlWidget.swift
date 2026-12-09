@@ -22,6 +22,51 @@ struct Saglayici: TimelineProvider {
 
 struct PencereGorunumu: View {
     let k: Kayit
+    @Environment(\.widgetFamily) var aile
+    var body: some View {
+        switch aile {
+        case .accessoryCircular: KilitDaire(k: k)
+        case .accessoryRectangular: KilitDikdortgen(k: k)
+        case .accessoryInline: Text(k.veriVar && k.profilVar ? "Memur Ol: \(k.uygun) uygun ilan" : "Memur Ol").kilitZemin()
+        default: AnaEkranGorunumu(k: k)
+        }
+    }
+}
+
+/// Kilit ekranı (iOS 16+): yuvarlak — uygun ilan sayısı
+struct KilitDaire: View {
+    let k: Kayit
+    var body: some View {
+        ZStack {
+            AccessoryWidgetBackground()
+            VStack(spacing: 0) {
+                Text(k.veriVar && k.profilVar ? "\(k.uygun)" : "–").font(.system(size: 22, weight: .bold))
+                Text("uygun").font(.system(size: 9))
+            }
+        }.kilitZemin()
+    }
+}
+
+/// Kilit ekranı (iOS 16+): dikdörtgen — sayı + en yakın son gün
+struct KilitDikdortgen: View {
+    let k: Kayit
+    var body: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text("Memur Ol").font(.caption2.bold())
+            if k.veriVar && k.profilVar {
+                Text("\(k.uygun) sana uygun ilan").font(.headline).lineLimit(1)
+                if !k.son.isEmpty { Text("Son gün \(k.son)").font(.caption2).lineLimit(1) }
+            } else {
+                Text(k.veriVar ? "Bilgilerini gir" : "Uygulamayı bir kez aç").font(.caption)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .kilitZemin()
+    }
+}
+
+struct AnaEkranGorunumu: View {
+    let k: Kayit
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Memur Ol").font(.caption.bold()).foregroundStyle(.white.opacity(0.9))
@@ -55,6 +100,11 @@ extension View {
         if #available(iOSApplicationExtension 17.0, *) { self.containerBackground(ZEMIN, for: .widget) }
         else { self.padding().background(ZEMIN) }
     }
+    /// Kilit ekranı parçacıkları: sistem kendi rengini verir, zemin boş
+    @ViewBuilder func kilitZemin() -> some View {
+        if #available(iOSApplicationExtension 17.0, *) { self.containerBackground(.clear, for: .widget) }
+        else { self }
+    }
 }
 
 @main
@@ -63,6 +113,6 @@ struct MemurOlWidget: Widget {
         StaticConfiguration(kind: "MemurOlPencere", provider: Saglayici()) { k in PencereGorunumu(k: k) }
             .configurationDisplayName("Memur Ol")
             .description("Sana uygun ilan sayısı ve en yakın son başvuru günü")
-            .supportedFamilies([.systemSmall, .systemMedium])
+            .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }

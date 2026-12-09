@@ -16,10 +16,13 @@ import androidx.compose.ui.unit.sp
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.periodUntil
+import kotlinx.datetime.daysUntil
 import kotlinx.datetime.plus
 
 /** Hesaplayıcı listesi (Rehber › Araçlar) */
 val HESAPLAYICILAR = listOf(
+    "sinav" to ("KPSS sınav takvimi" to "Sıradaki KPSS ne zaman, başvuru ve sonuç günleri, geri sayım."),
+    "maas" to ("Memur maaşı kalemleri" to "Derece/kademe ve hizmet yılına göre aylık, taban aylık ve kıdem aylığı."),
     "yas" to ("Yaş sınırı hesaplayıcı" to "İlanın son gününde kaç yaşında olacaksın, sınırı geçiyor musun?"),
     "gecerlilik" to ("KPSS puanı geçerliliği" to "Hangi yılın puanı hangi ilanlarda kullanılır?"),
     "kademe" to ("Derece / kademe ilerlemesi" to "Memuriyette yıllara göre derece ve kademen."),
@@ -36,6 +39,8 @@ fun HesapEkrani(d: UygulamaDurum, tur: String) {
     }) { ic ->
         Column(Modifier.padding(ic).imePadding().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             when (tur) {
+                "sinav" -> SinavTakvimi()
+                "maas" -> MaasHesap()
                 "yas" -> YasHesap(d)
                 "gecerlilik" -> GecerlilikHesap()
                 "kademe" -> KademeHesap()
@@ -149,6 +154,93 @@ private fun IzinHesap() {
         else -> Sonuc("30 gün", "Hizmet süresi 10 yıldan fazla olan memur (657 DMK md. 102).")
     }
     Soluk("Yol süresi olarak en çok 2 gün eklenebilir; kullanılmayan izin yalnız bir sonraki yıla devreder. Sözleşmeli ve işçi personelde kurallar farklıdır.")
+}
+
+// --- KPSS sınav takvimi (ÖSYM 2027 takvimi, 28 Ekim 2026'da yayımlandı; haber sitelerinden derlendi)
+private data class SinavGunu(val ad: String, val gun: LocalDate, val not: String)
+private val SINAVLAR = listOf(
+    SinavGunu("KPSS A Grubu — Genel Yetenek / Genel Kültür", LocalDate(2027, 9, 12), "A grubu kadrolar (müfettiş, uzman yardımcısı vb.)"),
+    SinavGunu("KPSS A Grubu — Alan Bilgisi (1. gün)", LocalDate(2027, 9, 18), "İktisat, hukuk, kamu yönetimi…"),
+    SinavGunu("KPSS A Grubu — Alan Bilgisi (2. gün)", LocalDate(2027, 9, 19), "Maliye, muhasebe, çalışma ekonomisi…"),
+    SinavGunu("KPSS A Grubu — Sonuç", LocalDate(2027, 10, 13), "Sonuçlar ÖSYM'de açıklanır"),
+)
+
+@Composable
+private fun SinavTakvimi() {
+    val bugun = remember { bugunTr() }
+    val sira = SINAVLAR.firstOrNull { it.gun >= bugun }
+    if (sira != null) {
+        val kalan = bugun.daysUntil(sira.gun)
+        Sonuc(if (kalan == 0) "Bugün!" else "$kalan gün kaldı", "${sira.ad} · ${isoGun(sira.gun)}")
+    }
+    Kart {
+        Baslik("2027 KPSS günleri")
+        SINAVLAR.forEach { s ->
+            val gecti = s.gun < bugun
+            Text("${isoGun(s.gun)} — ${s.ad}", fontSize = 14.sp, fontWeight = if (s == sira) FontWeight.Bold else FontWeight.Normal,
+                color = if (gecti) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+            Soluk(s.not)
+        }
+        Soluk("Başvurular Temmuz 2027'de alınır; kesin günler ÖSYM başvuru kılavuzunda yazar.")
+    }
+    Kart {
+        Baslik("Lisans (B), ön lisans ve ortaöğretim")
+        Text("2027 takviminde KPSS Lisans (B grubu), Ön Lisans ve Ortaöğretim oturumu yok. Bu sınavlar çift yıllarda yapılıyor; 2026 puanın bir sonraki aynı tür sınavın sonuçları açıklanana kadar kullanılır.", fontSize = 14.sp)
+    }
+    OutlinedButton(onClick = { disAc("https://www.osym.gov.tr") }, modifier = Modifier.fillMaxWidth()) { Text("ÖSYM sınav takvimini aç") }
+    Soluk("Tarihler ÖSYM'nin 2027 takviminden alınmıştır; ÖSYM değişiklik yapabilir. Kesin bilgi osym.gov.tr'dedir.")
+}
+
+// --- Memur maaşı kalemleri (Temmuz–Aralık 2026 katsayıları, Hazine ve Maliye Bakanlığı genelgesi)
+private const val AYLIK_KATSAYI = 1.575512
+private const val TABAN_KATSAYI = 25.794915
+private val KATSAYI_SON = LocalDate(2026, 12, 31)
+
+private fun tl(x: Double): String {
+    val k = kotlin.math.round(x * 100).toLong()
+    val tam = (k / 100).toString().reversed().chunked(3).joinToString(".").reversed()
+    return "$tam,${(k % 100).toString().padStart(2, '0')} TL"
+}
+
+@Composable
+private fun MaasHesap() {
+    var gosterge by remember { mutableStateOf("620") }
+    var ek by remember { mutableStateOf("0") }
+    var yil by remember { mutableStateOf("0") }
+    if (bugunTr() > KATSAYI_SON) Kart {
+        Text("⚠ Katsayılar Temmuz–Aralık 2026 dönemine ait", fontWeight = FontWeight.Bold, color = LocalDurum.current.yok)
+        Soluk("Ocak 2027'de yeni katsayılar geçerli oldu; sonuçlar eski kalabilir. Güncel katsayıları resmî genelgeden kontrol et.")
+    }
+    Soluk("Aylık gösterge, bordronda ya da atama yazında yazar. Dört yıllık lisans mezunu çoğunlukla 9. derece 1. kademe (gösterge 620) ile başlar.")
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        SayiGir("Aylık gösterge", gosterge, Modifier.weight(1f)) { gosterge = it }
+        SayiGir("Ek gösterge", ek, Modifier.weight(1f)) { ek = it }
+    }
+    SayiGir("Hizmet yılın", yil) { yil = it }
+    val G = gosterge.toIntOrNull(); val E = ek.toIntOrNull() ?: 0; val Y = yil.toIntOrNull() ?: 0
+    if (G == null || G !in 400..1600) { Soluk("Aylık göstergeyi yaz (ör. 620)."); return }
+    val aylik = G * AYLIK_KATSAYI
+    val taban = 1000 * TABAN_KATSAYI
+    val kidem = kotlin.math.min(Y, 25) * 20 * AYLIK_KATSAYI
+    val ekG = E.coerceIn(0, 9999) * AYLIK_KATSAYI
+    Sonuc(tl(aylik + taban + kidem + ekG), "Temel kalemlerin brüt toplamı (vergi ve kesintiler düşülmeden)")
+    Kart {
+        Baslik("Kalemler")
+        Text("Aylık: $G × $AYLIK_KATSAYI = ${tl(aylik)}", fontSize = 14.sp)
+        Text("Taban aylık: 1000 × $TABAN_KATSAYI = ${tl(taban)}", fontSize = 14.sp)
+        Text("Kıdem aylığı: ${kotlin.math.min(Y, 25)} yıl × 20 × $AYLIK_KATSAYI = ${tl(kidem)}", fontSize = 14.sp)
+        if (E > 0) Text("Ek gösterge: $E × $AYLIK_KATSAYI = ${tl(ekG)}", fontSize = 14.sp)
+    }
+    Kart {
+        Baslik("Eline geçecek maaş neden farklı?")
+        listOf(
+            "Yan ödeme, özel hizmet tazminatı ve ek ödeme unvana göre değişir; bunlar maaşın büyük kısmını oluşturur.",
+            "Aile yardımı (eşi çalışmıyorsa) ve çocuk yardımı eklenir.",
+            "Gelir vergisi, damga vergisi ve emeklilik (SGK) kesintileri düşülür; vergi dilimi yıl içinde yükseldikçe net maaş azalabilir.",
+            "Kıdem aylığı en fazla 25 yıl için ödenir.",
+        ).forEach { Text("• $it", fontSize = 14.sp) }
+    }
+    Soluk("Katsayılar: Temmuz–Aralık 2026 (aylık $AYLIK_KATSAYI, taban aylık $TABAN_KATSAYI). Kesin tutar için kurumunun maaş birimine sor.")
 }
 
 // --- Boy-kilo

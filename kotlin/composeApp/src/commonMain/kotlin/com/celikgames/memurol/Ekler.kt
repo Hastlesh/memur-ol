@@ -133,6 +133,13 @@ class Ekler {
         private set
     fun haftalikYaz(a: Boolean) { haftalik = a; Depo.yaz("haftalik", if (a) "1" else "0") }
 
+    // --- Uygulama kilidi (parmak izi / yüz / telefon şifresi). Kilit telefonun kendi kimlik doğrulamasıdır; uygulama şifre saklamaz.
+    var kilit by mutableStateOf(Depo.oku("kilit") == "1")
+        private set
+    /** Bu açılışta kilit açıldı mı (saklanmaz: her açılışta yeniden sorulur) */
+    var kilitAcik by mutableStateOf(false)
+    fun kilitYaz(a: Boolean) { kilit = a; Depo.yaz("kilit", if (a) "1" else null); if (a) kilitAcik = true }
+
     // --- Birden çok profil (aile / arkadaş için bak)
     var profiller by mutableStateOf(oku("profiller", ListSerializer(KayitliProfil.serializer()), emptyList()))
         private set

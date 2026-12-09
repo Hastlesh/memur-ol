@@ -118,3 +118,15 @@ actual fun takvimeEkle(baslik: String, not: String, gun: String) {
         if (izin) platform.darwin.dispatch_async(platform.darwin.dispatch_get_main_queue()) { goster() }
     }
 }
+
+/** Uygulama kilidi: Face ID / Touch ID, olmazsa telefon şifresi (LAPolicyDeviceOwnerAuthentication). */
+@OptIn(ExperimentalForeignApi::class)
+actual fun cihazKilitli(): Boolean =
+    platform.LocalAuthentication.LAContext().canEvaluatePolicy(platform.LocalAuthentication.LAPolicyDeviceOwnerAuthentication, null)
+
+actual fun kimlikDogrula(neden: String, sonuc: (Boolean) -> Unit) {
+    val c = platform.LocalAuthentication.LAContext()
+    c.evaluatePolicy(platform.LocalAuthentication.LAPolicyDeviceOwnerAuthentication, neden) { ok, _ ->
+        platform.darwin.dispatch_async(platform.darwin.dispatch_get_main_queue()) { sonuc(ok) }
+    }
+}

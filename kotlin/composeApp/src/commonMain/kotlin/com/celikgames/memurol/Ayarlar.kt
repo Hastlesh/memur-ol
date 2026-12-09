@@ -28,6 +28,7 @@ fun AyarlarEkrani(d: UygulamaDurum) {
         LazyColumn(Modifier.padding(ic).imePadding(), contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { GorunumKart(d) }
             item { BildirimAyarKart(d) }
+            item { KilitKart(d) }
             item { ProfillerKart(d) }
             item { YedekKart(d) }
             item {
@@ -71,6 +72,27 @@ private fun BildirimAyarKart(d: UygulamaDurum) {
             Column(Modifier.weight(1f)) { Text("Haftalık özet", fontWeight = FontWeight.SemiBold); Soluk("Haftada bir: kaç kadroya uyduğun, o hafta biten başvurular.") }
             Switch(d.ek.haftalik, { d.ek.haftalikYaz(it) })
         }
+    }
+}
+
+@Composable
+private fun KilitKart(d: UygulamaDurum) {
+    val kilitli = remember { cihazKilitli() }
+    var uyari by remember { mutableStateOf<String?>(null) }
+    Kart {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Baslik("Uygulama kilidi")
+                Soluk("Açılışta parmak izi, yüz ya da telefon şifresi sorulur. Puanın, notların ve başvuruların başkası görmesin.")
+            }
+            Switch(d.ek.kilit, { yeni ->
+                if (!yeni) { d.ek.kilitYaz(false); uyari = null }
+                else if (!kilitli) uyari = "Telefonunda ekran kilidi (şifre, desen, parmak izi ya da yüz) kurulu değil. Önce telefon ayarlarından kur."
+                // Açmadan önce bir kez doğrulat: kişi kendi telefonunda kendini dışarıda bırakmasın
+                else kimlikDogrula("Uygulama kilidini açmak için doğrula") { ok -> if (ok) { d.ek.kilitYaz(true); uyari = null } else uyari = "Doğrulama yapılmadı, kilit açılmadı." }
+            })
+        }
+        uyari?.let { Text(it, fontSize = 13.sp, color = LocalDurum.current.yok) }
     }
 }
 
