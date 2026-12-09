@@ -54,8 +54,8 @@ android {
         applicationId = "com.celikgames.memurol"   // Play'deki Memur Ol ile aynı: güncelleme olarak gider
         minSdk = 26
         targetSdk = 36
-        versionCode = 21
-        versionName = "3.0"
+        versionCode = 22
+        versionName = "3.1"
         // Reklam: deneme (debug) sürümünde Google'ın test reklamları, Play (release) sürümünde gerçek birimler — aşağıda buildTypes
         buildConfigField("boolean", "REKLAM_TEST", "true")
         // AdMob uygulama kimliği (gerçek "Memur Ol"); REKLAM_TEST=true iken birimler test birimidir

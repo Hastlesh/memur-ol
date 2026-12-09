@@ -102,8 +102,7 @@ actual fun takvimeEkle(baslik: String, not: String, gun: String) {
     fun goster() {
         val kok = UIApplication.sharedApplication.keyWindow?.rootViewController ?: return
         val f = platform.Foundation.NSDateFormatter()
-        f.dateFormat = "yyyy-MM-dd"
-        f.timeZone = platform.Foundation.NSTimeZone.localTimeZone
+        f.dateFormat = "yyyy-MM-dd"   // saat dilimi: varsayılan = telefonun yerel saati
         val t = f.dateFromString(gun.take(10)) ?: return
         val o = platform.EventKit.EKEvent.eventWithEventStore(depo)
         o.title = baslik; o.notes = not; o.allDay = true; o.startDate = t; o.endDate = t
