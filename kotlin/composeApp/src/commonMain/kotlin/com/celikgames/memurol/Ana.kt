@@ -78,6 +78,7 @@ private fun UygunSekmesi(d: UygulamaDurum) {
     Box {
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { UstSatir(d) }
+        if (d.ornek) item { OrnekSerit(d) }
         item { OzetKahraman(uygun.size, bak.size, yok, s.ilanlar.size) }
         item { SonGunlerKart(d, P) }
         if (s.profil.doluluk < 100 || s.profil.eksikler.isNotEmpty()) item { TamlikKart(d, s.profil) }
@@ -90,6 +91,21 @@ private fun UygunSekmesi(d: UygulamaDurum) {
         if (s.profil.hedefPuan.isNotEmpty() && s.profil.enYuksekPuan > 0) item { HedefKart(s.profil) }
     }
     Konfeti(d.konfeti)
+    }
+}
+
+/** Örnek profil açıkken: ne gösterildiğini söyler, kendi bilgilerine geçirir */
+@Composable
+private fun OrnekSerit(d: UygulamaDurum) {
+    Kart(Modifier.padding(horizontal = 16.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Icon(Icons.Rounded.Visibility, null, tint = MaterialTheme.colorScheme.primary)
+            Column(Modifier.weight(1f)) {
+                Text("Örnek profil", fontWeight = FontWeight.Bold)
+                Soluk("İşletme mezunu, KPSS P3 75, 31 yaşında bir aday için sonuçlar. Kendi bilgilerinle bak, sana özel listeyi gör.")
+            }
+        }
+        Button(onClick = { d.sihirbazAc(0) }, Modifier.fillMaxWidth()) { Text("Kendi bilgilerimi gir") }
     }
 }
 
@@ -108,7 +124,8 @@ private fun SonGunlerKart(d: UygulamaDurum, P: List<Pair<Ilan, Pozisyon>>) {
     val GUN = listOf("Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz")
     Kart(Modifier.padding(horizontal = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Icons.Rounded.CalendarMonth, null, tint = MaterialTheme.colorScheme.primary); Baslik("Yaklaşan son günler")
+            Icon(Icons.Rounded.CalendarMonth, null, tint = MaterialTheme.colorScheme.primary); Baslik("Yaklaşan son günler", Modifier.weight(1f))
+            TextButton(onClick = { d.git(Ekran.Takvim) }) { Text("Takvim") }
         }
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             items(gunler) { g ->

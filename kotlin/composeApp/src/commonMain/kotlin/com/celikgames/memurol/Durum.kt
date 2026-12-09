@@ -39,7 +39,18 @@ sealed interface Ekran {
     data class IlanAyrinti(val ilanId: String, val pozAnahtar: String? = null, val disaridan: Boolean = false) : Ekran
     /** Rehber yazısı (tam ekran, geri tuşlu) */
     data class RehberYazi(val id: String) : Ekran
+    /** Aylık başvuru takvimi */
+    data object Takvim : Ekran
+    /** KPSS net hesaplayıcı + deneme geçmişi */
+    data object NetHesap : Ekran
 }
+
+/** "Örnek profille dene": bilgi girmeden uygulamanın tamamını görmek için (kendi bilgilerini girince silinir) */
+val ORNEK_PROFIL = Profil(
+    ad = "Örnek", okul = 4, bolum = "İşletme", puanlar = listOf(Puan("P3", "75", "2026")), dogum = "1995-06-06", cinsiyet = "K",
+    ehliyet = "B", ehliyetVar = true, boy = "165", sozlesmeli = "hayir", fesih = "hayir", ogrenci = "degil", emekli = "hayir", kadrolu = "hayir",
+    belgeSoruldu = true, belgeler = emptyList(), genel = true,
+)
 
 /** Uygulamanın tüm durumu. Ekranlar yalnız bunu okur; değişiklik buradaki fonksiyonlarla yapılır. */
 class UygulamaDurum(private val kapsam: CoroutineScope) {
@@ -151,7 +162,7 @@ class UygulamaDurum(private val kapsam: CoroutineScope) {
             runCatching { ReklamKurali.ayrintidanDonuldu(kotlinx.datetime.Clock.System.now().toEpochMilliseconds(), cikan.disaridan) }
         return true
     }
-    fun sihirbazAc(adim: Int = 0) { taslak = profil ?: Profil(); git(Ekran.Sihirbaz(adim)); sayacGuncelle(); Istatistik.olay("bilgi_girisi_basladi", "ilk" to (profil == null).toString()) }
+    fun sihirbazAc(adim: Int = 0) { taslak = if (ornek) Profil() else profil ?: Profil(); git(Ekran.Sihirbaz(adim)); sayacGuncelle(); Istatistik.olay("bilgi_girisi_basladi", "ilk" to (profil == null).toString()) }
     fun adimDegis(adim: Int) { yigin[yigin.lastIndex] = Ekran.Sihirbaz(adim); Istatistik.olay("bilgi_girisi_adim", "adim" to (adim + 1).toString()) }
 
     // ---------- Sihirbaz ----------
@@ -160,9 +171,20 @@ class UygulamaDurum(private val kapsam: CoroutineScope) {
         sayacIs?.cancel()
         sayacIs = kapsam.launch { delay(150); sayac = runCatching { cekirdek.say(taslak.copy(genel = taslak.genel != false)) }.getOrNull() }
     }
+    /** Örnek profil açık mı (üstte "kendi bilgilerini gir" şeridi çıkar; bildirim izni sorulmaz) */
+    var ornek by mutableStateOf(Depo.oku("ornek") == "1"); private set
+    fun ornekDene() {
+        ornek = true; Depo.yaz("ornek", "1")
+        profil = ORNEK_PROFIL; Depo.yaz("profil", JSON.encodeToString(Profil.serializer(), ORNEK_PROFIL))
+        yigin.clear(); yigin.add(Ekran.Ana); sekme = 1
+        Istatistik.olay("ornek_profil")
+        kapsam.launch { hesapla() }
+    }
+
     fun profilKaydet() {
         val p = taslak.copy(ad = "Ben", genel = taslak.genel != false)
-        val ilkKez = profil == null
+        val ilkKez = profil == null || ornek
+        if (ornek) { ornek = false; Depo.yaz("ornek", null) }
         profil = p; Depo.yaz("profil", JSON.encodeToString(Profil.serializer(), p))
         yigin.clear(); yigin.add(Ekran.Ana); sekme = 1
         kapsam.launch {
@@ -174,6 +196,7 @@ class UygulamaDurum(private val kapsam: CoroutineScope) {
         }
     }
     fun profilSil() {
+        ornek = false; Depo.yaz("ornek", null)
         profil = null; taslak = Profil(); Depo.yaz("profil", null); Depo.yaz("takip", null); Depo.yaz("hazirlik", null)
         Depo.yaz("bildirilen", null); Depo.yaz("hatirlatilan", null); Depo.yaz("bildirim", null); Depo.yaz("sonDenetim", null)
         bildirimAcik = false; runCatching { Telefon.denetimKur(false) }

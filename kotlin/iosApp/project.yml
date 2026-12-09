@@ -44,6 +44,9 @@ targets:
         BGTaskSchedulerPermittedIdentifiers: [com.celikgames.memurol.denetim]
         # Apple takip izni penceresindeki açıklama (reklam için zorunlu)
         NSUserTrackingUsageDescription: "Reklamların sana daha uygun olması için kullanılır. İzin vermesen de uygulamanın tamamı ücretsiz çalışır."
+        # Son günü takvime ekleme (iOS 17+ yalnız yazma; 16'da tam erişim penceresi)
+        NSCalendarsWriteOnlyAccessUsageDescription: "Başvuru son gününü takvimine eklemek için kullanılır."
+        NSCalendarsUsageDescription: "Başvuru son gününü takvimine eklemek için kullanılır."
         # Google Mobile Ads: AdMob "Memur Ol iOS" uygulama kimliği (birimler Kopru.swift'te; Debug'da test birimleri)
         GADApplicationIdentifier: ca-app-pub-6396011409934303~6833662656
         # Firebase Analytics: izin verilene kadar KAPALI, reklam kimliği toplanmaz
@@ -59,7 +62,7 @@ targets:
         # Uygulama simgesi: Sources/Assets.xcassets/AppIcon (1024 px, köşesiz)
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         FRAMEWORK_SEARCH_PATHS: $(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
-        OTHER_LDFLAGS: [-framework, ComposeApp, -ObjC]
+        OTHER_LDFLAGS: [-framework, ComposeApp, -ObjC, -framework, EventKit, -framework, EventKitUI]
         # Kotlin yalnız arm64 simülatör/cihaz için derlenir (Intel simülatörü yok)
         "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
         ENABLE_USER_SCRIPT_SANDBOXING: NO

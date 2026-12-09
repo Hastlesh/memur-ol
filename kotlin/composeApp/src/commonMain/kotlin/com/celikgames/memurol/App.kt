@@ -24,6 +24,8 @@ fun App(d: UygulamaDurum) {
                 Ekran.Ana -> AnaEkran(d)
                 is Ekran.IlanAyrinti -> AyrintiEkrani(d, e.ilanId, e.pozAnahtar)
                 is Ekran.RehberYazi -> RehberYaziEkrani(d, e.id)
+                Ekran.Takvim -> TakvimEkrani(d)
+                Ekran.NetHesap -> NetHesapEkrani(d)
             }
             if (!d.istatistikSoruldu) IstatistikIzni(d)
         }

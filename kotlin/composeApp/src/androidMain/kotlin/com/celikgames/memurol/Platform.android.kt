@@ -82,4 +82,18 @@ actual fun paylas(metin: String) {
     runCatching { AndroidBaglam.ctx.startActivity(Intent.createChooser(i, "Paylaş").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
 
+actual fun takvimeEkle(baslik: String, not: String, gun: String) {
+    runCatching {
+        val bas = java.time.LocalDate.parse(gun.take(10)).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val i = Intent(Intent.ACTION_INSERT).setData(android.provider.CalendarContract.Events.CONTENT_URI)
+            .putExtra(android.provider.CalendarContract.Events.TITLE, baslik)
+            .putExtra(android.provider.CalendarContract.Events.DESCRIPTION, not)
+            .putExtra(android.provider.CalendarContract.EXTRA_EVENT_ALL_DAY, true)
+            .putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, bas)
+            .putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, bas + 86_400_000L)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        AndroidBaglam.ctx.startActivity(i)
+    }
+}
+
 actual fun simdiIso(): String = Instant.now().toString()

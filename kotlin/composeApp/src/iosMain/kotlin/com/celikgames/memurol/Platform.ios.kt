@@ -89,3 +89,32 @@ actual fun paylas(metin: String) {
 }
 
 actual fun simdiIso(): String = NSISO8601DateFormatter().stringFromDate(NSDate())
+
+/** Düzenleyici kapanınca ekranı kapatır (delegate zayıf tutulur → burada güçlü referans). */
+private object TakvimDelege : platform.darwin.NSObject(), platform.EventKitUI.EKEventEditViewDelegateProtocol {
+    override fun eventEditViewController(controller: platform.EventKitUI.EKEventEditViewController, didCompleteWithAction: platform.EventKitUI.EKEventEditViewAction) {
+        controller.dismissViewControllerAnimated(true, null)
+    }
+}
+
+actual fun takvimeEkle(baslik: String, not: String, gun: String) {
+    val depo = platform.EventKit.EKEventStore()
+    fun goster() {
+        val kok = UIApplication.sharedApplication.keyWindow?.rootViewController ?: return
+        val f = platform.Foundation.NSDateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        f.timeZone = platform.Foundation.NSTimeZone.localTimeZone
+        val t = f.dateFromString(gun.take(10)) ?: return
+        val o = platform.EventKit.EKEvent.eventWithEventStore(depo)
+        o.title = baslik; o.notes = not; o.allDay = true; o.startDate = t; o.endDate = t
+        val ed = platform.EventKitUI.EKEventEditViewController()
+        ed.eventStore = depo; ed.event = o; ed.editViewDelegate = TakvimDelege
+        (kok.presentedViewController ?: kok).presentViewController(ed, true, null)
+    }
+    // iOS 17+: düzenleyici kendi sürecinde çalışır, izin gerekmez. Daha eskide önce takvim izni istenir.
+    val ana = platform.UIKit.UIDevice.currentDevice.systemVersion.substringBefore('.').toIntOrNull() ?: 17
+    if (ana >= 17) goster()
+    else depo.requestAccessToEntityType(platform.EventKit.EKEntityType.EKEntityTypeEvent) { izin, _ ->
+        if (izin) platform.darwin.dispatch_async(platform.darwin.dispatch_get_main_queue()) { goster() }
+    }
+}

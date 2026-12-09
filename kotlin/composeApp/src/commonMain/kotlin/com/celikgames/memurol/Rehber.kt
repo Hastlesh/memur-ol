@@ -171,10 +171,11 @@ fun RehberSekmesi(d: UygulamaDurum) {
         item {
             Column(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Marka()
-                Text("Rehber", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
-                Soluk("Memurluk yolu, KPSS, atama süreci ve kamu terimleri — kısa, anlaşılır anlatımlar. İlan olsun olmasın her zaman burada.")
+                Text("Rehber ve araçlar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
+                Soluk("Başvuru takvimi, KPSS net hesaplayıcı ve memurluk yolu, KPSS, atama süreci, kamu terimleri üzerine kısa, anlaşılır anlatımlar.")
             }
         }
+        item { AraclarBolumu(d) }
         REHBER.forEach { kat ->
             item {
                 Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

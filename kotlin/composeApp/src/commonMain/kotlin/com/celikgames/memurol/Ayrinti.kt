@@ -86,6 +86,10 @@ private fun ZamanKart(x: Ilan) {
             Text(x.sure.baslik, Modifier.weight(1f), fontWeight = FontWeight.Bold, color = if (x.sure.kod in setOf("bugun", "az")) dr.mercan else MaterialTheme.colorScheme.onSurface)
         }
         x.sure.not.forEach { Soluk("• $it") }
+        if (x.sure.son != null && x.sure.kod != "gecti")
+            OutlinedButton(onClick = { sonGunuTakvimeEkle(x, null) }, Modifier.fillMaxWidth()) {
+                Icon(Icons.Rounded.EditCalendar, null); Spacer(Modifier.width(8.dp)); Text("Son günü takvimime ekle")
+            }
     }
 }
 

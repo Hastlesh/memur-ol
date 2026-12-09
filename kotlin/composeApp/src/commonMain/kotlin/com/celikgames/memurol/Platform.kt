@@ -29,6 +29,12 @@ expect fun disAc(adres: String)
 /** Telefonun paylaş menüsü. */
 expect fun paylas(metin: String)
 
+/**
+ * Telefonun takvimine tüm gün etkinlik ekleme ekranını açar (kişi kaydetmeden önce görür, değiştirebilir).
+ * gun: YYYY-AA-GG. Android: takvim uygulamasının "etkinlik ekle" ekranı · iOS: EventKitUI düzenleyici.
+ */
+expect fun takvimeEkle(baslik: String, not: String, gun: String)
+
 /** Şu anki zaman, ISO 8601 (çekirdeğe "bugün" olarak verilir). */
 expect fun simdiIso(): String
 

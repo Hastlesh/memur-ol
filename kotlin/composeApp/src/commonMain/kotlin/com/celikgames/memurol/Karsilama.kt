@@ -8,6 +8,7 @@ import androidx.compose.material.icons.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.TaskAlt
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -36,9 +37,13 @@ fun KarsilamaEkrani(d: UygulamaDurum) {
         Button(onClick = { d.sihirbazAc(0) }, Modifier.fillMaxWidth().height(56.dp)) {
             Text("Başla", fontWeight = FontWeight.Bold); Spacer(Modifier.width(8.dp)); Icon(Icons.Rounded.ArrowForward, null)
         }
-        // Bilgi girmeden içeriğe göz atma: KPSS / atama / terimler rehberi
+        // Bilgi girmeden tüm özellikleri görmek: örnek profil (kendi bilgilerini girince silinir)
+        FilledTonalButton(onClick = { d.ornekDene() }, Modifier.fillMaxWidth().height(52.dp)) {
+            Icon(Icons.Rounded.PlayCircle, null); Spacer(Modifier.width(8.dp)); Text("Örnek profille dene")
+        }
+        // Bilgi girmeden içeriğe göz atma: KPSS / atama / terimler rehberi + araçlar
         OutlinedButton(onClick = { d.sekme = 3; d.git(Ekran.Ana) }, Modifier.fillMaxWidth().height(52.dp)) {
-            Icon(Icons.Rounded.MenuBook, null); Spacer(Modifier.width(8.dp)); Text("Önce rehbere göz at")
+            Icon(Icons.Rounded.MenuBook, null); Spacer(Modifier.width(8.dp)); Text("Rehber ve araçlar")
         }
         Soluk(RESMI_DEGIL)
     }
