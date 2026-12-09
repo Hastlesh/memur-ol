@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -162,7 +163,7 @@ val REHBER: List<RehberKategori> = listOf(
             "Bu cevaplar genel bilgilendirmedir; kesin kural ilan metni ve resmî mevzuattır.",
         )),
     )),
-)
+) + REHBER_EK
 
 // ---------------- Rehber sekmesi (kategoriler + yazı listesi) ----------------
 @Composable
@@ -201,7 +202,9 @@ fun RehberYaziEkrani(d: UygulamaDurum, id: String) {
     val y = rehberYazi(id)
     Scaffold(topBar = {
         TopAppBar(title = { Text(y?.baslik ?: "Rehber", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            navigationIcon = { IconButton(onClick = { d.geri() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri") } })
+            navigationIcon = { IconButton(onClick = { d.geri() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri") } },
+            actions = { if (y != null) IconButton(onClick = { paylas(y.baslik + "\n\n" + y.govde.joinToString("\n") { it.removePrefix("## ") } + "\n\n— Memur Ol") }) {
+                Icon(Icons.Rounded.Share, "Paylaş / kopyala") } })
     }) { ic ->
         if (y == null) {
             Box(Modifier.padding(ic).padding(24.dp)) { Soluk("Yazı bulunamadı.") }

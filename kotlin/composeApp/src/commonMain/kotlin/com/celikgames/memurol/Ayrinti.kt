@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,7 +31,8 @@ fun AyrintiEkrani(d: UygulamaDurum, ilanId: String, pozAnahtar: String?) {
     }
     Scaffold(topBar = {
         TopAppBar(title = { Text(x?.kurumKisa ?: "İlan", maxLines = 1) },
-            navigationIcon = { IconButton(onClick = { d.geri() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri") } })
+            navigationIcon = { IconButton(onClick = { d.geri() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri") } },
+            actions = { if (x != null) IlanMenusu(d, x, secili) })
     }) { ic ->
         if (x == null) {
             Box(Modifier.padding(ic).padding(24.dp)) {
@@ -62,8 +64,87 @@ fun AyrintiEkrani(d: UygulamaDurum, ilanId: String, pozAnahtar: String?) {
             item { BasvuruKart(x) }
             val belgeler = ayr?.belgeler.orEmpty()
             if (belgeler.isNotEmpty()) item { HazirlikKart(d, x.id, belgeler) }
+            item { BenzerKart(d, x) }
+            item { KaynakSatir(x) }
             item { Soluk(RESMI_DEGIL, Modifier.padding(horizontal = 20.dp)) }
         }
+    }
+}
+
+/** Üst menü: paylaş, karşılaştır, gizle, hata bildir */
+@Composable
+private fun IlanMenusu(d: UygulamaDurum, x: Ilan, z: Pozisyon?) {
+    var acik by remember { mutableStateOf(false) }
+    IconButton(onClick = { ilanPaylas(x, z) }) { Icon(Icons.Rounded.Share, "Paylaş") }
+    IconButton(onClick = { acik = true }) { Icon(Icons.Rounded.MoreVert, "Diğer") }
+    DropdownMenu(acik, { acik = false }) {
+        val kVar = x.id in d.ek.karsilastir
+        DropdownMenuItem({ Text(if (kVar) "Karşılaştırmadan çıkar" else "Karşılaştırmaya ekle") }, { d.ek.karsilastirDegis(x.id); acik = false }, leadingIcon = { Icon(Icons.Rounded.SwapHoriz, null) })
+        if (d.ek.karsilastir.size == 2) DropdownMenuItem({ Text("Karşılaştır (2 ilan)") }, { acik = false; d.git(Ekran.Karsilastir) }, leadingIcon = { Icon(Icons.Rounded.TableChart, null) })
+        DropdownMenuItem({ Text(if (x.id in d.ek.gizli) "Gizlemeyi kaldır" else "Bu ilanı gizle") }, { d.ek.gizleDegis(x.id); acik = false }, leadingIcon = { Icon(Icons.Rounded.VisibilityOff, null) })
+        DropdownMenuItem({ Text("Hatalı bilgi bildir") }, {
+            acik = false
+            disAc("https://github.com/Hastlesh/memur-ol/issues/new?title=" + urlKodla("Hatalı ilan: " + x.kurumKisa) + "&body=" + urlKodla("İlan: ${x.id}\nKurum: ${x.kurum}\nKonu: ${x.konu}\n\nHata nedir? (kişisel bilgi yazmayın)\n"))
+        }, leadingIcon = { Icon(Icons.Rounded.Flag, null) })
+    }
+}
+
+fun urlKodla(s: String): String = buildString {
+    s.encodeToByteArray().forEach { b ->
+        val c = b.toInt() and 0xFF
+        if (c in 'a'.code..'z'.code || c in 'A'.code..'Z'.code || c in '0'.code..'9'.code || c == '-'.code || c == '.'.code || c == '_'.code) append(c.toChar())
+        else append('%').append(c.toString(16).uppercase().padStart(2, '0'))
+    }
+}
+
+/** WhatsApp vb. için düzenli paylaşım metni */
+fun ilanPaylas(x: Ilan, z: Pozisyon?) {
+    Istatistik.olay("ilan_paylas", "kurum" to x.kurumKisa)
+    paylas(buildString {
+        append("📋 ").append(z?.ad ?: x.konuKisa).append('\n')
+        append("🏛 ").append(x.kurum).append('\n')
+        gunTr(x.sure.son)?.let { append("⏰ Son gün: ${it.dayOfMonth} ${AYLAR[it.monthNumber - 1]} ${it.year}\n") }
+        (z?.adet ?: x.ozet.kisi)?.let { append("👥 ${kisiYaz(it)} kişi\n") }
+        x.ozet.link?.let { append("🔗 ").append(it).append('\n') }
+        append("\nSana uyup uymadığını Memur Ol ile kontrol et: ").append(SITE)
+    })
+}
+
+/** Aynı türden ya da aynı kadro adını taşıyan diğer açık ilanlar */
+@Composable
+private fun BenzerKart(d: UygulamaDurum, x: Ilan) {
+    val benzer = remember(x.id, d.sonuc) {
+        val kelimeler = x.pozisyonlar.flatMap { it.ad.lowercase().split(' ', '(', ')', '/') }.filter { it.length > 4 }.toSet()
+        d.sonuc?.ilanlar.orEmpty().filter { it.id != x.id }.map { y ->
+            y to (y.pozisyonlar.count { z -> z.ad.lowercase().split(' ', '(', ')', '/').any { it in kelimeler } } * 2 + if (y.ozet.tur == x.ozet.tur) 1 else 0)
+        }.filter { it.second >= 2 }.sortedByDescending { it.second }.take(4).map { it.first }
+    }
+    if (benzer.isEmpty()) return
+    Kart(Modifier.padding(horizontal = 16.dp)) {
+        Baslik("Benzer ilanlar")
+        benzer.forEach { y ->
+            Row(Modifier.fillMaxWidth().clickable { d.git(Ekran.IlanAyrinti(y.id)) }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.weight(1f)) { Text(y.konuKisa, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1); Soluk(y.kurumKisa + " · " + kalanYaz(y.sure)) }
+                val u = y.pozisyonlar.count { it.grup == "uygun" }
+                if (u > 0) DurumHap("uygun", "$u uygun")
+            }
+        }
+    }
+}
+
+/** Kaynak rozeti: ilanın nereden alındığı */
+@Composable
+private fun KaynakSatir(x: Ilan) {
+    val k = x.kaynak ?: return
+    val ad = when {
+        "resmigazete" in k -> "Resmî Gazete"
+        "kariyerkapisi" in k -> "Kariyer Kapısı"
+        "kamuilan" in k -> "Kamu İlan (SBB) duyurusu"
+        else -> "Kurumun kendi sitesi"
+    }
+    Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Icon(Icons.Rounded.Verified, null, Modifier.size(16.dp), tint = LocalDurum.current.tamam)
+        Soluk("Kaynak: $ad" + if (x.duyuru) " · yalnız duyuru, ayrıntı için kurumun sitesine bak" else "")
     }
 }
 
@@ -109,18 +190,72 @@ private fun SartKart(d: UygulamaDurum, z: Pozisyon, acik: Boolean) {
             z.sartlar.forEach { s ->
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
                     val (ik, renk) = when (s.durum) { "tamam" -> Icons.Rounded.CheckCircle to dr.tamam; "yok" -> Icons.Rounded.Cancel to dr.yok; else -> Icons.Rounded.Help to dr.bak }
-                    Icon(ik, null, Modifier.size(20.dp).padding(top = 1.dp), tint = renk)
-                    Text(s.not, Modifier.weight(1f), fontSize = 14.sp)
+                    Icon(ik, if (s.durum == "tamam") "Tutuyor" else if (s.durum == "yok") "Tutmuyor" else "Kontrol et", Modifier.size(20.dp).padding(top = 1.dp), tint = renk)
+                    Column(Modifier.weight(1f)) {
+                        Text(s.not, fontSize = 14.sp)
+                        // "Neden uymuyorum / ne yapabilirim": tutmayan şartın altında kısa öneri
+                        sartOnerisi(s)?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }
                 }
             }
             if (z.sartlar.isEmpty()) Soluk("Bu ilanın şartlarını otomatik okuyamadım; ilan metnine bak.")
-            val t = d.takip[z.anahtar]
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(t == "takip", { d.takipYaz(z.anahtar, if (t == "takip") null else "takip") }, { Text("Takip et") }, leadingIcon = { Icon(Icons.Rounded.Bookmark, null, Modifier.size(16.dp)) })
-                FilterChip(t == "basvurdum", { d.takipYaz(z.anahtar, if (t == "basvurdum") null else "basvurdum") }, { Text("Başvurdum") }, leadingIcon = { Icon(Icons.Rounded.Done, null, Modifier.size(16.dp)) })
-            }
+            z.uyumYuzde()?.let { u -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Uyum %$u", fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(80.dp)); Cubuk(u / 100f, if (u == 100) dr.tamam else dr.bak)
+            } }
+            AsamaSecici(d, z)
         }
     }
+}
+
+/** Başvuru aşaması (takip → başvurdum → sınav → sonuç) + not + sınav tarihi */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AsamaSecici(d: UygulamaDurum, z: Pozisyon) {
+    val t = d.takip[z.anahtar]
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FilterChip(t == "takip", { d.takipYaz(z.anahtar, if (t == "takip") null else "takip") }, { Text("Takip et") }, leadingIcon = { Icon(Icons.Rounded.Bookmark, null, Modifier.size(16.dp)) })
+        FilterChip(t != null && t != "takip", { d.takipYaz(z.anahtar, if (t == "basvurdum") null else "basvurdum") }, { Text(if (t != null && t != "takip") asamaAd(t) else "Başvurdum") },
+            leadingIcon = { Icon(Icons.Rounded.Done, null, Modifier.size(16.dp)) })
+    }
+    if (t != null && t != "takip") {
+        Soluk("Başvurunun durumu:")
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            ASAMALAR.drop(1).forEach { (k, ad) -> FilterChip(t == k, { d.takipYaz(z.anahtar, k) }, { Text(ad, fontSize = 12.sp) }) }
+        }
+        SinavTarihiSatir(d, z.anahtar)
+    }
+    if (t != null) NotAlani(d, z.anahtar)
+}
+
+@Composable
+private fun SinavTarihiSatir(d: UygulamaDurum, anahtar: String) {
+    var yazi by remember(anahtar) { mutableStateOf(d.ek.sinavTarihi[anahtar]?.split("-")?.reversed()?.joinToString(".") ?: "") }
+    val cozulen = remember(yazi) { gunCoz(yazi) }
+    OutlinedTextField(yazi, { yeni ->
+        yazi = yeni.filter { it.isDigit() || it == '.' }.take(10)
+        val g = gunCoz(yazi); if (g != null || yazi.isBlank()) d.ek.sinavTarihiYaz(anahtar, g)
+    }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Sınav / mülakat tarihi (GG.AA.YYYY)") }, isError = yazi.isNotBlank() && cozulen == null,
+        supportingText = { Text(if (cozulen != null) "Bir gün önce ve o sabah hatırlatırız." else "Biliyorsan yaz; hatırlatalım.") },
+        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number))
+}
+
+/** "GG.AA.YYYY" → "YYYY-AA-GG" (geçersizse null) */
+fun gunCoz(s: String): String? {
+    val p = s.trim().split(".")
+    if (p.size != 3) return null
+    val g = p[0].toIntOrNull() ?: return null; val a = p[1].toIntOrNull() ?: return null; val y = p[2].toIntOrNull() ?: return null
+    if (y !in 2020..2100) return null
+    return runCatching { kotlinx.datetime.LocalDate(y, a, g).toString() }.getOrNull()
+}
+
+@Composable
+private fun NotAlani(d: UygulamaDurum, anahtar: String) {
+    var not by remember(anahtar) { mutableStateOf(d.ek.notlar[anahtar] ?: "") }
+    OutlinedTextField(not, { not = it.take(2000) }, Modifier.fillMaxWidth().onFocusChanged { if (!it.isFocused) d.ek.notYaz(anahtar, not) },
+        label = { Text("Notun") }, placeholder = { Text("Başvuru numarası değil; hatırlatma, belge, sınav yeri…") }, minLines = 2, maxLines = 5)
+    // Ekrandan çıkarken de kaydet
+    val guncel by rememberUpdatedState(not)
+    DisposableEffect(anahtar) { onDispose { if (guncel != (d.ek.notlar[anahtar] ?: "")) d.ek.notYaz(anahtar, guncel) } }
 }
 
 @Composable

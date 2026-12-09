@@ -42,7 +42,11 @@ object Denetim {
     }
 
     suspend fun calistir(c: Cekirdek, p: Profil, s: HesapSonuc): List<Bildirim> {
+        // Sessiz saatler (22.00–08.00): hiçbir şey işaretlenmez, bildirimler sabahki ilk denetimde gelir
+        val saat = Clock.System.now().toLocalDateTime(TR).hour
+        if (Depo.oku("sessiz") != "0" && (saat >= 22 || saat < 8)) { Depo.yaz("sonDenetim", Clock.System.now().toString()); return emptyList() }
         val B = mutableListOf<Bildirim>()
+        val ekB = ekBildirimler(s)
         val ad: (Ilan, Pozisyon) -> String = { x, z -> (if (z.i >= 0) z.ad else x.konuKisa) + " · " + x.kurumKisa }
         val hedef: (List<Pair<Ilan, Pozisyon>>) -> Pair<String?, String?> = { L -> if (L.size == 1) L[0].first.id to L[0].second.anahtar else null to null }
         val ilgili = s.ilanlar.flatMap { x -> x.pozisyonlar.filter { it.grup != "uymuyor" }.map { x to it } }
@@ -69,7 +73,7 @@ object Denetim {
         val hazirlik = Depo.oku("hazirlik")?.let { runCatching { JSON.decodeFromString(MapSerializer(String.serializer(), LISTE), it) }.getOrNull() } ?: emptyMap()
         val H = liste("hatirlatilan").toMutableSet()
         val bugun = bugunTr(); val yarin = bugun.plus(DatePeriod(days = 1))
-        val izlenen = s.ilanlar.flatMap { x -> x.pozisyonlar.map { x to it } }.filter { (_, z) -> val d = takip[z.anahtar]; d == "takip" || (z.grup == "uygun" && d != "basvurdum") }
+        val izlenen = s.ilanlar.flatMap { x -> x.pozisyonlar.map { x to it } }.filter { (_, z) -> val d = takip[z.anahtar]; d == "takip" || (z.grup == "uygun" && d !in BASVURU_SONRASI) }
         suspend fun eksikBelge(L: List<Pair<Ilan, Pozisyon>>): String {
             var e = 0
             for (x in L.map { it.first }.distinctBy { it.id }) { val b = runCatching { c.ayrinti(x.id, null).belgeler }.getOrDefault(emptyList()); val h = hazirlik[x.id].orEmpty().toSet(); e += b.count { it.id !in h } }
@@ -92,7 +96,67 @@ object Denetim {
         }
         yazListe("hatirlatilan", H.toList().takeLast(600))
         Depo.yaz("sonDenetim", Clock.System.now().toString())
-        return B.take(3)   // en çok 3 bildirim (eski sürümdeki sınır)
+        return (B + ekB).take(3)   // en çok 3 bildirim (eski sürümdeki sınır)
+    }
+
+    /**
+     * Ek bildirimler: kayıtlı aramaya yeni ilan, kendi girdiğin sınav/mülakat tarihi (bir gün önce + o gün),
+     * haftalık özet (7 günde bir, pazartesi sabahı ve sonrası). Hepsi yerel veriden, motor çağrısı yok.
+     */
+    private fun ekBildirimler(s: HesapSonuc): List<Bildirim> {
+        val B = mutableListOf<Bildirim>()
+        val H = liste("hatirlatilan").toMutableSet()
+        val bugun = bugunTr(); val yarin = bugun.plus(DatePeriod(days = 1))
+        // Sınav / mülakat tarihi
+        val sinav = Depo.oku("sinavTarihi")?.let { runCatching { JSON.decodeFromString(MapSerializer(String.serializer(), String.serializer()), it) }.getOrNull() } ?: emptyMap()
+        val arsiv = Depo.oku("arsiv")?.let { runCatching { JSON.decodeFromString(MapSerializer(String.serializer(), ArsivKayit.serializer()), it) }.getOrNull() } ?: emptyMap()
+        sinav.forEach { (anahtar, gun) ->
+            val g = runCatching { LocalDate.parse(gun) }.getOrNull() ?: return@forEach
+            val ne = if (g == bugun) "bugün" else if (g == yarin) "yarın" else return@forEach
+            if ("$anahtar|sinav|$gun|$ne" in H) return@forEach
+            val a = arsiv[anahtar]
+            B += Bildirim("Sınavın $ne", (a?.let { "${it.ad} · ${it.kurum}" } ?: "Takip ettiğin başvuru") + "\nKimliğini ve sınav giriş belgeni unutma.", a?.ilanId, anahtar)
+            H.add("$anahtar|sinav|$gun|$ne")
+        }
+        // Kayıtlı aramalar: daha önce görülmemiş ilan
+        val aramalar = Depo.oku("aramalar")?.let { runCatching { JSON.decodeFromString(ListSerializer(KayitliArama.serializer()), it) }.getOrNull() } ?: emptyList()
+        if (aramalar.isNotEmpty()) {
+            val gorulen = liste("aramaGorulen").toMutableSet()
+            val ilk = Depo.oku("aramaGorulen") == null
+            aramalar.forEach { a ->
+                val yeni = s.ilanlar.filter { suz(it, a.s) && "${a.ad}|${it.id}" !in gorulen }
+                yeni.forEach { gorulen.add("${a.ad}|${it.id}") }
+                if (!ilk && yeni.isNotEmpty()) B += Bildirim("\"${a.ad}\" aramana ${yeni.size} yeni ilan", yeni.take(4).joinToString("\n") { it.konuKisa + " · " + it.kurumKisa }, yeni.singleOrNull()?.id)
+            }
+            yazListe("aramaGorulen", gorulen.toList().takeLast(3000))
+        }
+        // Haftalık özet
+        if (Depo.oku("haftalik") != "0") {
+            val son = Depo.oku("haftalikSon")?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            if (son == null) Depo.yaz("haftalikSon", bugun.toString())
+            else if (bugun >= son.plus(DatePeriod(days = 7))) {
+                val P = s.ilanlar.flatMap { x -> x.pozisyonlar.map { x to it } }
+                val u = P.count { it.second.grup == "uygun" }; val k = P.count { it.second.grup == "bak" }
+                val hafta = P.count { (x, z) -> z.grup != "uymuyor" && gunTr(x.sure.son)?.let { it >= bugun && it < bugun.plus(DatePeriod(days = 7)) } == true }
+                B += Bildirim("Haftalık özet", "$u kadroya uyuyorsun, $k kadroda şartlarına bakmalısın." + if (hafta > 0) "\nBu hafta $hafta başvurunun son günü." else "")
+                Depo.yaz("haftalikSon", bugun.toString())
+            }
+        }
+        yazListe("hatirlatilan", H.toList().takeLast(600))
+        return B
+    }
+
+    /** İlan süzgeci (liste ekranı ve kayıtlı arama bildirimi aynı kuralı kullanır) */
+    fun suz(x: Ilan, f: Suzgec): Boolean {
+        val q = f.metin.trim().lowercase()
+        if (q.isNotEmpty() && q !in (x.kurum + " " + x.konu + " " + x.pozisyonlar.joinToString(" ") { it.ad }).lowercase()) return false
+        if (f.kurumTur != null && kurumTuru(x) != f.kurumTur) return false
+        if (f.kadroTur != null && x.ozet.tur != f.kadroTur) return false
+        if (f.kpsssiz && x.kpssIster()) return false
+        if (f.mulakatsiz && x.mulakatli()) return false
+        if (f.bolumum && x.pozisyonlar.none { it.bolumTutuyor() }) return false
+        if (f.banaUyan && x.pozisyonlar.none { it.grup != "uymuyor" }) return false
+        return true
     }
 
     /** Ana ekran parçacığı için kısa özet: uygun, kontrol, en yakın son gün */

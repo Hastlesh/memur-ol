@@ -35,8 +35,15 @@ import kotlinx.serialization.builtins.ListSerializer
 fun AraclarBolumu(d: UygulamaDurum) {
     Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Araçlar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
+        AracKart(Icons.Rounded.Dashboard, "Başvuru panom", "Takip, başvuru, sınav ve sonuçların tek yerde; notların ve sınav tarihlerin.") { d.git(Ekran.Pano) }
         AracKart(Icons.Rounded.CalendarMonth, "Başvuru takvimi", "Açık ilanların son günleri ay ay; dokun, takvimine ekle.") { d.git(Ekran.Takvim) }
+        AracKart(Icons.Rounded.School, "KPSS çalışma", "Konu takibi, odak sayacı, çalışma serisi, yanlış defteri, bilgi kartları.") { d.git(Ekran.Calisma) }
         AracKart(Icons.Rounded.Calculate, "KPSS net hesaplayıcı", "Ders ders doğru-yanlışını gir, netini gör; denemelerini kaydet, gelişimini izle.") { d.git(Ekran.NetHesap) }
+        var hepsi by remember { mutableStateOf(false) }
+        (if (hepsi) HESAPLAYICILAR else HESAPLAYICILAR.take(2)).forEach { (k, v) ->
+            AracKart(Icons.Rounded.Functions, v.first, v.second) { d.git(Ekran.Hesap(k)) }
+        }
+        if (!hepsi) TextButton(onClick = { hepsi = true }) { Text("Tüm hesaplayıcılar (${HESAPLAYICILAR.size})") }
     }
 }
 
@@ -67,7 +74,7 @@ fun TakvimEkrani(d: UygulamaDurum) {
     val harita: Map<LocalDate, List<TakvimOge>> = remember(s, d.takip, benim) {
         val L = s?.ilanlar.orEmpty().filter { it.sure.son != null }
         val ogeler = if (benim) L.flatMap { x ->
-            x.pozisyonlar.filter { z -> (z.grup != "uymuyor" || d.takip[z.anahtar] == "takip") && d.takip[z.anahtar] != "basvurdum" }.map { TakvimOge(x, it) }
+            x.pozisyonlar.filter { z -> (z.grup != "uymuyor" || d.takip[z.anahtar] == "takip") && d.takip[z.anahtar] !in BASVURU_SONRASI }.map { TakvimOge(x, it) }
         } else L.map { TakvimOge(it, null) }
         ogeler.mapNotNull { o -> gunTr(o.ilan.sure.son)?.let { it to o } }.groupBy({ it.first }, { it.second })
     }

@@ -73,6 +73,13 @@ jobs:
           ac SIMCTL_CHILD_MEMUROL_EKRAN=profil;   xcrun simctl io "$CIHAZ" screenshot ../ekran/4_profil.png
           ac SIMCTL_CHILD_MEMUROL_EKRAN=sihirbaz; xcrun simctl io "$CIHAZ" screenshot ../ekran/5_bilgi_girisi.png
           ac SIMCTL_CHILD_MEMUROL_EKRAN=uygun SIMCTL_CHILD_MEMUROL_TEMA=koyu; xcrun simctl io "$CIHAZ" screenshot ../ekran/6_koyu_tema.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=rehber; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_rehber.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=takvim; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_takvim.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=pano; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_pano.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=calisma; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_calisma.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=net; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_net.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=ayarlar; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_ayarlar.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=yas; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_yas.png
           echo "=== ÇALIŞIYOR MU ==="; xcrun simctl spawn "$CIHAZ" launchctl list | grep -i memurol || echo "UYGULAMA ÇALIŞMIYOR — çökmüş olabilir"
           echo "=== HATA KAYITLARI ==="; xcrun simctl spawn "$CIHAZ" log show --last 3m --style compact --predicate 'process == "MemurOl"' 2>/dev/null | grep -iE "error|fault|crash|exception|uncaught|kotlin" | head -n 60 || true
           ls -la ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i memurol || echo "çökme raporu yok"

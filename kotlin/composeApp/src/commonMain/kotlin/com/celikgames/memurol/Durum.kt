@@ -43,6 +43,16 @@ sealed interface Ekran {
     data object Takvim : Ekran
     /** KPSS net hesaplayıcı + deneme geçmişi */
     data object NetHesap : Ekran
+    /** İki ilanı yan yana */
+    data object Karsilastir : Ekran
+    /** Başvuru panosu (takip → başvurdum → sınav → sonuç) */
+    data object Pano : Ekran
+    /** Çalışma: konu listesi, odak sayacı, seri, yanlış defteri, bilgi kartları */
+    data object Calisma : Ekran
+    /** Hesaplayıcılar: yas | gecerlilik | kademe | izin | boykilo */
+    data class Hesap(val tur: String) : Ekran
+    /** Ayarlar: görünüm, bildirim, profiller, yedek */
+    data object Ayarlar : Ekran
 }
 
 /** "Örnek profille dene": bilgi girmeden uygulamanın tamamını görmek için (kendi bilgilerini girince silinir) */
@@ -55,6 +65,8 @@ val ORNEK_PROFIL = Profil(
 /** Uygulamanın tüm durumu. Ekranlar yalnız bunu okur; değişiklik buradaki fonksiyonlarla yapılır. */
 class UygulamaDurum(private val kapsam: CoroutineScope) {
     val cekirdek = Cekirdek()
+    /** Yeni özelliklerin yerel durumu (süzgeç, pano, çalışma, görünüm…) */
+    val ek = Ekler()
 
     var tema by mutableStateOf(Depo.oku("tema") ?: "oto")
     var profil by mutableStateOf(Depo.oku("profil")?.let { runCatching { JSON.decodeFromString(Profil.serializer(), it) }.getOrNull() })
@@ -182,7 +194,8 @@ class UygulamaDurum(private val kapsam: CoroutineScope) {
     }
 
     fun profilKaydet() {
-        val p = taslak.copy(ad = "Ben", genel = taslak.genel != false)
+        val p = taslak.copy(ad = yeniProfilAdi ?: profil?.ad?.takeIf { it != "Örnek" } ?: "Ben", genel = taslak.genel != false)
+        yeniProfilAdi = null
         val ilkKez = profil == null || ornek
         if (ornek) { ornek = false; Depo.yaz("ornek", null) }
         profil = p; Depo.yaz("profil", JSON.encodeToString(Profil.serializer(), p))
@@ -212,6 +225,37 @@ class UygulamaDurum(private val kapsam: CoroutineScope) {
         }
         takip = takip.toMutableMap().apply { if (d == null) remove(anahtar) else put(anahtar, d) }
         Depo.yaz("takip", JSON.encodeToString(MapSerializer(String.serializer(), String.serializer()), takip))
+        // Pano için özet: ilan süresi geçip listeden düşse de başvuru kaydı kalır
+        if (d == null) ek.arsivle(anahtar, null)
+        else tumPozisyonlar().firstOrNull { it.second.anahtar == anahtar }?.let { (x, z) ->
+            ek.arsivle(anahtar, ArsivKayit(x.id, if (z.i >= 0) z.ad else x.konuKisa, x.kurumKisa, x.sure.son))
+        }
+    }
+
+    /** Kayıtlı başka bir profile geç (aile / arkadaş için bakmak). Şu anki profil kendi adıyla saklanır. */
+    fun profilGec(k: KayitliProfil) {
+        profil?.let { if (!ornek) ek.profilSakla(it.ad?.takeIf { a -> a != "Ben" && a != "Örnek" } ?: "Ben", it) }
+        if (ornek) { ornek = false; Depo.yaz("ornek", null) }
+        profil = k.p; Depo.yaz("profil", JSON.encodeToString(Profil.serializer(), k.p))
+        kapsam.launch { hesapla() }
+    }
+    /** Yeni profil (başka biri için): şu anki saklanır, sihirbaz boş açılır, adı verilir */
+    var yeniProfilAdi: String? = null
+    fun baskasiIcin(ad: String) {
+        profil?.let { if (!ornek) ek.profilSakla(it.ad?.takeIf { a -> a != "Örnek" } ?: "Ben", it) }
+        yeniProfilAdi = ad.trim().ifBlank { "Profil ${ek.profiller.size + 1}" }
+        taslak = Profil(); git(Ekran.Sihirbaz(0)); sayacGuncelle()
+    }
+
+    /** Yedekten dönüş: tüm durum yeniden okunur */
+    fun yedektenYukle(metin: String): Int? {
+        val n = Yedek.iceAktar(metin) ?: return null
+        profil = Depo.oku("profil")?.let { runCatching { JSON.decodeFromString(Profil.serializer(), it) }.getOrNull() }
+        takip = haritaOku("takip")
+        hazirlik = Depo.oku("hazirlik")?.let { runCatching { JSON.decodeFromString(MapSerializer(String.serializer(), ListSerializer(String.serializer())), it) }.getOrNull() } ?: emptyMap()
+        tema = Depo.oku("tema") ?: "oto"
+        kapsam.launch { hesapla() }
+        return n
     }
     fun belgeDegis(ilanId: String, belgeId: String) {
         val s = (hazirlik[ilanId] ?: emptyList()).toMutableSet().apply { if (!add(belgeId)) remove(belgeId) }

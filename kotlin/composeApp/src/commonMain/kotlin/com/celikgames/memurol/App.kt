@@ -16,8 +16,15 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun App(d: UygulamaDurum) {
-    MemurOlTema(d.tema) {
+    val yogunluk = androidx.compose.ui.platform.LocalDensity.current
+    MemurOlTema(d.tema, d.ek.karsitlik) {
+      // Yazı boyutu ayarı: telefonun kendi ölçeğinin üstüne çarpılır
+      androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides
+          androidx.compose.ui.unit.Density(yogunluk.density, yogunluk.fontScale * d.ek.yaziOlcek)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            // İlk açılış: kısa tanıtım (yeni kullanıcı). Var olan kullanıcıya bir kez "yenilikler".
+            if (d.profil == null && !d.ek.tanitimGoruldu) { TanitimTuru(d); return@Surface }
+            if (d.profil != null && !d.ek.yeniliklerGoruldu && !d.ornek && d.istatistikSoruldu) YeniliklerPenceresi(d)
             when (val e = d.ekran) {
                 Ekran.Karsilama -> KarsilamaEkrani(d)
                 is Ekran.Sihirbaz -> SihirbazEkrani(d, e.adim)
@@ -26,9 +33,15 @@ fun App(d: UygulamaDurum) {
                 is Ekran.RehberYazi -> RehberYaziEkrani(d, e.id)
                 Ekran.Takvim -> TakvimEkrani(d)
                 Ekran.NetHesap -> NetHesapEkrani(d)
+                Ekran.Karsilastir -> KarsilastirEkrani(d)
+                Ekran.Pano -> PanoEkrani(d)
+                Ekran.Calisma -> CalismaEkrani(d)
+                is Ekran.Hesap -> HesapEkrani(d, e.tur)
+                Ekran.Ayarlar -> AyarlarEkrani(d)
             }
             if (!d.istatistikSoruldu) IstatistikIzni(d)
         }
+      }
     }
 }
 

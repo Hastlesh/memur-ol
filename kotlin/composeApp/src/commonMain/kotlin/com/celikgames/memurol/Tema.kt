@@ -54,9 +54,13 @@ private val KOYU = darkColorScheme(
 
 /** tema: "oto" | "acik" | "koyu" */
 @Composable
-fun MemurOlTema(tema: String, icerik: @Composable () -> Unit) {
+fun MemurOlTema(tema: String, karsitlik: Boolean = false, icerik: @Composable () -> Unit) {
     val koyu = when (tema) { "acik" -> false; "koyu" -> true; else -> isSystemInDarkTheme() }
+    var renk = if (koyu) KOYU else ACIK
+    // Yüksek karşıtlık: soluk yazılar ana yazı rengine yaklaşır, kenarlar belirginleşir
+    if (karsitlik) renk = if (koyu) renk.copy(onSurfaceVariant = Color(0xFFE4DEF5), outline = Color(0xFF8E86AA), background = Color.Black, surface = Color(0xFF121018))
+                         else renk.copy(onSurfaceVariant = Color(0xFF2E2A40), outline = Color(0xFF6E6688), background = Color.White, primary = Color(0xFF2F138F))
     androidx.compose.runtime.CompositionLocalProvider(LocalDurum provides if (koyu) KOYU_DURUM else ACIK_DURUM) {
-        MaterialTheme(colorScheme = if (koyu) KOYU else ACIK, content = icerik)
+        MaterialTheme(colorScheme = renk, content = icerik)
     }
 }

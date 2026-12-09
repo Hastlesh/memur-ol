@@ -13,7 +13,18 @@ fun MainViewController(kopru: IosKopru?) = ComposeUIViewController {
         gosterimHazirla()
         UygulamaDurum(kapsam).also { d ->
             ortam("MEMUROL_TEMA")?.let { d.temaDegis(it) }
-            when (val e = ortam("MEMUROL_EKRAN")) { null -> {}; "sihirbaz" -> d.sihirbazAc(1); else -> d.hedefAc(null, null, e) }
+            when (val e = ortam("MEMUROL_EKRAN")) {
+                null, "tanitim" -> {}
+                "sihirbaz" -> d.sihirbazAc(1)
+                "rehber" -> { d.hedefAc(null, null, "uygun"); d.sekme = 3 }
+                "takvim" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Takvim) }
+                "pano" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Pano) }
+                "calisma" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Calisma) }
+                "net" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.NetHesap) }
+                "ayarlar" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Ayarlar) }
+                "yas" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Hesap("yas")) }
+                else -> d.hedefAc(null, null, e)
+            }
         }
     }
     App(durum)
@@ -29,6 +40,11 @@ private fun ortam(ad: String): String? = NSProcessInfo.processInfo.environment[a
 
 private fun gosterimHazirla() {
     if (ortam("MEMUROL_ISTATISTIK_SORMA") == "1" || ortam("MEMUROL_ORNEK") == "1") Depo.yaz("istatistik", "hayir")
+    // Gösterimde tanıtım turu ve "yenilikler" penceresi atlanır (MEMUROL_EKRAN=tanitim hariç)
+    if (ortam("MEMUROL_GOSTERIM") == "1") {
+        Depo.yaz("tanitim", if (ortam("MEMUROL_EKRAN") == "tanitim") null else "1")
+        Depo.yaz("yenilikler", YENILIK_SURUM)
+    }
     if (ortam("MEMUROL_ORNEK") == "1") {
         Depo.yaz("bildirim", "kapali")
         Depo.yaz("profil", JSON.encodeToString(Profil.serializer(), Profil(

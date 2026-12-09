@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlinx.datetime.plus
+import kotlinx.datetime.daysUntil
 
 @Composable
 fun AnaEkran(d: UygulamaDurum) {
@@ -80,6 +81,7 @@ private fun UygunSekmesi(d: UygulamaDurum) {
         item { UstSatir(d) }
         if (d.ornek) item { OrnekSerit(d) }
         item { OzetKahraman(uygun.size, bak.size, yok, s.ilanlar.size) }
+        item { GeriSayimKart(d, P) }
         item { SonGunlerKart(d, P) }
         if (s.profil.doluluk < 100 || s.profil.eksikler.isNotEmpty()) item { TamlikKart(d, s.profil) }
         if (takipte.isNotEmpty()) { item { Bolum("Takip ettiklerin", takipte.size) }; items(takipte, key = { "t" + it.second.anahtar }) { (x, z) -> PozKart(d, x, z) } }
@@ -91,6 +93,36 @@ private fun UygunSekmesi(d: UygulamaDurum) {
         if (s.profil.hedefPuan.isNotEmpty() && s.profil.enYuksekPuan > 0) item { HedefKart(s.profil) }
     }
     Konfeti(d.konfeti)
+    }
+}
+
+/** En yakın son gün (takip ya da uygun, başvurulmamış) için geri sayım + pano kısayolu */
+@Composable
+private fun GeriSayimKart(d: UygulamaDurum, P: List<Pair<Ilan, Pozisyon>>) {
+    val bugun = remember { bugunTr() }
+    val yakin = remember(P, d.takip) {
+        P.filter { (x, z) -> (d.takip[z.anahtar] == "takip" || z.grup == "uygun") && d.takip[z.anahtar] !in BASVURU_SONRASI && x.sure.kod !in setOf("gecti", "acilmadi") }
+            .mapNotNull { (x, z) -> gunTr(x.sure.son)?.let { Triple(x, z, it) } }.filter { it.third >= bugun }.minByOrNull { it.third }
+    }
+    val panoSay = d.takip.size
+    if (yakin == null && panoSay == 0) return
+    Kart(Modifier.padding(horizontal = 16.dp), tikla = { d.git(Ekran.Pano) }) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (yakin != null) {
+                val kalan = bugun.daysUntil(yakin.third)
+                Column(Modifier.clip(RoundedCornerShape(14.dp)).background(if (kalan <= 2) LocalDurum.current.yokZemin else MaterialTheme.colorScheme.primaryContainer).padding(horizontal = 14.dp, vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(if (kalan == 0) "BUGÜN" else "$kalan", fontWeight = FontWeight.ExtraBold, fontSize = if (kalan == 0) 16.sp else 26.sp,
+                        color = if (kalan <= 2) LocalDurum.current.yok else MaterialTheme.colorScheme.primary)
+                    if (kalan > 0) Text("gün", fontSize = 11.sp)
+                }
+                Column(Modifier.weight(1f)) {
+                    Text("En yakın son gün", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(yakin.second.ad + " · " + yakin.first.kurumKisa, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            } else Text("Başvuru panon", Modifier.weight(1f), fontWeight = FontWeight.Bold)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) { Icon(Icons.Rounded.Dashboard, "Başvuru panosu", tint = MaterialTheme.colorScheme.primary); Text("Pano · $panoSay", fontSize = 11.sp) }
+        }
     }
 }
 
@@ -114,7 +146,7 @@ private fun OrnekSerit(d: UygulamaDurum) {
 private fun SonGunlerKart(d: UygulamaDurum, P: List<Pair<Ilan, Pozisyon>>) {
     val bugun = remember { bugunTr() }
     val harita = remember(P, d.takip) {
-        P.filter { (x, z) -> (z.grup != "uymuyor" || d.takip[z.anahtar] == "takip") && d.takip[z.anahtar] != "basvurdum" && x.sure.son != null && x.sure.kod != "acilmadi" }
+        P.filter { (x, z) -> (z.grup != "uymuyor" || d.takip[z.anahtar] == "takip") && d.takip[z.anahtar] !in BASVURU_SONRASI && x.sure.son != null && x.sure.kod != "acilmadi" }
             .groupBy { gunTr(it.first.sure.son) }
     }
     val gunler = remember(bugun) { (0 until 14).map { bugun.plus(kotlinx.datetime.DatePeriod(days = it)) } }
@@ -234,7 +266,8 @@ fun PozKart(d: UygulamaDurum, x: Ilan, z: Pozisyon) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DurumHap(z.grup)
             val t = d.takip[z.anahtar]
-            if (t != null) DurumHap("bak", if (t == "basvurdum") "Başvurdun" else "Takipte")
+            if (t != null) DurumHap("bak", asamaAd(t))
+            z.uyumYuzde()?.takeIf { z.grup != "uygun" }?.let { Soluk("%$it uyum") }
             Spacer(Modifier.weight(1f))
             Text(kalanYaz(x.sure), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = if (x.sure.kod in setOf("bugun", "az")) dr.mercan else MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -248,30 +281,94 @@ fun PozKart(d: UygulamaDurum, x: Ilan, z: Pozisyon) {
 @Composable
 private fun IlanlarSekmesi(d: UygulamaDurum) {
     val s = d.sonuc ?: return
-    var ara by remember { mutableStateOf("") }
-    var bana by remember { mutableStateOf(false) }
-    val q = ara.trim().lowercase()
-    val L = s.ilanlar.filter { x ->
-        (q.isEmpty() || (x.kurum + " " + x.konu + " " + x.pozisyonlar.joinToString(" ") { it.ad }).lowercase().contains(q)) &&
-            (!bana || x.pozisyonlar.any { it.grup != "uymuyor" })
-    }.sortedWith(compareBy({ it.sure.son ?: "9999" }))
+    val f = d.ek.suzgec
+    var gizlileriGoster by remember { mutableStateOf(false) }
+    var suzgecAcik by remember { mutableStateOf(false) }
+    var kaydetSor by remember { mutableStateOf(false) }
+    // Süzme/sıralama yalnız liste ya da süzgeç değişince yeniden yapılır (her çizimde değil)
+    val L = remember(s, f, d.ek.gizli, gizlileriGoster) {
+        val uyum: (Ilan) -> Int = { x -> x.pozisyonlar.maxOfOrNull { z -> if (z.grup == "uygun") 100 else z.uyumYuzde() ?: 0 } ?: 0 }
+        s.ilanlar.filter { x -> (x.id in d.ek.gizli) == gizlileriGoster && Denetim.suz(x, f) }.let { M ->
+            when (f.siralama) {
+                "yeni" -> M.sortedByDescending { it.eklendi }
+                "kadro" -> M.sortedByDescending { it.ozet.kisi ?: it.pozisyonlar.sumOf { z -> z.adet ?: 0 } }
+                "uyum" -> M.sortedByDescending(uyum)
+                else -> M.sortedBy { it.sure.son ?: "9999" }
+            }
+        }
+    }
+    val suzgecSayi = listOf(f.kurumTur != null, f.kadroTur != null, f.kpsssiz, f.mulakatsiz, f.bolumum, f.banaUyan).count { it }
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { UstSatir(d) }
         item {
             Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(ara, { ara = it }, Modifier.fillMaxWidth(), placeholder = { Text("Kurum, kadro ara (ör. zabıta, Ankara)") },
-                    leadingIcon = { Icon(Icons.Rounded.Search, null) }, singleLine = true, shape = RoundedCornerShape(16.dp))
+                OutlinedTextField(f.metin, { d.ek.suzgecDegis(f.copy(metin = it)) }, Modifier.fillMaxWidth(), placeholder = { Text("Kurum, kadro ara (ör. zabıta, Ankara)") },
+                    leadingIcon = { Icon(Icons.Rounded.Search, null) }, singleLine = true, shape = RoundedCornerShape(16.dp),
+                    trailingIcon = { if (f.metin.isNotEmpty()) IconButton(onClick = { d.ek.suzgecDegis(f.copy(metin = "")) }) { Icon(Icons.Rounded.Close, "Aramayı temizle") } })
+                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item { FilterChip(suzgecAcik || suzgecSayi > 0, { suzgecAcik = !suzgecAcik }, { Text(if (suzgecSayi > 0) "Süzgeç · $suzgecSayi" else "Süzgeç") }, leadingIcon = { Icon(Icons.Rounded.Tune, null, Modifier.size(16.dp)) }) }
+                    item { FilterChip(f.banaUyan, { d.ek.suzgecDegis(f.copy(banaUyan = !f.banaUyan)) }, { Text("Bana uyanlar") }) }
+                    items(d.ek.aramalar, key = { "a" + it.ad }) { a ->
+                        InputChip(a.s == f, { d.ek.suzgecDegis(if (a.s == f) Suzgec(siralama = f.siralama) else a.s) }, { Text(a.ad) },
+                            leadingIcon = { Icon(Icons.Rounded.Bookmark, null, Modifier.size(16.dp)) },
+                            trailingIcon = { Icon(Icons.Rounded.Close, "Kayıtlı aramayı sil", Modifier.size(16.dp).clickableNoRipple { d.ek.aramaSil(a.ad) }) })
+                    }
+                }
+                if (suzgecAcik) SuzgecKart(d, f)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    FilterChip(!bana, { bana = false }, { Text("Hepsi · ${s.ilanlar.size}") })
-                    FilterChip(bana, { bana = true }, { Text("Bana uyanlar") })
+                    Text("${L.size} ilan", fontWeight = FontWeight.Bold)
+                    Soluk(when (d.kaynak) { "canli" -> "· güncel"; "onbellek" -> "· çevrimdışı"; else -> "· kayıtlı liste" })
                     Spacer(Modifier.weight(1f))
-                    Soluk(when (d.kaynak) { "canli" -> "Güncel"; "onbellek" -> "Çevrimdışı"; else -> "Kayıtlı liste" })
+                    if (!f.bos) TextButton(onClick = { kaydetSor = true }) { Icon(Icons.Rounded.BookmarkAdd, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("Aramayı kaydet") }
                 }
             }
         }
-        if (L.isEmpty()) item { Soluk("Aramana uyan açık ilan yok.", Modifier.padding(20.dp)) }
+        if (L.isEmpty()) item { Soluk(if (gizlileriGoster) "Gizlediğin ilan yok." else "Aramana uyan açık ilan yok. Süzgeçleri gevşet.", Modifier.padding(20.dp)) }
         items(L, key = { it.id }) { x -> IlanKart(d, x) }
+        if (d.ek.gizli.isNotEmpty() || gizlileriGoster) item {
+            TextButton(onClick = { gizlileriGoster = !gizlileriGoster }, Modifier.padding(horizontal = 12.dp)) {
+                Text(if (gizlileriGoster) "Listeye dön" else "Gizlediğin ilanlar (${d.ek.gizli.count { g -> s.ilanlar.any { it.id == g } }})")
+            }
+        }
         item { Soluk(RESMI_DEGIL, Modifier.padding(20.dp)) }
+    }
+    if (kaydetSor) {
+        var ad by remember { mutableStateOf(f.metin.ifBlank { "Aramam ${d.ek.aramalar.size + 1}" }) }
+        AlertDialog(onDismissRequest = { kaydetSor = false }, title = { Text("Aramayı kaydet") },
+            text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(ad, { ad = it.take(30) }, singleLine = true, label = { Text("Ad") })
+                Soluk("Bildirimler açıksa bu aramaya yeni ilan düşünce haber veririz.")
+            } },
+            confirmButton = { Button(onClick = { d.ek.aramaKaydet(ad.trim().ifBlank { "Aramam" }, f); kaydetSor = false }) { Text("Kaydet") } },
+            dismissButton = { TextButton(onClick = { kaydetSor = false }) { Text("Vazgeç") } })
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SuzgecKart(d: UygulamaDurum, f: Suzgec) {
+    Kart {
+        Text("Kurum", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            KURUM_TURLERI.forEach { (k, ad) -> FilterChip(f.kurumTur == k, { d.ek.suzgecDegis(f.copy(kurumTur = if (f.kurumTur == k) null else k)) }, { Text(ad) }) }
+        }
+        Text("Kadro türü", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            KADRO_TURLERI.forEach { (k, ad) -> FilterChip(f.kadroTur == k, { d.ek.suzgecDegis(f.copy(kadroTur = if (f.kadroTur == k) null else k)) }, { Text(ad) }) }
+        }
+        Text("Şartlar", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            FilterChip(f.kpsssiz, { d.ek.suzgecDegis(f.copy(kpsssiz = !f.kpsssiz)) }, { Text("KPSS'siz") })
+            FilterChip(f.mulakatsiz, { d.ek.suzgecDegis(f.copy(mulakatsiz = !f.mulakatsiz)) }, { Text("Sözlü sınavsız") })
+            if (d.profil?.bolum?.isNotBlank() == true) FilterChip(f.bolumum, { d.ek.suzgecDegis(f.copy(bolumum = !f.bolumum)) }, { Text("Bölümüm geçenler") })
+        }
+        Text("Sıralama", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("son" to "Son güne göre", "yeni" to "Yeni eklenen", "kadro" to "Kadro sayısı", "uyum" to "Bana uyum").forEach { (k, ad) ->
+                FilterChip(f.siralama == k, { d.ek.suzgecDegis(f.copy(siralama = k)) }, { Text(ad) })
+            }
+        }
+        if (!f.bos) TextButton(onClick = { d.ek.suzgecDegis(Suzgec(siralama = f.siralama)) }) { Text("Süzgeçleri temizle") }
     }
 }
 
@@ -356,10 +453,8 @@ private fun ProfilSekmesi(d: UygulamaDurum) {
         }
         item {
             Kart(Modifier.padding(horizontal = 16.dp)) {
-                Baslik("Görünüm")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("oto" to "Otomatik", "acik" to "Açık", "koyu" to "Koyu").forEach { (k, ad) -> FilterChip(d.tema == k, { d.temaDegis(k) }, { Text(ad) }) }
-                }
+                OutlinedButton(onClick = { d.git(Ekran.Pano) }, Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Dashboard, null); Spacer(Modifier.width(8.dp)); Text("Başvuru panom") }
+                OutlinedButton(onClick = { d.git(Ekran.Ayarlar) }, Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Settings, null); Spacer(Modifier.width(8.dp)); Text("Ayarlar: görünüm, bildirim, profiller, yedek") }
             }
         }
         item {

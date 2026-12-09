@@ -91,11 +91,12 @@ actual fun paylas(metin: String) {
 actual fun simdiIso(): String = NSISO8601DateFormatter().stringFromDate(NSDate())
 
 /** Düzenleyici kapanınca ekranı kapatır (delegate zayıf tutulur → burada güçlü referans). */
-private object TakvimDelege : platform.darwin.NSObject(), platform.EventKitUI.EKEventEditViewDelegateProtocol {
+private class TakvimDelegeSinif : platform.darwin.NSObject(), platform.EventKitUI.EKEventEditViewDelegateProtocol {
     override fun eventEditViewController(controller: platform.EventKitUI.EKEventEditViewController, didCompleteWithAction: platform.EventKitUI.EKEventEditViewAction) {
         controller.dismissViewControllerAnimated(true, null)
     }
 }
+private val TakvimDelege = TakvimDelegeSinif()
 
 actual fun takvimeEkle(baslik: String, not: String, gun: String) {
     val depo = platform.EventKit.EKEventStore()
