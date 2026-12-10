@@ -43,12 +43,28 @@ final class Kopru: NSObject, IosKopru {
     /// Gösterim modu (yalnız simülatör testi, CI ortam değişkeni): reklam ve takip izni penceresi yok — mağaza ekran görüntüleri için
     static let gosterim = ProcessInfo.processInfo.environment["MEMUROL_GOSTERIM"] == "1"
 
+    private var izinSoruluyor = false
+    private var bekleyenSeritler: [GADBannerView] = []
+
+    /// İzin penceresi yalnız uygulama etkinken ve 1 sn sonra istenir (Apple 2.1); cevapsız dönerse sonraki öne gelişte tekrar.
+    /// Hiçbir reklam isteği cevaptan önce yapılmaz.
     func reklamlariBaslat() {
-        guard !reklamBasladi, !Kopru.gosterim else { return }
-        reklamBasladi = true
-        ATTrackingManager.requestTrackingAuthorization { _ in
-            DispatchQueue.main.async {
-                GADMobileAds.sharedInstance().start { _ in self.gecisYukle() }
+        guard !reklamBasladi, !izinSoruluyor, !Kopru.gosterim else { return }
+        izinSoruluyor = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            guard UIApplication.shared.applicationState == .active else { self.izinSoruluyor = false; return }
+            ATTrackingManager.requestTrackingAuthorization { durum in
+                DispatchQueue.main.async {
+                    self.izinSoruluyor = false
+                    if durum == .notDetermined { return }
+                    guard !self.reklamBasladi else { return }
+                    self.reklamBasladi = true
+                    GADMobileAds.sharedInstance().start { _ in
+                        self.gecisYukle()
+                        self.bekleyenSeritler.forEach { $0.load(GADRequest()) }
+                        self.bekleyenSeritler.removeAll()
+                    }
+                }
             }
         }
     }
@@ -61,7 +77,7 @@ final class Kopru: NSObject, IosKopru {
         let b = GADBannerView(adSize: GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(genislik))
         b.adUnitID = seritBirimi
         b.rootViewController = Kopru.ustDenetleyici()
-        b.load(GADRequest())
+        if reklamBasladi { b.load(GADRequest()) } else { bekleyenSeritler.append(b) }
         return b
     }
     func gecisGoster() -> Bool {
