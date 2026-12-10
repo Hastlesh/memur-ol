@@ -1,5 +1,5 @@
 {
-"sonGun": "20261209",
+"sonGun": "20261210",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -777,7 +777,29 @@
 "20261209-4-10": "akademik",
 "20261209-4-12": "alım ilanı değil",
 "20261209-4-7": "istanbul-ili-zeytinburnu-belediye-baskanligi-ilk-defa-atanma-88d5fa02",
-"20261209-4-11": "munzur-universitesi-rektorlugu-657-4-b-sozlesmeli-personel-a-da28cce0"
+"20261209-4-11": "munzur-universitesi-rektorlugu-657-4-b-sozlesmeli-personel-a-da28cce0",
+"20261210-4-1": "alım ilanı değil",
+"20261210-4-2": "alım ilanı değil",
+"20261210-4-3": "alım ilanı değil",
+"20261210-4-4": "alım ilanı değil",
+"20261210-4-5": "alım ilanı değil",
+"20261210-4-6": "alım ilanı değil",
+"20261210-4-7": "alım ilanı değil",
+"20261210-4-8": "alım ilanı değil",
+"20261210-4-9": "alım ilanı değil",
+"20261210-4-10": "iptal",
+"20261210-4-11": "iptal",
+"20261210-4-12": "alım ilanı değil",
+"20261210-4-14": "iptal",
+"20261210-4-15": "akademik",
+"20261210-4-19": "akademik",
+"20261210-4-20": "akademik",
+"20261210-4-21": "akademik",
+"20261210-4-22": "alım ilanı değil",
+"20261210-4-13": "bursa-teknik-universitesi-rektorlugu-4-b-sozlesmeli-personel-8573aff9",
+"20261210-4-16": "karabuk-ili-safranbolu-belediye-baskanligi-ilk-defa-atanmak--ab8b4a44",
+"20261210-4-17": "nigde-ili-bozkoy-belediye-baskanligi-alim-ilani-22b25b86",
+"20261210-4-18": "nukleer-duzenleme-kurumu-nukleer-duzenleme-kurumu-personel-a-9cde0e48"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1435,6 +1457,46 @@
 "kurum": "Munzur Üniversitesi Rektörlüğü: 657 / 4-B SÖZLEŞMELİ PERSONEL ALIM İLANI",
 "son": "2026-12-23",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-11.pdf"
+},
+"bursa-teknik-universitesi-rektorlugu-4-b-sozlesmeli-personel-8573aff9": {
+"ad": "20261210-4-13",
+"gun": "20261210",
+"anahtar": "bursa teknik universitesi rektorlugu",
+"kurum": "Bursa Teknik Üniversitesi Rektörlüğü: 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2026-12-28",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-13.pdf"
+},
+"karabuk-ili-safranbolu-belediye-baskanligi-ilk-defa-atanmak--ab8b4a44": {
+"ad": "20261210-4-16",
+"gun": "20261210",
+"anahtar": "karabuk ili safranbolu belediye baskanligi",
+"kurum": "Karabük İli Safranbolu Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2027-01-28",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-16.pdf"
+},
+"nigde-ili-bozkoy-belediye-baskanligi-alim-ilani-22b25b86": {
+"ad": "20261210-4-17",
+"gun": "20261210",
+"anahtar": "nigde ili bozkoy belediye baskanligi",
+"kurum": "Niğde İli Bozköy Belediye Başkanlığı: ALIM İLANI",
+"son": "2027-01-21",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-17.pdf"
+},
+"nukleer-duzenleme-kurumu-nukleer-duzenleme-kurumu-personel-a-9cde0e48": {
+"ad": "20261210-4-18",
+"gun": "20261210",
+"anahtar": "nukleer duzenleme kurumu",
+"kurum": "Nükleer Düzenleme Kurumu: NÜKLEER DÜZENLEME KURUMU PERSONEL ALIMI GİRİŞ SINAVI İLANI GENEL AÇIKLAMALAR",
+"son": "2027-01-01",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-18.pdf"
+},
+"kariyer-kapisi-821e19f7-68cb-4a86-ab43-808a1aa7ee69": {
+"ad": "kk-821e19f7-68cb-4a86-ab43-808a1aa7ee69",
+"gun": "20261210",
+"anahtar": "bursa teknik universitesi rektorlugu",
+"kurum": "BURSA TEKNİK ÜNİVERSİTESİ REKTÖRLÜĞÜ: 2 SÖZLEŞMELİ DESTEK PERSONELİ ALIMI",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=821e19f7-68cb-4a86-ab43-808a1aa7ee69"
 }
 },
 "notlar": [
@@ -1928,6 +1990,55 @@
 "anahtar": "kutahya saglik bilimleri universitesi rektorlugu",
 "tarihler": [
 "20261130"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261210-4-10",
+"anahtar": "ankara haci bayram veli universitesi rektorlugu",
+"tarihler": [
+"20261209"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261210-4-11",
+"anahtar": "mersin universitesi rektorlugu",
+"tarihler": [
+"20261203",
+"20261217",
+"20261230",
+"20270115",
+"20270201"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261210-4-14",
+"anahtar": "enerji piyasasi duzenleme kurumu",
+"tarihler": [
+"20030404",
+"20060203",
+"20070404",
+"20110303",
+"20200723",
+"20220609",
+"20221124",
+"20230727",
+"20230829",
+"20250925",
+"20260219",
+"20260827",
+"20260903",
+"20261008",
+"20261015",
+"20261022",
+"20261104",
+"20261112",
+"20261119",
+"20261126",
+"20261130",
+"20480327"
 ]
 }
 ]
