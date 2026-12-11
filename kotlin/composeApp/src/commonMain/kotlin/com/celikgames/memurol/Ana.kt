@@ -440,7 +440,7 @@ private fun ProfilSekmesi(d: UygulamaDurum) {
                 zamanTr(d.sonDenetim)?.let { Soluk("Son arka plan kontrolü: $it") }
             }
         }
-        item {
+        if (Analitik.destekli) item {
             Kart(Modifier.padding(horizontal = 16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {

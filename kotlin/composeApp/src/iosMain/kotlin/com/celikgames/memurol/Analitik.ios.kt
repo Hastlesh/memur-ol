@@ -1,8 +1,9 @@
 package com.celikgames.memurol
 
-/** iOS: Firebase Analytics Swift tarafında (IosKopru). Toplama varsayılan kapalı (Info.plist), izin verilince açılır. */
+/** iPhone'da istatistik toplanmaz (Apple 5.1.1(iv), 2026-12-11 reddi). Firebase iOS'tan kaldırıldı. */
 actual object Analitik {
-    actual fun etkin(acik: Boolean) { IosAyar.kopru?.analitikEtkin(acik) }
-    actual fun olay(ad: String, prm: Map<String, String>) { IosAyar.kopru?.analitikOlay(ad.take(40), prm) }
-    actual fun ozellik(ad: String, deger: String?) { IosAyar.kopru?.analitikOzellik(ad.take(24), deger?.take(36)) }
+    actual val destekli: Boolean = false
+    actual fun etkin(acik: Boolean) {}
+    actual fun olay(ad: String, prm: Map<String, String>) {}
+    actual fun ozellik(ad: String, deger: String?) {}
 }

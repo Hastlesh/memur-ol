@@ -1,16 +1,14 @@
 import SwiftUI
 import BackgroundTasks
 import AppTrackingTransparency
-import FirebaseCore
 import GoogleMobileAds
 import ComposeApp
 
 let ARKA_GOREV = "com.celikgames.memurol.denetim"
 
-/// Açılış: Firebase (ayar dosyası varsa), arka plan görevi kaydı. Reklamlar, Apple'ın takip izni sorulduktan SONRA başlar.
+/// Açılış: arka plan görevi kaydı. Reklamlar, Apple'ın takip izni sorulduktan SONRA başlar. iPhone'da istatistik (Firebase) YOK.
 final class UygulamaTemsilcisi: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        if Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil { FirebaseApp.configure() }
         BGTaskScheduler.shared.register(forTaskWithIdentifier: ARKA_GOREV, using: nil) { gorev in
             Kopru.paylasilan.arkaDenetimPlanla()   // bir sonrakini şimdiden planla
             IosKopruKt.arkaDenetimYap { tamam in gorev.setTaskCompleted(success: tamam.boolValue) }

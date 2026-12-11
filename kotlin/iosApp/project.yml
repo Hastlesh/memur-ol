@@ -5,10 +5,8 @@ options:
   bundleIdPrefix: com.celikgames
   deploymentTarget:
     iOS: "16.4"
+# Firebase iPhone'dan KALDIRILDI (2026-12-11, Apple 5.1.1(iv)): iOS'ta istatistik toplanmaz.
 packages:
-  Firebase:
-    url: https://github.com/firebase/firebase-ios-sdk
-    majorVersion: 11.0.0
   GoogleMobileAds:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads
     majorVersion: 11.0.0
@@ -16,12 +14,9 @@ targets:
   MemurOl:
     type: application
     platform: iOS
-    # Firebase ayar dosyası depoda yok; CI gizli değişkenden Sources/ içine yazar (varsa klasörle birlikte eklenir)
     sources:
       - Sources
     dependencies:
-      - package: Firebase
-        product: FirebaseAnalytics
       - package: GoogleMobileAds
       - target: MemurOlWidget
     entitlements:
@@ -51,10 +46,6 @@ targets:
         NSFaceIDUsageDescription: "Uygulama kilidini Face ID ile açmak için kullanılır."
         # Google Mobile Ads: AdMob "Memur Ol iOS" uygulama kimliği (birimler Kopru.swift'te; Debug'da test birimleri)
         GADApplicationIdentifier: ca-app-pub-6396011409934303~6833662656
-        # Firebase Analytics: izin verilene kadar KAPALI, reklam kimliği toplanmaz
-        FIREBASE_ANALYTICS_COLLECTION_ENABLED: false
-        GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED: false
-        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS: false
         SKAdNetworkItems:
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
     settings:

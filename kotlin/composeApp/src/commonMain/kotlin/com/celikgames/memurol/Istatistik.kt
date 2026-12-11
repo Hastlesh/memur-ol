@@ -2,6 +2,8 @@ package com.celikgames.memurol
 
 /** Telefona özgü istatistik aracı (Android: Firebase Analytics). İzin yoksa hiçbir şey göndermez. */
 expect object Analitik {
+    /** iPhone'da istatistik YOK (Apple 5.1.1(iv): takip izni reddedilse de kendi izin penceremizle veri toplanıyordu) */
+    val destekli: Boolean
     fun etkin(acik: Boolean)
     fun olay(ad: String, prm: Map<String, String>)
     fun ozellik(ad: String, deger: String?)
@@ -13,10 +15,11 @@ expect object Analitik {
  * Gidenler kaba gruplardır: yaş aralığı, okul düzeyi, bölüm, il, cinsiyet, puan aralığı, ehliyet var/yok.
  */
 object Istatistik {
-    val soruldu get() = Depo.oku("istatistik") != null
-    val izin get() = Depo.oku("istatistik") == "evet"
+    val soruldu get() = !Analitik.destekli || Depo.oku("istatistik") != null
+    val izin get() = Analitik.destekli && Depo.oku("istatistik") == "evet"
 
     fun izinVer(evet: Boolean) {
+        if (!Analitik.destekli) return
         Depo.yaz("istatistik", if (evet) "evet" else "hayir")
         runCatching { Analitik.etkin(evet) }
     }

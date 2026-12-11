@@ -9,6 +9,7 @@ import com.google.firebase.analytics.FirebaseAnalytics
  * Olay adları ve parametre adları Firebase kuralına uyar: harf/rakam/alt çizgi, en çok 40 karakter.
  */
 actual object Analitik {
+    actual val destekli: Boolean = true
     private val fa get() = FirebaseAnalytics.getInstance(AndroidBaglam.ctx)
 
     actual fun etkin(acik: Boolean) {

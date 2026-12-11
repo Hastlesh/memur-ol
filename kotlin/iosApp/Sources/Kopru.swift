@@ -2,12 +2,10 @@ import UIKit
 import BackgroundTasks
 import AppTrackingTransparency
 import WidgetKit
-import FirebaseCore
-import FirebaseAnalytics
 import GoogleMobileAds
 import ComposeApp
 
-/// Kotlin'in IosKopru arayüzünün iPhone karşılığı: Firebase Analytics, Google Mobile Ads, WidgetKit, BGTaskScheduler.
+/// Kotlin'in IosKopru arayüzünün iPhone karşılığı: Google Mobile Ads (istatistik yok), WidgetKit, BGTaskScheduler.
 final class Kopru: NSObject, IosKopru {
     static let paylasilan = Kopru()
     static let GRUP = "group.com.celikgames.memurol"
@@ -23,20 +21,10 @@ final class Kopru: NSObject, IosKopru {
     private var gecis: GADInterstitialAd?
     private var reklamBasladi = false
 
-    // ---------- İstatistik (yalnız kullanıcı izin verdiyse Kotlin çağırır) ----------
-    func analitikEtkin(acik: Bool) {
-        guard FirebaseApp.app() != nil else { return }
-        Analytics.setAnalyticsCollectionEnabled(acik)
-        if !acik { Analytics.resetAnalyticsData() }
-    }
-    func analitikOlay(ad: String, prm: [String: String]) {
-        guard FirebaseApp.app() != nil else { return }
-        Analytics.logEvent(ad, parameters: prm)
-    }
-    func analitikOzellik(ad: String, deger: String?) {
-        guard FirebaseApp.app() != nil else { return }
-        Analytics.setUserProperty(deger, forName: ad)
-    }
+    // ---------- İstatistik: iPhone'da YOK (Apple 5.1.1(iv)); arayüz uyumu için boş ----------
+    func analitikEtkin(acik: Bool) {}
+    func analitikOlay(ad: String, prm: [String: String]) {}
+    func analitikOzellik(ad: String, deger: String?) {}
 
     // ---------- Reklam ----------
     /// Önce Apple'ın takip izni sorulur (iOS 14.5+ zorunlu), cevap ne olursa olsun reklamlar başlar (izin yoksa kişiselleştirilmemiş).
