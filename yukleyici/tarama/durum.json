@@ -1,5 +1,5 @@
 {
-"sonGun": "20261210",
+"sonGun": "20261211",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -799,7 +799,28 @@
 "20261210-4-13": "bursa-teknik-universitesi-rektorlugu-4-b-sozlesmeli-personel-8573aff9",
 "20261210-4-16": "karabuk-ili-safranbolu-belediye-baskanligi-ilk-defa-atanmak--ab8b4a44",
 "20261210-4-17": "nigde-ili-bozkoy-belediye-baskanligi-alim-ilani-22b25b86",
-"20261210-4-18": "nukleer-duzenleme-kurumu-nukleer-duzenleme-kurumu-personel-a-9cde0e48"
+"20261210-4-18": "nukleer-duzenleme-kurumu-nukleer-duzenleme-kurumu-personel-a-9cde0e48",
+"20261211-4-1": "alım ilanı değil",
+"20261211-4-2": "alım ilanı değil",
+"20261211-4-3": "alım ilanı değil",
+"20261211-4-4": "alım ilanı değil",
+"20261211-4-5": "alım ilanı değil",
+"20261211-4-6": "alım ilanı değil",
+"20261211-4-7": "alım ilanı değil",
+"20261211-4-8": "alım ilanı değil",
+"20261211-4-9": "alım ilanı değil",
+"20261211-4-10": "alım ilanı değil",
+"20261211-4-11": "alım ilanı değil",
+"20261211-4-12": "iptal",
+"20261211-4-16": "akademik",
+"20261211-4-17": "iptal",
+"20261211-4-19": "alım ilanı değil",
+"20261211-4-20": "akademik",
+"20261211-4-21": "alım ilanı değil",
+"20261211-4-22": "alım ilanı değil",
+"20261211-4-13": "canakkale-onsekiz-mart-universitesi-rektorlugu-sozlesmeli-pe-949e41b1",
+"20261211-4-14": "hazine-ve-maliye-bakanligi-stajyer-muhasebat-kontrolorlugu-g-2e58a645",
+"20261211-4-15": "marmara-universitesi-rektorlugu-sozlesmeli-personel-alim-ila-e66fa98e"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1489,6 +1510,38 @@
 "kurum": "Nükleer Düzenleme Kurumu: NÜKLEER DÜZENLEME KURUMU PERSONEL ALIMI GİRİŞ SINAVI İLANI GENEL AÇIKLAMALAR",
 "son": "2027-01-01",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-18.pdf"
+},
+"canakkale-onsekiz-mart-universitesi-rektorlugu-sozlesmeli-pe-949e41b1": {
+"ad": "20261211-4-13",
+"gun": "20261211",
+"anahtar": "canakkale onsekiz mart universitesi rektorlugu",
+"kurum": "Çanakkale Onsekiz Mart Üniversitesi Rektörlüğü: SÖZLEŞMELİ PERSONEL (657 SAYILI KANUNUN 4/B MADDESİ) ALIM İLANI",
+"son": "2026-12-25",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-13.pdf"
+},
+"hazine-ve-maliye-bakanligi-stajyer-muhasebat-kontrolorlugu-g-2e58a645": {
+"ad": "20261211-4-14",
+"gun": "20261211",
+"anahtar": "hazine ve maliye bakanligi",
+"kurum": "Hazine ve Maliye Bakanlığı: STAJYER MUHASEBAT KONTROLÖRLÜĞÜ GİRİŞ SINAVI İLANI",
+"son": "2027-01-09",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-14.pdf"
+},
+"marmara-universitesi-rektorlugu-sozlesmeli-personel-alim-ila-e66fa98e": {
+"ad": "20261211-4-15",
+"gun": "20261211",
+"anahtar": "marmara universitesi rektorlugu",
+"kurum": "Marmara Üniversitesi Rektörlüğü: SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2026-12-25",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-15.pdf"
+},
+"kariyer-kapisi-976153f5-4389-4e48-bbc9-15e646572b48": {
+"ad": "kk-976153f5-4389-4e48-bbc9-15e646572b48",
+"gun": "20261211",
+"anahtar": "turk isbirligi ve koordinasyon ajansi baskanligi tika",
+"kurum": "TÜRK İŞBİRLİĞİ VE KOORDİNASYON AJANSI BAŞKANLIĞI (TİKA): SÖZLEŞMELİ ALAN UZMANI ALIM İLANI",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=976153f5-4389-4e48-bbc9-15e646572b48"
 }
 },
 "notlar": [
@@ -2031,6 +2084,22 @@
 "20261126",
 "20261130",
 "20480327"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261211-4-12",
+"anahtar": "antalya belek universitesi rektorlugu",
+"tarihler": [
+"20261211"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261211-4-17",
+"anahtar": "saglik bilimleri universitesi rektorlugu",
+"tarihler": [
+"20261130"
 ]
 }
 ]
