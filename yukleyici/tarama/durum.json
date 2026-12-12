@@ -1,5 +1,5 @@
 {
-"sonGun": "20261211",
+"sonGun": "20261212",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -820,7 +820,16 @@
 "20261211-4-22": "alım ilanı değil",
 "20261211-4-13": "canakkale-onsekiz-mart-universitesi-rektorlugu-sozlesmeli-pe-949e41b1",
 "20261211-4-14": "hazine-ve-maliye-bakanligi-stajyer-muhasebat-kontrolorlugu-g-2e58a645",
-"20261211-4-15": "marmara-universitesi-rektorlugu-sozlesmeli-personel-alim-ila-e66fa98e"
+"20261211-4-15": "marmara-universitesi-rektorlugu-sozlesmeli-personel-alim-ila-e66fa98e",
+"20261212-4-2": "iptal",
+"20261212-4-3": "alım ilanı değil",
+"20261212-4-4": "iptal",
+"20261212-4-5": "alım ilanı değil",
+"20261212-4-6": "iptal",
+"20261212-4-7": "alım ilanı değil",
+"20261212-4-8": "akademik",
+"20261212-4-9": "alım ilanı değil",
+"20261212-4-1": "icisleri-bakanligi-sure-uzatim-ilani-0dad7dbe"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1542,6 +1551,14 @@
 "kurum": "TÜRK İŞBİRLİĞİ VE KOORDİNASYON AJANSI BAŞKANLIĞI (TİKA): SÖZLEŞMELİ ALAN UZMANI ALIM İLANI",
 "son": null,
 "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=976153f5-4389-4e48-bbc9-15e646572b48"
+},
+"icisleri-bakanligi-sure-uzatim-ilani-0dad7dbe": {
+"ad": "20261212-4-1",
+"gun": "20261212",
+"anahtar": "icisleri bakanligi",
+"kurum": "İçişleri Bakanlığı: SÜRE UZATIM İLANI",
+"son": "2026-12-12",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261212-4-1.pdf"
 }
 },
 "notlar": [
@@ -2100,6 +2117,45 @@
 "anahtar": "saglik bilimleri universitesi rektorlugu",
 "tarihler": [
 "20261130"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261212-4-2",
+"anahtar": "aydin adnan menderes universitesi rektorlugu",
+"tarihler": [
+"20191231"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261212-4-4",
+"anahtar": "ulastirma ve altyapi bakanligi",
+"tarihler": [
+"20260513",
+"20261204"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261212-4-6",
+"anahtar": "cevre sehircilik ve iklim degisikligi bakanligi yapi isleri genel mudurlugu",
+"tarihler": [
+"20250902",
+"20251031",
+"20260210",
+"20260215",
+"20260514",
+"20260825",
+"20260902",
+"20260918",
+"20261013",
+"20261014",
+"20261023",
+"20261106",
+"20261120",
+"20261204",
+"20261207"
 ]
 }
 ]
