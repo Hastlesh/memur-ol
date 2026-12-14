@@ -833,7 +833,19 @@
 "20261213-4-1": "alım ilanı değil",
 "20261213-4-2": "alım ilanı değil",
 "20261213-4-3": "alım ilanı değil",
-"20261213-4-4": "alım ilanı değil"
+"20261213-4-4": "alım ilanı değil",
+"20261214-4-2": "akademik",
+"20261214-4-6": "alım ilanı değil",
+"20261214-4-9": "akademik",
+"20261214-4-10": "akademik",
+"20261214-4-11": "akademik",
+"20261214-4-12": "akademik",
+"20261214-4-1": "cumhurbaskanligi-siber-guvenlik-baskanligi-sozlesmeli-4-b-pe-36c78aae",
+"20261214-4-3": "ipekyolu-kalkinma-ajansi-personel-alim-ilani-18c14aae",
+"20261214-4-4": "tarim-ve-orman-bakanligi-orman-genel-mudurlugu-2026-yili-76--2059097c",
+"20261214-4-5": "tcdd-isletmesi-genel-mudurlugu-isci-engelli-ve-eski-hukumlu--633ff772",
+"20261214-4-7": "ataturk-universitesi-rektorlugu-sozlesmeli-personel-alim-ila-dee286a0",
+"20261214-4-8": "gazi-universitesi-rektorlugu-sozlesmeli-personel-657-sayili--0001e3dd"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1563,6 +1575,54 @@
 "kurum": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ: 47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
 "son": null,
 "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=2835566c-81a9-4ce7-9e92-6a16438e075e"
+},
+"cumhurbaskanligi-siber-guvenlik-baskanligi-sozlesmeli-4-b-pe-36c78aae": {
+"ad": "20261214-4-1",
+"gun": "20261214",
+"anahtar": "cumhurbaskanligi siber guvenlik baskanligi",
+"kurum": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı: SÖZLEŞMELİ (4/B) PERSONEL ALIM İLANI",
+"son": "2026-12-26",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-1.pdf"
+},
+"ipekyolu-kalkinma-ajansi-personel-alim-ilani-18c14aae": {
+"ad": "20261214-4-3",
+"gun": "20261214",
+"anahtar": "ipekyolu kalkinma ajansi",
+"kurum": "İpekyolu Kalkınma Ajansı: PERSONEL ALIM İLANI",
+"son": "2027-01-21",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-3.pdf"
+},
+"tarim-ve-orman-bakanligi-orman-genel-mudurlugu-2026-yili-76--2059097c": {
+"ad": "20261214-4-4",
+"gun": "20261214",
+"anahtar": "tarim ve orman bakanligi orman genel mudurlugu",
+"kurum": "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğü: 2026 YILI 76 ADET SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ (SİLAHLI) ALIM İLANI",
+"son": "2026-12-29",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-4.pdf"
+},
+"tcdd-isletmesi-genel-mudurlugu-isci-engelli-ve-eski-hukumlu--633ff772": {
+"ad": "20261214-4-5",
+"gun": "20261214",
+"anahtar": "tcdd isletmesi genel mudurlugu",
+"kurum": "TCDD İşletmesi Genel Müdürlüğü: İŞÇİ (ENGELLİ VE ESKİ HÜKÜMLÜ/TMY) ALIM İLANI",
+"son": "2026-12-19",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-5.pdf"
+},
+"ataturk-universitesi-rektorlugu-sozlesmeli-personel-alim-ila-dee286a0": {
+"ad": "20261214-4-7",
+"gun": "20261214",
+"anahtar": "ataturk universitesi rektorlugu",
+"kurum": "Atatürk Üniversitesi Rektörlüğü: SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2026-12-29",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-7.pdf"
+},
+"gazi-universitesi-rektorlugu-sozlesmeli-personel-657-sayili--0001e3dd": {
+"ad": "20261214-4-8",
+"gun": "20261214",
+"anahtar": "gazi universitesi rektorlugu",
+"kurum": "Gazi Üniversitesi Rektörlüğü: SÖZLEŞMELİ PERSONEL (657 SAYILI DEVLET MEMURLARI KANUNU’NUN 4/B MADDESİ) ALIM İLANI",
+"son": "2026-12-29",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-8.pdf"
 }
 },
 "notlar": [
