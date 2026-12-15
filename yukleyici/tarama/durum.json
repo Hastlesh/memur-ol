@@ -1,5 +1,5 @@
 {
-"sonGun": "20261214",
+"sonGun": "20261215",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -845,7 +845,25 @@
 "20261214-4-4": "tarim-ve-orman-bakanligi-orman-genel-mudurlugu-2026-yili-76--2059097c",
 "20261214-4-5": "tcdd-isletmesi-genel-mudurlugu-isci-engelli-ve-eski-hukumlu--633ff772",
 "20261214-4-7": "ataturk-universitesi-rektorlugu-sozlesmeli-personel-alim-ila-dee286a0",
-"20261214-4-8": "gazi-universitesi-rektorlugu-sozlesmeli-personel-657-sayili--0001e3dd"
+"20261214-4-8": "gazi-universitesi-rektorlugu-sozlesmeli-personel-657-sayili--0001e3dd",
+"20261215-4-1": "alım ilanı değil",
+"20261215-4-3": "alım ilanı değil",
+"20261215-4-4": "alım ilanı değil",
+"20261215-4-5": "alım ilanı değil",
+"20261215-4-6": "alım ilanı değil",
+"20261215-4-7": "alım ilanı değil",
+"20261215-4-8": "alım ilanı değil",
+"20261215-4-9": "alım ilanı değil",
+"20261215-4-10": "akademik",
+"20261215-4-12": "akademik",
+"20261215-4-13": "akademik",
+"20261215-4-15": "akademik",
+"20261215-4-16": "akademik",
+"20261215-4-17": "akademik",
+"20261215-4-18": "alım ilanı değil",
+"20261215-4-2": "adalet-bakanligi-sozlesmeli-muhendis-alim-ilani-dfd77c27",
+"20261215-4-11": "hacettepe-universitesi-rektorlugu-sozlesmeli-bilisim-persone-3f797250",
+"20261215-4-14": "mardin-artuklu-universitesi-rektorlugu-4-b-sozlesmeli-person-29f91b73"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1640,13 +1658,37 @@
 "son": null,
 "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=362da3b6-7f28-42d7-abb0-fd8c9d7ceee2"
 },
-"kariyer-kapisi-53df86f7-69bf-484f-819f-3ae498355b41": {
-"ad": "kk-53df86f7-69bf-484f-819f-3ae498355b41",
-"gun": "20261214",
+"adalet-bakanligi-sozlesmeli-muhendis-alim-ilani-dfd77c27": {
+"ad": "20261215-4-2",
+"gun": "20261215",
 "anahtar": "adalet bakanligi",
-"kurum": "ADALET BAKANLIĞI: 18 SÖZLEŞMELİ MÜHENDİS ALIMI İLANI",
+"kurum": "Adalet Bakanlığı: SÖZLEŞMELİ MÜHENDİS ALIM İLANI",
+"son": "2026-12-30",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261215-4-2.pdf"
+},
+"hacettepe-universitesi-rektorlugu-sozlesmeli-bilisim-persone-3f797250": {
+"ad": "20261215-4-11",
+"gun": "20261215",
+"anahtar": "hacettepe universitesi rektorlugu",
+"kurum": "Hacettepe Üniversitesi Rektörlüğü: SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI",
+"son": "2026-12-31",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261215-4-11.pdf"
+},
+"mardin-artuklu-universitesi-rektorlugu-4-b-sozlesmeli-person-29f91b73": {
+"ad": "20261215-4-14",
+"gun": "20261215",
+"anahtar": "mardin artuklu universitesi rektorlugu",
+"kurum": "Mardin Artuklu Üniversitesi Rektörlüğü: 4/B (SÖZLEŞMELİ) PERSONEL ALIM İLANI",
+"son": "2026-12-29",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261215-4-14.pdf"
+},
+"kariyer-kapisi-80bfcf58-ee4c-42de-b2e1-55d33812395e": {
+"ad": "kk-80bfcf58-ee4c-42de-b2e1-55d33812395e",
+"gun": "20261215",
+"anahtar": "mardin artuklu universitesi rektorlugu",
+"kurum": "MARDİN ARTUKLU ÜNİVERSİTESİ REKTÖRLÜĞÜ: 4B SÖZLEŞMELİ PERSONEL ALIMII",
 "son": null,
-"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=53df86f7-69bf-484f-819f-3ae498355b41"
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=80bfcf58-ee4c-42de-b2e1-55d33812395e"
 }
 },
 "notlar": [
