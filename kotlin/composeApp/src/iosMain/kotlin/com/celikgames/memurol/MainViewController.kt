@@ -63,11 +63,8 @@ private fun gosterimHazirla() {
     }
     if (ortam("MEMUROL_ORNEK") == "1") {
         Depo.yaz("bildirim", "kapali")
-        Depo.yaz("profil", JSON.encodeToString(Profil.serializer(), Profil(
-            okul = 4, bolum = "Kamu Yönetimi", puanYok = false, puanlar = listOf(Puan("P3", "85", "2026")),
-            dogum = "1997-01-01", cinsiyet = "E", asker = "yapti", ikamet = "Ankara", ehliyet = "B", ehliyetVar = true,
-            belgeler = emptyList(), belgeSoruldu = true, boy = "175", kilo = "72", ogrenci = "degil",
-            kadrolu = "hayir", sozlesmeli = "hayir", fesih = "hayir", emekli = "hayir", genel = true,
-        )))
+        // Uygulamadaki "Örnek profille dene" ile aynı profil: inceleyenin göreceği sonuç görüntülerde de görünsün
+        // (eski Kamu Yönetimi profili güncel ilanlarda 0 uygun veriyordu)
+        Depo.yaz("profil", JSON.encodeToString(Profil.serializer(), ORNEK_PROFIL))
     }
 }

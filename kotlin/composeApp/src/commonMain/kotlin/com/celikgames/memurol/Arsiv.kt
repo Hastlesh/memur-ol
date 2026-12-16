@@ -48,13 +48,28 @@ fun aramaAnahtari(s: String): String = buildString {
 }
 
 /** "ADALET BAKANLIĞI" → "Adalet Bakanlığı" (kısaltmalar korunur) */
-private val KISALTMALAR = setOf("A.Ş.", "A.Ş", "T.C.", "PTT", "TCDD", "SGK", "TRT", "AFAD", "MEB", "TÜİK", "BOTAŞ", "TPAO", "TMO", "ÇAYKUR", "TOKİ", "DSİ", "MTA", "KİT")
+private val KISALTMALAR = setOf("A.Ş.", "A.Ş", "T.C.", "PTT", "TCDD", "SGK", "TRT", "AFAD", "MEB", "TÜİK", "BOTAŞ", "TPAO", "TMO", "ÇAYKUR", "TOKİ", "DSİ", "MTA", "KİT",
+    "GAP", "KOSGEB", "SPK", "BDDK", "EPDK", "RTÜK", "YÖK", "TBMM", "TSE", "TÜBİTAK", "ÖSYM", "DHMİ", "TEİAŞ", "TEDAŞ", "EÜAŞ",
+    "ASKİ", "İSKİ", "BUSKİ", "TİGEM", "TCMB", "MİT", "KKTC", "BİLGEM", "ASELSAN", "TÜRKSAT", "MKE", "TEMSAN", "TKİ", "TTK", "ÇEDAŞ")
 
-fun duzgunYaz(s: String): String = s.split(' ').joinToString(" ") { w ->
-    if (w in KISALTMALAR || w.startsWith("T.C.")) w
-    // Türkçe: büyük I → ı, İ → i (lowercase() bunu doğru yapmaz)
-    else buildString { for ((i, c) in w.withIndex()) append(if (i == 0) c else when (c) { 'I' -> 'ı'; 'İ' -> 'i'; else -> c.lowercaseChar() }) }
-}
+fun duzgunYaz(s: String): String =
+    // "T.C.DEVLET" gibi bitişik yazılmış öneki ayır: "T.C. Devlet"
+    s.replace(Regex("^T\\.C\\.(?=\\S)"), "T.C. ").split(' ').joinToString(" ") { w ->
+        if (w in KISALTMALAR) w
+        else if (w in BAGLACLAR) BAGLACLAR[w]!!
+        // Kelimenin ilk harfi ve "(", "-", "/" sonrası büyük kalır; gerisi Türkçe kurala göre küçülür (I → ı, İ → i)
+        else buildString {
+            var bas = true
+            for (c in w) {
+                if (!c.isLetter()) { append(c); bas = c in "(-/"; continue }
+                append(if (bas) c else when (c) { 'I' -> 'ı'; 'İ' -> 'i'; else -> c.lowercaseChar() })
+                bas = false
+            }
+        }
+    }
+
+// "İLE".lowercase() noktalı i üretir; elle yazıldı
+private val BAGLACLAR = mapOf("VE" to "ve", "İLE" to "ile", "VEYA" to "veya", "DA" to "da", "DE" to "de")
 
 object ArsivDeposu {
     private var arsiv: TabanArsiv? = null
