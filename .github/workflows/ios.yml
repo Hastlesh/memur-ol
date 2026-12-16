@@ -69,7 +69,9 @@ jobs:
           ac SIMCTL_CHILD_MEMUROL_EKRAN=rehber; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_rehber.png
           ac SIMCTL_CHILD_MEMUROL_EKRAN=takvim; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_takvim.png
           ac SIMCTL_CHILD_MEMUROL_EKRAN=pano; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_pano.png
-          ac SIMCTL_CHILD_MEMUROL_EKRAN=calisma; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_calisma.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=arsiv; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_arsiv.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=nitelik; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_nitelik.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=kaynaklar; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_kaynaklar.png
           ac SIMCTL_CHILD_MEMUROL_EKRAN=net; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_net.png
           ac SIMCTL_CHILD_MEMUROL_EKRAN=ayarlar; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_ayarlar.png
           ac SIMCTL_CHILD_MEMUROL_EKRAN=yas; xcrun simctl io "$CIHAZ" screenshot ../ekran/7_yas.png
@@ -79,6 +81,27 @@ jobs:
           echo "=== ÇALIŞIYOR MU ==="; xcrun simctl spawn "$CIHAZ" launchctl list | grep -i memurol || echo "UYGULAMA ÇALIŞMIYOR — çökmüş olabilir"
           echo "=== HATA KAYITLARI ==="; xcrun simctl spawn "$CIHAZ" log show --last 3m --style compact --predicate 'process == "MemurOl"' 2>/dev/null | grep -iE "error|fault|crash|exception|uncaught|kotlin" | head -n 60 || true
           ls -la ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i memurol || echo "çökme raporu yok"
+      - name: iPad 13" ekran görüntüleri ve çökme kontrolü
+        run: |
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -maxdepth 6 -path '*Debug-iphonesimulator/MemurOl.app' | head -1)
+          CIHAZ=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];L=[x for k,v in d.items() if 'iOS' in k for x in v if 'iPad Pro 13' in x['name']];print(L[-1]['udid'])")
+          echo "iPad: $CIHAZ"
+          xcrun simctl boot "$CIHAZ"; xcrun simctl bootstatus "$CIHAZ" -b >/dev/null
+          xcrun simctl spawn "$CIHAZ" defaults write -g AppleLanguages -array tr-TR
+          xcrun simctl spawn "$CIHAZ" defaults write -g AppleLocale -string tr_TR
+          xcrun simctl shutdown "$CIHAZ"; xcrun simctl boot "$CIHAZ"; xcrun simctl bootstatus "$CIHAZ" -b >/dev/null
+          xcrun simctl status_bar "$CIHAZ" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+          xcrun simctl install "$CIHAZ" "$APP"
+          mkdir -p ../ekran/ipad
+          ac() { xcrun simctl terminate "$CIHAZ" com.celikgames.memurol 2>/dev/null || true; env SIMCTL_CHILD_MEMUROL_GOSTERIM=1 "$@" xcrun simctl launch "$CIHAZ" com.celikgames.memurol; sleep 25; }
+          ac SIMCTL_CHILD_MEMUROL_ISTATISTIK_SORMA=1;  xcrun simctl io "$CIHAZ" screenshot ../ekran/ipad/1_karsilama.png
+          ac SIMCTL_CHILD_MEMUROL_ORNEK=1 SIMCTL_CHILD_MEMUROL_EKRAN=uygun; xcrun simctl io "$CIHAZ" screenshot ../ekran/ipad/2_sana_uygun.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=arsiv; xcrun simctl io "$CIHAZ" screenshot ../ekran/ipad/3_arsiv.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=ilanlar; xcrun simctl io "$CIHAZ" screenshot ../ekran/ipad/4_ilanlar.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=nitelik; xcrun simctl io "$CIHAZ" screenshot ../ekran/ipad/5_nitelik.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=rehber; xcrun simctl io "$CIHAZ" screenshot ../ekran/ipad/6_rehber.png
+          ac SIMCTL_CHILD_MEMUROL_EKRAN=takvim; xcrun simctl io "$CIHAZ" screenshot ../ekran/ipad/7_takvim.png
+          echo "=== iPad ÇALIŞIYOR MU ==="; xcrun simctl spawn "$CIHAZ" launchctl list | grep -i memurol || echo "UYGULAMA ÇALIŞMIYOR — çökmüş olabilir"
       - name: Ekran görüntülerini sakla
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

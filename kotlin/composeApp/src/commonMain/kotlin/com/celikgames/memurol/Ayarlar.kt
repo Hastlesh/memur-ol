@@ -140,7 +140,7 @@ private val TANITIM: List<Triple<ImageVector, String, String>> = listOf(
     Triple(Icons.Rounded.TaskAlt, "Sana uyan kadroları bul", "Okulunu, bölümünü ve KPSS puanını gir; açık ilanlardaki her kadroyu şart şart kontrol edelim."),
     Triple(Icons.Rounded.CalendarMonth, "Son günü kaçırma", "Takip ettiğin ilanların son günleri takviminde; bir gün önce ve o sabah hatırlatırız."),
     Triple(Icons.Rounded.Dashboard, "Başvurularını yönet", "Panoda takip, başvuru, sınav ve sonuçların tek yerde. Notlarını ve sınav tarihini ekle."),
-    Triple(Icons.Rounded.School, "Hazırlan", "KPSS konu takibi, odak sayacı, net hesaplayıcı, mülakat soruları ve rehberler."),
+    Triple(Icons.Rounded.Leaderboard, "Puanın nereye yeter?", "ÖSYM yerleştirmelerinden 2.900+ kadronun taban puanı, nitelik kodu çözücü, mülakat soruları ve rehberler."),
 )
 
 @Composable
@@ -174,9 +174,11 @@ fun YeniliklerPenceresi(d: UygulamaDurum) {
         title = { Text("Memur Ol $YENILIK_SURUM'de yeni", fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("Belge kasası: başvuru belgelerinin fotoğrafları yalnız telefonunda", "Uygulama kilidi: parmak izi, yüz ya da telefon şifresi",
+                listOf("Taban puan arşivi: ÖSYM yerleştirmelerinde 2.900+ kadronun en düşük ve en yüksek puanı", "Nitelik kodu çözücü: 4001, 3001, 2001… kodlar ne istiyor",
+                    "Resmî kaynaklar: Kariyer Kapısı, Resmî Gazete, ÖSYM bağlantıları", "iPad desteği",
+                    "Belge kasası: başvuru belgelerinin fotoğrafları yalnız telefonunda", "Uygulama kilidi: parmak izi, yüz ya da telefon şifresi",
                     "KPSS 2027 sınav takvimi ve memur maaşı hesaplayıcı", "Başvuru panosu: takip, başvuru, sınav ve sonuç", "Başvuru takvimi ve son günü takvime ekleme", "Süzgeçler, sıralama ve kayıtlı aramalar",
-                    "İki ilanı karşılaştırma, benzer ilanlar", "KPSS çalışma: konular, odak sayacı, yanlış defteri, kartlar",
+                    "İki ilanı karşılaştırma, benzer ilanlar",
                     "Hesaplayıcılar: yaş, net, derece-kademe, izin, boy-kilo", "Mülakat soruları, dilekçe örnekleri, belge rehberi",
                     "Birden çok profil, yedekleme, yazı boyutu ve yüksek karşıtlık").forEach { Text("• $it", fontSize = 14.sp) }
             }

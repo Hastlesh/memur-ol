@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -27,10 +28,21 @@ fun App(d: UygulamaDurum) {
       androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides
           androidx.compose.ui.unit.Density(yogunluk.density, yogunluk.fontScale * d.ek.yaziOlcek)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            // iPad / geniş ekran: içerik ortada, okunur genişlikte (telefonda etkisiz)
+            androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().widthIn(max = 760.dp)) { Icerik(d) }
+            }
+        }
+      }
+    }
+}
+
+@Composable
+private fun Icerik(d: UygulamaDurum) {
             // İlk açılış: kısa tanıtım (yeni kullanıcı). Var olan kullanıcıya bir kez "yenilikler".
             // Uygulama kilidi: açılışta telefonun parmak izi/yüz/şifre penceresi
-            if (d.ek.kilit && !d.ek.kilitAcik) { KilitEkrani(d); return@Surface }
-            if (d.profil == null && !d.ek.tanitimGoruldu) { TanitimTuru(d); return@Surface }
+            if (d.ek.kilit && !d.ek.kilitAcik) { KilitEkrani(d); return }
+            if (d.profil == null && !d.ek.tanitimGoruldu) { TanitimTuru(d); return }
             if (d.profil != null && !d.ek.yeniliklerGoruldu && !d.ornek && d.istatistikSoruldu) YeniliklerPenceresi(d)
             when (val e = d.ekran) {
                 Ekran.Karsilama -> KarsilamaEkrani(d)
@@ -42,15 +54,14 @@ fun App(d: UygulamaDurum) {
                 Ekran.NetHesap -> NetHesapEkrani(d)
                 Ekran.Karsilastir -> KarsilastirEkrani(d)
                 Ekran.Pano -> PanoEkrani(d)
-                Ekran.Calisma -> CalismaEkrani(d)
+                Ekran.TabanArsiv -> TabanArsivEkrani(d)
+                Ekran.Nitelik -> NitelikEkrani(d)
+                Ekran.Kaynaklar -> KaynaklarEkrani(d)
                 is Ekran.Hesap -> HesapEkrani(d, e.tur)
                 Ekran.Ayarlar -> AyarlarEkrani(d)
                 Ekran.Kasa -> KasaEkrani(d)
             }
             if (!d.istatistikSoruldu) IstatistikIzni(d)
-        }
-      }
-    }
 }
 
 @Composable

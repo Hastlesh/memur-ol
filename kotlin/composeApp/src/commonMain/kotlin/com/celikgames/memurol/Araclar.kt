@@ -35,16 +35,18 @@ import kotlinx.serialization.builtins.ListSerializer
 fun AraclarBolumu(d: UygulamaDurum) {
     Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Araçlar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
+        AracKart(Icons.Rounded.Leaderboard, "Taban puan arşivi", "ÖSYM yerleştirmelerinde 2.900+ kadronun en düşük ve en yüksek puanı; puanın nereye yeterdi?") { d.git(Ekran.TabanArsiv) }
+        AracKart(Icons.Rounded.QrCode, "Nitelik kodu çözücü", "Tercih kılavuzundaki 4001, 3001, 2001 gibi kodların hangi bölümü istediği.") { d.git(Ekran.Nitelik) }
         AracKart(Icons.Rounded.Dashboard, "Başvuru panom", "Takip, başvuru, sınav ve sonuçların tek yerde; notların ve sınav tarihlerin.") { d.git(Ekran.Pano) }
         AracKart(Icons.Rounded.FolderShared, "Belge kasam", "Kimlik, diploma, KPSS sonuç belgesi… fotoğrafları yalnız bu telefonda, elinin altında.") { d.git(Ekran.Kasa) }
         AracKart(Icons.Rounded.CalendarMonth, "Başvuru takvimi", "Açık ilanların son günleri ay ay; dokun, takvimine ekle.") { d.git(Ekran.Takvim) }
-        AracKart(Icons.Rounded.School, "KPSS çalışma", "Konu takibi, odak sayacı, çalışma serisi, yanlış defteri, bilgi kartları.") { d.git(Ekran.Calisma) }
         AracKart(Icons.Rounded.Calculate, "KPSS net hesaplayıcı", "Ders ders doğru-yanlışını gir, netini gör; denemelerini kaydet, gelişimini izle.") { d.git(Ekran.NetHesap) }
         var hepsi by remember { mutableStateOf(false) }
         (if (hepsi) HESAPLAYICILAR else HESAPLAYICILAR.take(2)).forEach { (k, v) ->
             AracKart(Icons.Rounded.Functions, v.first, v.second) { d.git(Ekran.Hesap(k)) }
         }
         if (!hepsi) TextButton(onClick = { hepsi = true }) { Text("Tüm hesaplayıcılar (${HESAPLAYICILAR.size})") }
+        AracKart(Icons.Rounded.VerifiedUser, "Resmî kaynaklar", "Kariyer Kapısı, Resmî Gazete, ÖSYM, e-Devlet: ilanın aslını buradan kontrol et.") { d.git(Ekran.Kaynaklar) }
     }
 }
 

@@ -47,8 +47,12 @@ sealed interface Ekran {
     data object Karsilastir : Ekran
     /** Başvuru panosu (takip → başvurdum → sınav → sonuç) */
     data object Pano : Ekran
-    /** Çalışma: konu listesi, odak sayacı, seri, yanlış defteri, bilgi kartları */
-    data object Calisma : Ekran
+    /** ÖSYM yerleştirme sonuçları: kadro kadro en düşük / en yüksek puan */
+    data object TabanArsiv : Ekran
+    /** ÖSYM tercih kılavuzu nitelik kodları */
+    data object Nitelik : Ekran
+    /** Resmî kaynak bağlantıları */
+    data object Kaynaklar : Ekran
     /** Hesaplayıcılar: yas | gecerlilik | kademe | izin | boykilo */
     data class Hesap(val tur: String) : Ekran
     /** Ayarlar: görünüm, bildirim, profiller, yedek */

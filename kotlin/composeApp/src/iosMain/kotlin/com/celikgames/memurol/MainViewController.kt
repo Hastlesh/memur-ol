@@ -19,7 +19,9 @@ fun MainViewController(kopru: IosKopru?) = ComposeUIViewController {
                 "rehber" -> { d.hedefAc(null, null, "uygun"); d.sekme = 3 }
                 "takvim" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Takvim) }
                 "pano" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Pano) }
-                "calisma" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Calisma) }
+                "calisma", "arsiv" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.TabanArsiv) }
+                "nitelik" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Nitelik) }
+                "kaynaklar" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Kaynaklar) }
                 "net" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.NetHesap) }
                 "kasa" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Kasa) }
                 "ayarlar" -> { d.hedefAc(null, null, "uygun"); d.git(Ekran.Ayarlar) }
