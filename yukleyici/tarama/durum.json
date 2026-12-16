@@ -1,5 +1,5 @@
 {
-"sonGun": "20261215",
+"sonGun": "20261216",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -863,7 +863,25 @@
 "20261215-4-18": "alım ilanı değil",
 "20261215-4-2": "adalet-bakanligi-sozlesmeli-muhendis-alim-ilani-dfd77c27",
 "20261215-4-11": "hacettepe-universitesi-rektorlugu-sozlesmeli-bilisim-persone-3f797250",
-"20261215-4-14": "mardin-artuklu-universitesi-rektorlugu-4-b-sozlesmeli-person-29f91b73"
+"20261215-4-14": "mardin-artuklu-universitesi-rektorlugu-4-b-sozlesmeli-person-29f91b73",
+"20261216-4-1": "iptal",
+"20261216-4-2": "alım ilanı değil",
+"20261216-4-3": "alım ilanı değil",
+"20261216-4-4": "alım ilanı değil",
+"20261216-4-5": "alım ilanı değil",
+"20261216-4-6": "alım ilanı değil",
+"20261216-4-7": "alım ilanı değil",
+"20261216-4-8": "alım ilanı değil",
+"20261216-4-9": "akademik",
+"20261216-4-10": "akademik",
+"20261216-4-11": "iptal",
+"20261216-4-12": "alım ilanı değil",
+"20261216-4-13": "iptal",
+"20261216-4-14": "iptal",
+"20261216-4-15": "akademik",
+"20261216-4-16": "akademik",
+"20261216-4-17": "akademik",
+"20261216-4-18": "alım ilanı değil"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -2278,6 +2296,40 @@
 "20261120",
 "20261204",
 "20261207"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261216-4-1",
+"anahtar": "milli egitim bakanligi destek hizmetleri genel mudurlugu",
+"tarihler": [
+"20260829"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261216-4-11",
+"anahtar": "bandirma onyedi eylul universitesi rektorlugu",
+"tarihler": [
+"20261203"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261216-4-13",
+"anahtar": "nigde omer halisdemir universitesi rektorlugu",
+"tarihler": [
+"20260918"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261216-4-14",
+"anahtar": "ondokuz mayis universitesi rektorlugu",
+"tarihler": [
+"20260129",
+"20260506",
+"20261030"
 ]
 }
 ]
