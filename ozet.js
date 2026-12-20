@@ -2,7 +2,9 @@
    İlan metninden kendiliğinden çıkarılır; emin olunmayan yerde boş bırakılır. */
 (function (kok) {
   'use strict';
-  const kucuk = s => String(s || '').normalize('NFC').toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim();
+  // Aynı metinler (ÖSYM kılavuzunda binlerce kez) tekrar küçültülmesin: önbellekli.
+const KUCUK_ON = new Map();
+const kucuk = s => { s = String(s || ''); let r = KUCUK_ON.get(s); if (r === undefined) { r = s.normalize('NFC').toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim(); if (KUCUK_ON.size > 60000) KUCUK_ON.clear(); KUCUK_ON.set(s, r) } return r };
 
   const TURLER = {
     memur: { ad: 'Memur', cumle: 'Devlet memuru (kadrolu) alımı.' },
@@ -116,6 +118,17 @@
   function ozetle(ilan) {
     const t = tur(ilan.ad, ilan.metin), n = kisi(ilan), y = yer(ilan.metin);
     const kurum = String(ilan.ad).split(':')[0].trim();
+    // ÖSYM tercih kılavuzu: memur ve sözleşmeli kadrolar bir arada, başvuru ÖSYM'ye tercihle.
+    // (tur 'memur' kalır: kayıtlı aramalardaki "Memur" süzgeci bu listeyi de görsün)
+    if (ilan.osym) return {
+      tur: 'memur', turAd: 'Merkezi yerleştirme', kisi: n,
+      ilanNe: `ÖSYM, ${n ? n.toLocaleString('tr-TR') + ' kişilik ' : ''}kamu kadro ve pozisyonuna KPSS puanıyla merkezi yerleştirme yapıyor. Memur ve sözleşmeli kadrolar birlikte; başvuru kuruma değil, ÖSYM'ye tercihle yapılır.`,
+      yer: "ÖSYM Aday İşlemleri (ais.osym.gov.tr) üzerinden tercih olarak", link: 'https://ais.osym.gov.tr',
+      adimlar: ['Tercihler ais.osym.gov.tr adresinden, kadronun ÖSYM kodu yazılarak yapılır (en fazla 30 tercih).',
+        'Ek sınav yoktur: ÖSYM adayları KPSS puan sırasına göre yerleştirir, sonuçları kendi sitesinde açıklar.',
+        'Yerleşen aday, kurumun istediği belgeleri kuruma teslim eder; şartı taşımayanın ataması yapılmaz.'],
+      etiketler: ['KPSS sıralaması'], ilkDefa: false
+    };
     const ilanNe = `${kurum}${n ? `, ${n.toLocaleString('tr-TR')} kişi` : ''} alıyor. ${TURLER[t].cumle}`;
     const adimlar = [];
     if (y) adimlar.push(`Başvuru ${y} yapılır.`);

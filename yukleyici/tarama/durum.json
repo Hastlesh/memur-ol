@@ -1778,6 +1778,30 @@
 "kurum": "Konya Büyükşehir Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
 "son": "2027-01-30",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261219-4-12.pdf"
+},
+"osym-kpss-2026-2-ortaogretim": {
+"ad": "osym-osym-kpss-2026-2-ortaogretim",
+"gun": "20261217",
+"anahtar": "osym kpss-2026/2 ortaogretim",
+"kurum": "Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı: 2026/2 Kamu Personeli Merkezi Yerleştirme Tercihleri – Ortaöğretim (Lise) Mezunları (184 Kadro, 568 Kişi)",
+"son": "2026-12-24",
+"url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi"
+},
+"osym-kpss-2026-2-onlisans": {
+"ad": "osym-osym-kpss-2026-2-onlisans",
+"gun": "20261217",
+"anahtar": "osym kpss-2026/2 onlisans",
+"kurum": "Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı: 2026/2 Kamu Personeli Merkezi Yerleştirme Tercihleri – Ön Lisans Mezunları (656 Kadro, 1.030 Kişi)",
+"son": "2026-12-24",
+"url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi"
+},
+"osym-kpss-2026-2-lisans": {
+"ad": "osym-osym-kpss-2026-2-lisans",
+"gun": "20261217",
+"anahtar": "osym kpss-2026/2 lisans",
+"kurum": "Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı: 2026/2 Kamu Personeli Merkezi Yerleştirme Tercihleri – Lisans Mezunları (982 Kadro, 2.180 Kişi)",
+"son": "2026-12-24",
+"url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi"
 }
 },
 "notlar": [

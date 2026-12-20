@@ -8,8 +8,11 @@
   const Il = typeof module !== 'undefined' ? require('./il.js') : kok.Il;
 
   // Bazı PDF'ler "ğ"yi "g" + işaret diye yazar; hepsi tek biçime çevrilir.
-  const kucuk = s => String(s || '').normalize('NFC').toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim();
-  const harf = s => kucuk(s).replace(/[^a-zçğıöşüâîû0-9]/g, '');
+  // Aynı metinler (ÖSYM kılavuzunda binlerce kez) tekrar küçültülmesin: önbellekli.
+const KUCUK_ON = new Map();
+const kucuk = s => { s = String(s || ''); let r = KUCUK_ON.get(s); if (r === undefined) { r = s.normalize('NFC').toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim(); if (KUCUK_ON.size > 60000) KUCUK_ON.clear(); KUCUK_ON.set(s, r) } return r };
+  const HARF_ON = new Map();
+const harf = s => { const k = String(s || ''); let r = HARF_ON.get(k); if (r === undefined) { r = kucuk(k).replace(/[^a-zçğıöşüâîû0-9]/g, ''); if (HARF_ON.size > 60000) HARF_ON.clear(); HARF_ON.set(k, r) } return r };
   const tekil = a => [...new Set(a)];
   const duz = s => String(s || '').normalize('NFC').replace(/([a-zçğıöşü])-\n(?=[a-zçğıöşü])/g, '$1').replace(/\s+/g, ' ').trim();
 
@@ -311,9 +314,17 @@
     // "Lisans düzeyinde eğitim veren kurumların herhangi birinden mezun olmak" = her bölüm
     'eğitim veren kurumların kurumlarından yükseköğretim birinden programlarından programından').split(' '));
 
+  // Şart çıkarma profile bağlı değil: aynı metin (ÖSYM kılavuzunda yüzlerce kez tekrar eden nitelikler) bir kez çözülür.
+  const CIKAR = new Map(), BILINMEYEN = new Map();
+  function cikarHizli(x) {
+    let r = CIKAR.get(x);
+    if (!r) { r = Motor.cikar(x); if (CIKAR.size > 20000) CIKAR.clear(); CIKAR.set(x, r) }
+    return r.map(s => ({ ...s }));
+  }
+
   function degerlendir(B, p, bugun = new Date()) {
     const PUAN = Motor.PUAN_OKUL;
-    const ortakHam = Motor.cikar(B.genel);
+    const ortakHam = cikarHizli(B.genel);
     const ortakTaban = tekil(ortakHam.filter(s => s.tur === 'kpss').flatMap(s => s.deger.tabanlar));
     const kok_ = ad => harf(ad.split('(')[0]).slice(0, -1);
     const adlar = tekil(B.kadrolar.map(k => kok_(k.ad))).filter(a => a.length >= 10);
@@ -337,7 +348,7 @@
       const okulSartli = /mezun|bölüm|program|fakülte|alanı|dalı/.test(kucuk(duz(k.okul)));
       const parca = [okulSartli ? k.okul : '', k.bolum, k.nitelik, k.ozel].filter(Boolean);
       const yazi = parca.map(duz).join(' ');
-      const sartlar = parca.flatMap(x => Motor.cikar(x));
+      const sartlar = parca.flatMap(x => cikarHizli(x));
 
       // 1. Okul
       let D = okullar(k.okul);
@@ -377,6 +388,8 @@
         else if (sorun === 'tur') ekle('yok', `${turler.join(' / ')} puanı ister, sende ${hepsi.map(x => x.tur).join(', ')}.`, 'puan', kaynak);
         else if (sorun === 'yilBos') ekle('bak', `${yillar.join(' / ')} KPSS ister. Profilde yıl boş.`, 'profil', kaynak, null, 'puanYil');
         else if (sorun === 'yil') ekle(yillar.length === 1 ? 'yok' : 'bak', `${yillar.join(' / ')} KPSS ister.`, 'puan', kaynak);
+        // ÖSYM merkezi yerleştirme (tercih kılavuzu): taban yok, puan sırasıyla yerleşilir.
+        else if (k.tabansiz) ekle('tamam', `${secilen.tur} puanın var (${secilen.yazi}). Taban yok, puan sırasıyla yerleşilir.`, 'puan', kaynak);
         else if (taban.length !== 1) ekle('bak', 'Taban puanı bulamadım.', 'diger', kaynak);
         else if (secilen.puan < taban[0]) ekle('yok', `En az ${taban[0]} ister, sende ${secilen.yazi}.`, 'puan', kaynak);
         else if (!turler.length) ekle('bak', 'Puan türünü bulamadım.', 'diger', kaynak);
@@ -430,14 +443,24 @@
       }
       for (const [baslik, deger] of k.diger || []) ekle('bak', `"${baslik}" sütununu oku: ${deger.slice(0, 60)}`, 'diger', deger);
       // Motorun hiç tanımadığı özel madde sessizce geçilmez.
-      for (const x of parca) {
-        for (const ham of x.split(/\n(?=\s*(?:[-•]|\d{1,2}\s?\)|[a-zçğ]\))\s*\S)/)) {
-          const m = duz(ham), n = harf(m);
-          if (n.length < 12 || /istihdam edil(ecek|ebilecek)|çalıştırılacaktır\.?$/.test(kucuk(m))) continue;
-          if (sartlar.some(s => n.includes(harf(s.cumle)) || harf(s.cumle).includes(n))) continue;
-          ekle('bak', 'Kadroya özel madde, oku.', 'diger', m);
+      // (profile bağlı değil: aynı nitelik metni için bir kez hesaplanır)
+      const bAnahtar = parca.join('\u0001');
+      let bilinmeyen = BILINMEYEN.get(bAnahtar);
+      if (!bilinmeyen) {
+        bilinmeyen = [];
+        const sh = sartlar.map(s => harf(s.cumle));
+        for (const x of parca) {
+          for (const ham of x.split(/\n(?=\s*(?:[-•]|\d{1,2}\s?\)|[a-zçğ]\))\s*\S)/)) {
+            const m = duz(ham), n = harf(m);
+            if (n.length < 12 || /istihdam edil(ecek|ebilecek)|çalıştırılacaktır\.?$/.test(kucuk(m))) continue;
+            if (sh.some(h => n.includes(h) || h.includes(n))) continue;
+            bilinmeyen.push(m);
+          }
         }
+        if (BILINMEYEN.size > 20000) BILINMEYEN.clear();
+        BILINMEYEN.set(bAnahtar, bilinmeyen);
       }
+      for (const m of bilinmeyen) ekle('bak', 'Kadroya özel madde, oku.', 'diger', m);
 
       // 5. Bu kadroyu bağlayan ortak şartlar
       const benim = kok_(k.ad);

@@ -3,7 +3,9 @@
 (function (kok) {
   'use strict';
 
-  const kucuk = s => String(s || '').normalize('NFC').toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim();
+  // Aynı metinler (ÖSYM kılavuzunda binlerce kez) tekrar küçültülmesin: önbellekli.
+const KUCUK_ON = new Map();
+const kucuk = s => { s = String(s || ''); let r = KUCUK_ON.get(s); if (r === undefined) { r = s.normalize('NFC').toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim(); if (KUCUK_ON.size > 60000) KUCUK_ON.clear(); KUCUK_ON.set(s, r) } return r };
   const sayi = s => Number(String(s).replace(',', '.'));
   const tekil = a => [...new Set(a)];
   const OKUL = { 1: 'İlköğretim', 2: 'Lise', 3: 'Ön lisans', 4: 'Lisans', 5: 'Yüksek lisans', 6: 'Doktora' };
