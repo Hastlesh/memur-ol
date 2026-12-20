@@ -1,5 +1,5 @@
 {
-"sonGun": "20261219",
+"sonGun": "20261220",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -920,7 +920,10 @@
 "20261219-4-10": "alım ilanı değil",
 "20261219-4-13": "alım ilanı değil",
 "20261219-4-11": "afyonkarahisar-ili-emirdag-belediye-baskanligi-ilk-defa-atan-df030808",
-"20261219-4-12": "konya-buyuksehir-belediye-baskanligi-ilk-defa-atanmak-uzere--75f6c618"
+"20261219-4-12": "konya-buyuksehir-belediye-baskanligi-ilk-defa-atanmak-uzere--75f6c618",
+"20261220-4-3": "akademik",
+"20261220-4-4": "alım ilanı değil",
+"20261220-4-2": "istanbul-ili-kadikoy-belediye-baskanligi-ilk-defa-atanmak-uz-158859bd"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1802,6 +1805,14 @@
 "kurum": "Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı: 2026/2 Kamu Personeli Merkezi Yerleştirme Tercihleri – Lisans Mezunları (982 Kadro, 2.180 Kişi)",
 "son": "2026-12-24",
 "url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi"
+},
+"istanbul-ili-kadikoy-belediye-baskanligi-ilk-defa-atanmak-uz-158859bd": {
+"ad": "20261220-4-2",
+"gun": "20261220",
+"anahtar": "istanbul ili kadikoy belediye baskanligi",
+"kurum": "İstanbul İli Kadıköy Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI",
+"son": "2027-03-20",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261220-4-2.pdf"
 }
 },
 "notlar": [
