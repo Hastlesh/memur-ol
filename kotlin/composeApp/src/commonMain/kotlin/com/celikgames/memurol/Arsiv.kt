@@ -29,7 +29,7 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
  */
 
 /** L lisans · O ön lisans · M ortaöğretim */
-private val DUZEY_AD = mapOf("L" to "Lisans", "O" to "Ön lisans", "M" to "Ortaöğretim")
+private val DUZEY_AD = mapOf("L" to "Lisans", "O" to "Ön lisans", "M" to "Ortaöğretim", "K" to "Özel koşul")
 private val DUZEY_PUAN = mapOf("L" to "P3", "O" to "P93", "M" to "P94")
 
 private fun okulDuzey(okul: Int?): String? = when (okul) { null -> null; 2 -> "M"; 3 -> "O"; else -> "L" }
@@ -75,6 +75,8 @@ object ArsivDeposu {
     private var arsiv: TabanArsiv? = null
     private var nitelik: Map<String, Map<String, String>>? = null
     var nitelikKaynak: String = ""; private set
+    /** Nitelik kodlarının alındığı kılavuz (ör. KPSS-2026/2) */
+    var nitelikDonem: String = ""; private set
 
     @OptIn(ExperimentalResourceApi::class)
     suspend fun arsiv(): TabanArsiv = arsiv ?: run {
@@ -95,7 +97,8 @@ object ArsivDeposu {
     suspend fun nitelikler(): Map<String, Map<String, String>> = nitelik ?: run {
         val j = Json.parseToJsonElement(Res.readBytes("files/nitelik.json").decodeToString()).jsonObject
         nitelikKaynak = j["kaynak"]?.jsonPrimitive?.content ?: ""
-        listOf("L", "O", "M").associateWith { k -> j[k]!!.jsonObject.mapValues { it.value.jsonPrimitive.content } }.also { nitelik = it }
+        nitelikDonem = j["donem"]?.jsonPrimitive?.content ?: ""
+        listOf("L", "O", "M", "K").filter { j[it] != null }.associateWith { k -> j[k]!!.jsonObject.mapValues { it.value.jsonPrimitive.content } }.also { nitelik = it }
     }
 }
 
@@ -242,14 +245,14 @@ fun NitelikEkrani(d: UygulamaDurum) {
         LazyColumn(Modifier.padding(ic).fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
                 Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Soluk("KPSS tercih kılavuzundaki kadroların yanında yazan dört haneli kodlar (ör. 4001, 3001, 2001) hangi okul/bölüm şartını istediğini gösterir. Kodu yaz ya da bölümünü ara.")
+                    Soluk("KPSS tercih kılavuzundaki kadroların yanında yazan dört haneli kodlar (ör. 4001, 3001, 2001) hangi okul/bölüm şartını; 1101, 6xxx, 7xxx gibi kodlar cinsiyet, sertifika, ehliyet ve kuruma özel şartları gösterir. Kodları yaz (birden çok kodu boşlukla ayır) ya da bölümünü ara.")
                     OutlinedTextField(ara, { ara = it.take(40) }, Modifier.fillMaxWidth(), singleLine = true,
                         leadingIcon = { Icon(Icons.Rounded.Search, null) }, placeholder = { Text("Kod (4001) ya da bölüm (hukuk)") })
                 }
             }
             item {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(listOf("L", "O", "M")) { k -> FilterChip(duzey == k, { duzey = k }, { Text(DUZEY_AD[k]!! + " (${tablo?.get(k)?.size ?: 0})") }) }
+                    items(listOf("L", "O", "M", "K").filter { tablo?.containsKey(it) ?: (it != "K") }) { k -> FilterChip(duzey == k, { duzey = k }, { Text(DUZEY_AD[k]!! + " (${tablo?.get(k)?.size ?: 0})") }) }
                 }
             }
             if (tablo == null) item { Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
@@ -269,7 +272,7 @@ fun NitelikEkrani(d: UygulamaDurum) {
             if (tablo != null && liste.isEmpty()) item { Soluk("Eşleşen kod bulunamadı.", Modifier.padding(horizontal = 20.dp)) }
             item {
                 Column(Modifier.padding(horizontal = 20.dp)) {
-                    Soluk("Kaynak: ÖSYM, KPSS-2026/1 tercih kılavuzu nitelik kodları. Kodlar her kılavuzda güncellenebilir; tercih yapmadan önce o dönemin kılavuzuna bak.")
+                    Soluk("Kaynak: ÖSYM, ${ArsivDeposu.nitelikDonem.ifEmpty { "KPSS" }} tercih kılavuzu nitelik kodları. Kodlar her kılavuzda güncellenebilir; tercih yapmadan önce o dönemin kılavuzuna bak.")
                     if (ArsivDeposu.nitelikKaynak.isNotEmpty()) TextButton(onClick = { disAc(ArsivDeposu.nitelikKaynak) }) {
                         Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text("Kılavuzu aç (osym.gov.tr)")
                     }

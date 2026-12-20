@@ -27,7 +27,7 @@ targets:
       path: Sources/Info.plist
       properties:
         CFBundleDisplayName: Memur Ol
-        CFBundleShortVersionString: "3.0"
+        CFBundleShortVersionString: "3.1"
         CFBundleVersion: "21"
         UILaunchScreen: {}
         ITSAppUsesNonExemptEncryption: false
@@ -85,7 +85,7 @@ targets:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: Memur Ol
-        CFBundleShortVersionString: "3.0"
+        CFBundleShortVersionString: "3.1"
         CFBundleVersion: "21"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
