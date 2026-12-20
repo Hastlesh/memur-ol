@@ -94,12 +94,36 @@ object ArsivDeposu {
     }
 
     @OptIn(ExperimentalResourceApi::class)
+    /** Önce siteden indirilmiş son kılavuz (varsa ve geçerliyse), yoksa uygulamayla gelen kopya. */
     suspend fun nitelikler(): Map<String, Map<String, String>> = nitelik ?: run {
-        val j = Json.parseToJsonElement(Res.readBytes("files/nitelik.json").decodeToString()).jsonObject
+        Depo.oku("nitelikJson")?.let { nitelikCoz(it) } ?: nitelikCoz(Res.readBytes("files/nitelik.json").decodeToString())!!
+    }
+
+    /**
+     * Yeni tercih kılavuzu çıkınca kodlar uygulama güncellemesi beklemeden siteden gelir
+     * (veri_osym\nitelik_yap.py → docs/nitelik.json). Değiştiyse yeni tabloyu döndürür, değişmediyse/olmadıysa null.
+     */
+    suspend fun nitelikGuncelle(): Map<String, Map<String, String>>? {
+        val metin = indir(NITELIK_ADRES)?.takeIf { it.length in 1000..3_000_000 } ?: return null
+        val eski = Depo.oku("nitelikJson")
+        if (metin == eski) return null
+        val tablo = nitelikCoz(metin) ?: return null
+        Depo.yaz("nitelikJson", metin)
+        return tablo
+    }
+
+    private fun nitelikCoz(metin: String): Map<String, Map<String, String>>? = runCatching {
+        val j = Json.parseToJsonElement(metin).jsonObject
+        val t = listOf("L", "O", "M", "K").filter { j[it] != null }.associateWith { k -> j[k]!!.jsonObject.mapValues { it.value.jsonPrimitive.content } }
+        // bozuk ya da eksik dosya eldekinin yerine geçmez
+        check(listOf("L", "O", "M").all { (t[it]?.size ?: 0) >= 20 })
         nitelikKaynak = j["kaynak"]?.jsonPrimitive?.content ?: ""
         nitelikDonem = j["donem"]?.jsonPrimitive?.content ?: ""
-        listOf("L", "O", "M", "K").filter { j[it] != null }.associateWith { k -> j[k]!!.jsonObject.mapValues { it.value.jsonPrimitive.content } }.also { nitelik = it }
-    }
+        nitelik = t
+        t
+    }.getOrNull()
+
+    private const val NITELIK_ADRES = "https://hastlesh.github.io/memur-ol/nitelik.json"
 }
 
 private fun puanYaz(p: Double): String {
@@ -224,7 +248,11 @@ private fun ArsivSatirKart(s: ArsivSatir, donem: String, benim: Double?) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NitelikEkrani(d: UygulamaDurum) {
-    val tablo by produceState<Map<String, Map<String, String>>?>(null) { value = runCatching { ArsivDeposu.nitelikler() }.getOrNull() }
+    val tablo by produceState<Map<String, Map<String, String>>?>(null) {
+        value = runCatching { ArsivDeposu.nitelikler() }.getOrNull()
+        // ekrandakini gösterirken siteden yeni kılavuz kodlarını dene
+        runCatching { ArsivDeposu.nitelikGuncelle() }.getOrNull()?.let { value = it }
+    }
     var duzey by remember { mutableStateOf(okulDuzey(d.profil?.okul) ?: "L") }
     var ara by remember { mutableStateOf("") }
     val liste = remember(tablo, duzey, ara) {
