@@ -1,5 +1,5 @@
 {
-"sonGun": "20261220",
+"sonGun": "20261221",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -923,7 +923,19 @@
 "20261219-4-12": "konya-buyuksehir-belediye-baskanligi-ilk-defa-atanmak-uzere--75f6c618",
 "20261220-4-3": "akademik",
 "20261220-4-4": "alım ilanı değil",
-"20261220-4-2": "istanbul-ili-kadikoy-belediye-baskanligi-ilk-defa-atanmak-uz-158859bd"
+"20261220-4-2": "istanbul-ili-kadikoy-belediye-baskanligi-ilk-defa-atanmak-uz-158859bd",
+"20261221-4-2": "akademik",
+"20261221-4-3": "iptal",
+"20261221-4-5": "akademik",
+"20261221-4-6": "alım ilanı değil",
+"20261221-4-7": "akademik",
+"20261221-4-8": "akademik",
+"20261221-4-11": "iptal",
+"20261221-4-14": "akademik",
+"20261221-4-1": "cumhurbaskanligi-devlet-arsivleri-baskanligi-4-b-sozlesmeli--25c29ff8",
+"20261221-4-4": "kultur-ve-turizm-bakanligi-kapadokya-alan-baskanligi-persone-ab82f2ed",
+"20261221-4-12": "tcdd-isletmesi-genel-mudurlugu-isci-alim-ilani-6f0daf80",
+"20261221-4-13": "trabzon-universitesi-rektorlugu-4-b-sozlesmeli-personel-alim-9a733cc4"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1813,6 +1825,62 @@
 "kurum": "İstanbul İli Kadıköy Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI",
 "son": "2027-03-20",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261220-4-2.pdf"
+},
+"cumhurbaskanligi-devlet-arsivleri-baskanligi-4-b-sozlesmeli--25c29ff8": {
+"ad": "20261221-4-1",
+"gun": "20261221",
+"anahtar": "cumhurbaskanligi devlet arsivleri baskanligi",
+"kurum": "Cumhurbaşkanlığı Devlet Arşivleri Başkanlığı: 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2027-01-01",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-1.pdf"
+},
+"kultur-ve-turizm-bakanligi-kapadokya-alan-baskanligi-persone-ab82f2ed": {
+"ad": "20261221-4-4",
+"gun": "20261221",
+"anahtar": "kultur ve turizm bakanligi kapadokya alan baskanligi",
+"kurum": "Kültür ve Turizm Bakanlığı Kapadokya Alan Başkanlığı: PERSONEL ALIM İLANI",
+"son": "2027-01-12",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-4.pdf"
+},
+"tcdd-isletmesi-genel-mudurlugu-isci-alim-ilani-6f0daf80": {
+"ad": "20261221-4-12",
+"gun": "20261221",
+"anahtar": "tcdd isletmesi genel mudurlugu",
+"kurum": "TCDD İşletmesi Genel Müdürlüğü: İŞÇİ ALIM İLANI",
+"son": "2026-12-26",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-12.pdf"
+},
+"trabzon-universitesi-rektorlugu-4-b-sozlesmeli-personel-alim-9a733cc4": {
+"ad": "20261221-4-13",
+"gun": "20261221",
+"anahtar": "trabzon universitesi rektorlugu",
+"kurum": "Trabzon Üniversitesi Rektörlüğü: 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2027-02-08",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-13.pdf"
+},
+"kariyer-kapisi-8ca8433e-0245-4e67-b8e2-391d25512311": {
+"ad": "kk-8ca8433e-0245-4e67-b8e2-391d25512311",
+"gun": "20261221",
+"anahtar": "turkiye cumhuriyeti devlet demiryollari isletmesi genel mudurlugu",
+"kurum": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ: 77 SÜREKLİ İŞÇİ ALIMI",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=8ca8433e-0245-4e67-b8e2-391d25512311"
+},
+"kariyer-kapisi-bb122087-4ebe-45f8-81b7-81511740466f": {
+"ad": "kk-bb122087-4ebe-45f8-81b7-81511740466f",
+"gun": "20261221",
+"anahtar": "kiyi emniyeti genel mudurlugu",
+"kurum": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ: PERSONEL ALIM İLANI (12 KİŞİLİK)",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=bb122087-4ebe-45f8-81b7-81511740466f"
+},
+"kariyer-kapisi-915adc42-fec7-44d3-8d32-e06ee2a1b327": {
+"ad": "kk-915adc42-fec7-44d3-8d32-e06ee2a1b327",
+"gun": "20261221",
+"anahtar": "devlet tiyatrolari genel mudurlugu",
+"kurum": "DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ: DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ 4/B SÖZLEŞMELİ PERSONEL ALIMI İLANI",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=915adc42-fec7-44d3-8d32-e06ee2a1b327"
 }
 },
 "notlar": [
@@ -2452,6 +2520,24 @@
 "anahtar": "necmettin erbakan universitesi rektorlugu",
 "tarihler": [
 "20261202"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261221-4-3",
+"anahtar": "izmir ekonomi universitesi rektorlugu",
+"tarihler": [
+"20261221",
+"20270104"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261221-4-11",
+"anahtar": "tarsus universitesi rektorlugu",
+"tarihler": [
+"20261221",
+"20270105"
 ]
 }
 ]
