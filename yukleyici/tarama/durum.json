@@ -964,7 +964,9 @@
 "20261223-4-9": "alım ilanı değil",
 "20261223-4-10": "alım ilanı değil",
 "20261223-4-12": "akademik",
-"20261223-4-11": "balikesir-universitesi-rektorlugu-sozlesmeli-4-b-personel-al-a9eed4c7"
+"20261223-4-11": "balikesir-universitesi-rektorlugu-sozlesmeli-4-b-personel-al-a9eed4c7",
+"20261221-4-10": "kultur-ve-turizm-bakanligi-devlet-tiyatrolari-genel-mudurlug-32ba23a3",
+"20261222-4-5": "kultur-ve-turizm-bakanligi-vakiflar-genel-mudurlugu-mufettis-f0b2a822"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1903,14 +1905,6 @@
 "son": null,
 "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=bb122087-4ebe-45f8-81b7-81511740466f"
 },
-"kariyer-kapisi-915adc42-fec7-44d3-8d32-e06ee2a1b327": {
-"ad": "kk-915adc42-fec7-44d3-8d32-e06ee2a1b327",
-"gun": "20261221",
-"anahtar": "devlet tiyatrolari genel mudurlugu",
-"kurum": "DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ: DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ 4/B SÖZLEŞMELİ PERSONEL ALIMI İLANI",
-"son": null,
-"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=915adc42-fec7-44d3-8d32-e06ee2a1b327"
-},
 "saglik-bakanligi-surekli-isci-alim-ilani-d9fbf248": {
 "ad": "20261222-4-3",
 "gun": "20261222",
@@ -1926,6 +1920,86 @@
 "kurum": "Balıkesir Üniversitesi Rektörlüğü: SÖZLEŞMELİ (4/B) PERSONEL ALIM İLANI",
 "son": "2027-01-06",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261223-4-11.pdf"
+},
+"diyanet-isleri-baskanligi-merkez-teskilatinda-munhal-bulunan-01e82b23": {
+"ad": "site-diyanet-isleri-baskanligi-merkez-teskilatinda-munhal-bulunan-01e82b23",
+"gun": "20261218",
+"anahtar": "diyanet isleri baskanligi",
+"kurum": "Diyanet İşleri Başkanlığı: 10 DİYANET İŞLERİ UZMAN YARDIMCISI ALIM İLANI",
+"son": "2026-12-28",
+"url": "https://insankaynaklari.diyanet.gov.tr/Detay/1209"
+},
+"diyanet-isleri-baskanligi-merkez-teskilatinda-munhal-bulunan-dbce5d9c": {
+"ad": "site-diyanet-isleri-baskanligi-merkez-teskilatinda-munhal-bulunan-dbce5d9c",
+"gun": "20261218",
+"anahtar": "diyanet isleri baskanligi",
+"kurum": "Diyanet İşleri Başkanlığı: 7 DİN İŞLERİ YÜKSEK KURULU UZMAN YARDIMCISI ALIM İLANI",
+"son": "2026-12-28",
+"url": "https://insankaynaklari.diyanet.gov.tr/Detay/1210"
+},
+"diyanet-isleri-baskanligi-doner-sermaye-isletme-mudurlugunde-fadc0ee6": {
+"ad": "site-diyanet-isleri-baskanligi-doner-sermaye-isletme-mudurlugunde-fadc0ee6",
+"gun": "20261218",
+"anahtar": "diyanet isleri baskanligi",
+"kurum": "Diyanet İşleri Başkanlığı: 3 MUHASEBECİ ALIM İLANI",
+"son": "2026-12-28",
+"url": "https://insankaynaklari.diyanet.gov.tr/Detay/1211"
+},
+"duyuru-pamukkale-universitesi-24-sozlesmeli-personel-alim-ilani-10565a21": {
+"ad": "sbb-duyuru-pamukkale-universitesi-24-sozlesmeli-personel-alim-ilani-10565a21",
+"gun": "20261217",
+"anahtar": "pamukkale universitesi",
+"kurum": "Pamukkale Üniversitesi: 24 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2026-12-24",
+"url": "https://kamuilan.sbb.gov.tr/"
+},
+"duyuru-doga-koruma-ve-milli-parklar-genel-mudurlugu-8-sozlesmeli-bi-3f400541": {
+"ad": "sbb-duyuru-doga-koruma-ve-milli-parklar-genel-mudurlugu-8-sozlesmeli-bi-3f400541",
+"gun": "20261217",
+"anahtar": "doga koruma ve milli parklar genel mudurlugu",
+"kurum": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü: 8 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI",
+"son": "2026-12-27",
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=5136b022-b233-438f-bba7-6bcfa2c22b13"
+},
+"duyuru-erzurum-ili-pazaryolu-belediye-baskanligi-1-memur-alim-ilani-cbd27c71": {
+"ad": "sbb-duyuru-erzurum-ili-pazaryolu-belediye-baskanligi-1-memur-alim-ilani-cbd27c71",
+"gun": "20261223",
+"anahtar": "erzurum ili pazaryolu belediye baskanligi",
+"kurum": "Erzurum İli Pazaryolu Belediye Başkanlığı: 1 MEMUR ALIM İLANI",
+"son": "2027-02-03",
+"url": "https://kamuilan.sbb.gov.tr/"
+},
+"duyuru-yozgat-ili-saraykent-belediye-baskanligi-5-itfaiye-eri-alim--07faa8a2": {
+"ad": "sbb-duyuru-yozgat-ili-saraykent-belediye-baskanligi-5-itfaiye-eri-alim--07faa8a2",
+"gun": "20261223",
+"anahtar": "yozgat ili saraykent belediye baskanligi",
+"kurum": "Yozgat İli Saraykent Belediye Başkanlığı: 5 İTFAİYE ERİ ALIM İLANI",
+"son": "2027-02-03",
+"url": "https://kamuilan.sbb.gov.tr/"
+},
+"kultur-ve-turizm-bakanligi-devlet-tiyatrolari-genel-mudurlug-32ba23a3": {
+"ad": "20261221-4-10",
+"gun": "20261221",
+"anahtar": "kultur ve turizm bakanligi devlet tiyatrolari genel mudurlugu",
+"kurum": "Kültür ve Turizm Bakanlığı Devlet Tiyatroları Genel Müdürlüğü: 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2027-01-04",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-10.pdf"
+},
+"kultur-ve-turizm-bakanligi-vakiflar-genel-mudurlugu-mufettis-f0b2a822": {
+"ad": "20261222-4-5",
+"gun": "20261222",
+"anahtar": "kultur ve turizm bakanligi vakiflar genel mudurlugu",
+"kurum": "Kültür ve Turizm Bakanlığı Vakıflar Genel Müdürlüğü: MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAVI İLANI",
+"son": "2027-01-15",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261222-4-5.pdf"
+},
+"emniyet-genel-mudurlugu-polis-akademisi-baskanligi-8-donem-p-78370096": {
+"ad": "20261220-4-1",
+"gun": "20261220",
+"anahtar": "emniyet genel mudurlugu polis akademisi baskanligi",
+"kurum": "Emniyet Genel Müdürlüğü Polis Akademisi Başkanlığı: 8. DÖNEM PAEM SİVİL KAYNAKLI ADAYLARIN GİRİŞ SINAVI İLANI",
+"son": "2026-12-28",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261220-4-1.pdf"
 }
 },
 "notlar": [

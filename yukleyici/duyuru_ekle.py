@@ -18,7 +18,7 @@ def sade(s):
 ad = f'{kurum}: {baslik}'
 kid = 'duyuru-' + sade(ad).replace(' ', '-')[:60] + '-' + hashlib.sha1(ad.encode()).hexdigest()[:8]
 metin = (f'{kurum}:\n{baslik}\n\nSon başvuru tarihi: {son}\n\n'
-         'Bu ilanın tam metni kurumun kendi sitesinde yayımlanmadı; tarih Strateji ve Bütçe Başkanlığı kamu ilanları listesinden alındı.\n'
+         'Bu ilanın tam metnini kurumun kendi sitesinde bulamadık; tarih Strateji ve Bütçe Başkanlığı kamu ilanları listesinden alındı.\n'
          'Şartlar ve kontenjanlar ilanın aslında yazıyor; başvurmadan önce aşağıdaki resmî kaynaktan oku.'
          + (f'\n\n{notu}' if notu else ''))
 kayit = {'id': kid, 'eklendi': int(time.time() * 1000), 'ad': ad, 'kaynak': kaynak, 'metin': metin, 'B': None, 'uyari': [], 'eksik': False, 'duyuru': True, 'tur': 'SBB kamu ilanı'}
