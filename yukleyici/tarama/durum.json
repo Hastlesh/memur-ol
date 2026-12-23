@@ -1,5 +1,5 @@
 {
-"sonGun": "20261222",
+"sonGun": "20261223",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -952,7 +952,19 @@
 "20261222-4-16": "alım ilanı değil",
 "20261222-4-17": "akademik",
 "20261222-4-18": "alım ilanı değil",
-"20261222-4-3": "saglik-bakanligi-surekli-isci-alim-ilani-d9fbf248"
+"20261222-4-3": "saglik-bakanligi-surekli-isci-alim-ilani-d9fbf248",
+"20261223-4-1": "alım ilanı değil",
+"20261223-4-2": "iptal",
+"20261223-4-3": "iptal",
+"20261223-4-4": "alım ilanı değil",
+"20261223-4-5": "alım ilanı değil",
+"20261223-4-6": "alım ilanı değil",
+"20261223-4-7": "alım ilanı değil",
+"20261223-4-8": "alım ilanı değil",
+"20261223-4-9": "alım ilanı değil",
+"20261223-4-10": "alım ilanı değil",
+"20261223-4-12": "akademik",
+"20261223-4-11": "balikesir-universitesi-rektorlugu-sozlesmeli-4-b-personel-al-a9eed4c7"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -1906,6 +1918,14 @@
 "kurum": "Sağlık Bakanlığı: SÜREKLİ İŞÇİ ALIM İLANI",
 "son": "2026-12-29",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261222-4-3.pdf"
+},
+"balikesir-universitesi-rektorlugu-sozlesmeli-4-b-personel-al-a9eed4c7": {
+"ad": "20261223-4-11",
+"gun": "20261223",
+"anahtar": "balikesir universitesi rektorlugu",
+"kurum": "Balıkesir Üniversitesi Rektörlüğü: SÖZLEŞMELİ (4/B) PERSONEL ALIM İLANI",
+"son": "2027-01-06",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261223-4-11.pdf"
 }
 },
 "notlar": [
@@ -2579,6 +2599,20 @@
 "anahtar": "sinop universitesi rektorlugu",
 "tarihler": [
 "20261210"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261223-4-2",
+"anahtar": "nuh naci yazgan universitesi rektorlugu",
+"tarihler": []
+},
+{
+"tur": "iptal",
+"ad": "20261223-4-3",
+"anahtar": "mersin universitesi rektorlugu",
+"tarihler": [
+"20261203"
 ]
 }
 ]
