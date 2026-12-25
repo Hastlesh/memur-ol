@@ -1,5 +1,5 @@
 {
-"sonGun": "20261224",
+"sonGun": "20261225",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -983,7 +983,31 @@
 "20261224-4-16": "akademik",
 "20261224-4-17": "alım ilanı değil",
 "20261224-4-13": "samsun-universitesi-rektorlugu-4-b-sozlesmeli-personel-alim--973fc3f2",
-"20261224-4-15": "ankara-haci-bayram-veli-universitesi-rektorlugu-sozlesmeli-p-d078c076"
+"20261224-4-15": "ankara-haci-bayram-veli-universitesi-rektorlugu-sozlesmeli-p-d078c076",
+"20261225-4-1": "alım ilanı değil",
+"20261225-4-2": "alım ilanı değil",
+"20261225-4-3": "alım ilanı değil",
+"20261225-4-4": "alım ilanı değil",
+"20261225-4-5": "alım ilanı değil",
+"20261225-4-6": "alım ilanı değil",
+"20261225-4-12": "iptal",
+"20261225-4-14": "akademik",
+"20261225-4-15": "akademik",
+"20261225-4-16": "alım ilanı değil",
+"20261225-4-17": "akademik",
+"20261225-4-18": "akademik",
+"20261225-4-19": "alım ilanı değil",
+"20261225-4-20": "iptal",
+"20261225-4-21": "alım ilanı değil",
+"20261225-4-22": "alım ilanı değil",
+"20261225-4-23": "akademik",
+"20261225-4-24": "akademik",
+"20261225-4-25": "alım ilanı değil",
+"20261225-4-26": "alım ilanı değil",
+"20261225-4-7": "icisleri-bakanligi-edilmek-uzere-06-07-mayis-2027-tarihleri--c74f176a",
+"20261225-4-8": "icisleri-bakanligi-stajyer-kontrolor-giris-sozlu-sinav-ilani-914c76fe",
+"20261225-4-9": "icisleri-bakanligi-giris-sozlu-sinav-ilani-c54afc3e",
+"20261225-4-13": "sirnak-universitesi-rektorlugu-sozlesmeli-657-s-k-4-b-person-bd52a733"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -2041,6 +2065,62 @@
 "kurum": "ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI: Çevre ve Şehircilik Uzman Yardımcılığı  Alım İlanı",
 "son": null,
 "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=88db3d6e-8827-4688-aa8d-332879fe9549"
+},
+"icisleri-bakanligi-edilmek-uzere-06-07-mayis-2027-tarihleri--c74f176a": {
+"ad": "20261225-4-7",
+"gun": "20261225",
+"anahtar": "icisleri bakanligi",
+"kurum": "İçişleri Bakanlığı: edilmek üzere 06-07 Mayıs 2027 tarihleri arasında Ankara’da giriş (sözlü) sınavı yapılacaktır.",
+"son": "2027-04-03",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261225-4-7.pdf"
+},
+"icisleri-bakanligi-stajyer-kontrolor-giris-sozlu-sinav-ilani-914c76fe": {
+"ad": "20261225-4-8",
+"gun": "20261225",
+"anahtar": "icisleri bakanligi",
+"kurum": "İçişleri Bakanlığı: STAJYER KONTROLÖR GİRİŞ (SÖZLÜ) SINAV İLANI",
+"son": "2027-03-27",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261225-4-8.pdf"
+},
+"icisleri-bakanligi-giris-sozlu-sinav-ilani-c54afc3e": {
+"ad": "20261225-4-9",
+"gun": "20261225",
+"anahtar": "icisleri bakanligi",
+"kurum": "İçişleri Bakanlığı: GİRİŞ (SÖZLÜ) SINAV İLANI",
+"son": "2027-04-03",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261225-4-9.pdf"
+},
+"sirnak-universitesi-rektorlugu-sozlesmeli-657-s-k-4-b-person-bd52a733": {
+"ad": "20261225-4-13",
+"gun": "20261225",
+"anahtar": "sirnak universitesi rektorlugu",
+"kurum": "Şırnak Üniversitesi Rektörlüğü: SÖZLEŞMELİ (657 S.K. 4/B) PERSONEL ALIM İLANI",
+"son": "2027-01-11",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261225-4-13.pdf"
+},
+"kariyer-kapisi-e158058d-46df-47ab-9964-82895bb858f9": {
+"ad": "kk-e158058d-46df-47ab-9964-82895bb858f9",
+"gun": "20261225",
+"anahtar": "devlet hava meydanlari isletmesi genel mudurlugu",
+"kurum": "DEVLET HAVA MEYDANLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ: DHMİ - STAJYER HAVA TRAFİK KONTROLÖRÜ VE ASİSTAN HAVA TRAFİK KONTROLÖRÜ ALIM İLANI (ARALIK 2026)",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=e158058d-46df-47ab-9964-82895bb858f9"
+},
+"kariyer-kapisi-e2d24671-a4dc-414a-9e13-b3d048d1c770": {
+"ad": "kk-e2d24671-a4dc-414a-9e13-b3d048d1c770",
+"gun": "20261225",
+"anahtar": "devlet hava meydanlari isletmesi genel mudurlugu",
+"kurum": "DEVLET HAVA MEYDANLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ: ARFF MEMURU ALIM İLANI (2026)",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=e2d24671-a4dc-414a-9e13-b3d048d1c770"
+},
+"kariyer-kapisi-1606f1a2-d08b-4b51-8414-052dd4924818": {
+"ad": "kk-1606f1a2-d08b-4b51-8414-052dd4924818",
+"gun": "20261225",
+"anahtar": "kultur ve turizm bakanligi",
+"kurum": "KÜLTÜR VE TURİZM BAKANLIĞI: KÜLTÜR VE TURİZM BAKANLIĞI DÖNER SERMAYE İŞLETMESİ MERKEZ MÜDÜRLÜĞÜ 7 SÖZLEŞMELİ PERSONEL ALIMI HAKKINDA DUYURU",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=1606f1a2-d08b-4b51-8414-052dd4924818"
 }
 },
 "notlar": [
@@ -2749,6 +2829,22 @@
 "20261127",
 "20261202",
 "20261216"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261225-4-12",
+"anahtar": "milli savunma universitesi rektorlugu",
+"tarihler": []
+},
+{
+"tur": "iptal",
+"ad": "20261225-4-20",
+"anahtar": "cevre sehircilik ve iklim degisikligi bakanligi yapi isleri genel mudurlugu",
+"tarihler": [
+"20251223",
+"20261007",
+"20261217"
 ]
 }
 ]
