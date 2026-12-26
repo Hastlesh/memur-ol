@@ -1,5 +1,5 @@
 {
-"sonGun": "20261225",
+"sonGun": "20261226",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -1007,7 +1007,23 @@
 "20261225-4-7": "icisleri-bakanligi-edilmek-uzere-06-07-mayis-2027-tarihleri--c74f176a",
 "20261225-4-8": "icisleri-bakanligi-stajyer-kontrolor-giris-sozlu-sinav-ilani-914c76fe",
 "20261225-4-9": "icisleri-bakanligi-giris-sozlu-sinav-ilani-c54afc3e",
-"20261225-4-13": "sirnak-universitesi-rektorlugu-sozlesmeli-657-s-k-4-b-person-bd52a733"
+"20261225-4-13": "sirnak-universitesi-rektorlugu-sozlesmeli-657-s-k-4-b-person-bd52a733",
+"20261226-4-1": "alım ilanı değil",
+"20261226-4-2": "alım ilanı değil",
+"20261226-4-3": "alım ilanı değil",
+"20261226-4-4": "alım ilanı değil",
+"20261226-4-5": "alım ilanı değil",
+"20261226-4-6": "alım ilanı değil",
+"20261226-4-7": "akademik",
+"20261226-4-8": "alım ilanı değil",
+"20261226-4-9": "alım ilanı değil",
+"20261226-4-10": "akademik",
+"20261226-4-14": "akademik",
+"20261226-4-15": "iptal",
+"20261226-4-16": "alım ilanı değil",
+"20261226-4-11": "erzurum-ili-pazaryolu-belediye-baskanligi-ilk-defa-atanmak-u-ff7f821f",
+"20261226-4-12": "izmir-ili-dikili-belediye-baskanligi-ilk-defa-atanmak-uzere--f1a46b8f",
+"20261226-4-13": "tekirdag-buyuksehir-belediye-baskanligi-ilk-defa-atanmak-uze-b15e4225"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -2097,6 +2113,30 @@
 "kurum": "KÜLTÜR VE TURİZM BAKANLIĞI: KÜLTÜR VE TURİZM BAKANLIĞI DÖNER SERMAYE İŞLETMESİ MERKEZ MÜDÜRLÜĞÜ 7 SÖZLEŞMELİ PERSONEL ALIMI HAKKINDA DUYURU",
 "son": null,
 "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=1606f1a2-d08b-4b51-8414-052dd4924818"
+},
+"erzurum-ili-pazaryolu-belediye-baskanligi-ilk-defa-atanmak-u-ff7f821f": {
+"ad": "20261226-4-11",
+"gun": "20261226",
+"anahtar": "erzurum ili pazaryolu belediye baskanligi",
+"kurum": "Erzurum İli Pazaryolu Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+"son": "2027-02-04",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261226-4-11.pdf"
+},
+"izmir-ili-dikili-belediye-baskanligi-ilk-defa-atanmak-uzere--f1a46b8f": {
+"ad": "20261226-4-12",
+"gun": "20261226",
+"anahtar": "izmir ili dikili belediye baskanligi",
+"kurum": "İzmir İli Dikili Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+"son": "2027-02-11",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261226-4-12.pdf"
+},
+"tekirdag-buyuksehir-belediye-baskanligi-ilk-defa-atanmak-uze-b15e4225": {
+"ad": "20261226-4-13",
+"gun": "20261226",
+"anahtar": "tekirdag buyuksehir belediye baskanligi",
+"kurum": "Tekirdağ Büyükşehir Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+"son": "2027-02-06",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261226-4-13.pdf"
 }
 },
 "notlar": [
@@ -2822,6 +2862,12 @@
 "20261007",
 "20261217"
 ]
+},
+{
+"tur": "iptal",
+"ad": "20261226-4-15",
+"anahtar": "konya teknik universitesi rektorlugu",
+"tarihler": []
 }
 ]
 }
