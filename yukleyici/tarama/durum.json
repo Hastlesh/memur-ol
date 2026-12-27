@@ -1,5 +1,5 @@
 {
-"sonGun": "20261226",
+"sonGun": "20261227",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -1023,7 +1023,16 @@
 "20261226-4-16": "alım ilanı değil",
 "20261226-4-11": "erzurum-ili-pazaryolu-belediye-baskanligi-ilk-defa-atanmak-u-ff7f821f",
 "20261226-4-12": "izmir-ili-dikili-belediye-baskanligi-ilk-defa-atanmak-uzere--f1a46b8f",
-"20261226-4-13": "tekirdag-buyuksehir-belediye-baskanligi-ilk-defa-atanmak-uze-b15e4225"
+"20261226-4-13": "tekirdag-buyuksehir-belediye-baskanligi-ilk-defa-atanmak-uze-b15e4225",
+"20261227-4-1": "alım ilanı değil",
+"20261227-4-2": "alım ilanı değil",
+"20261227-4-3": "alım ilanı değil",
+"20261227-4-4": "alım ilanı değil",
+"20261227-4-5": "alım ilanı değil",
+"20261227-4-9": "alım ilanı değil",
+"20261227-4-6": "bilecik-il-ozel-idaresi-ilk-defa-atanmak-uzere-sozlesmeli-pe-8a619d2f",
+"20261227-4-7": "rize-ili-pazar-belediye-baskanligi-ilk-defa-atanmak-uzere-so-e85cedc0",
+"20261227-4-8": "yozgat-ili-saraykent-belediye-baskanligi-ilk-defa-atanmak-uz-142b132f"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -2137,6 +2146,30 @@
 "kurum": "Tekirdağ Büyükşehir Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
 "son": "2027-02-06",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261226-4-13.pdf"
+},
+"bilecik-il-ozel-idaresi-ilk-defa-atanmak-uzere-sozlesmeli-pe-8a619d2f": {
+"ad": "20261227-4-6",
+"gun": "20261227",
+"anahtar": "bilecik il ozel idaresi",
+"kurum": "Bilecik İl Özel İdaresi: İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2027-02-13",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261227-4-6.pdf"
+},
+"rize-ili-pazar-belediye-baskanligi-ilk-defa-atanmak-uzere-so-e85cedc0": {
+"ad": "20261227-4-7",
+"gun": "20261227",
+"anahtar": "rize ili pazar belediye baskanligi",
+"kurum": "Rize İli Pazar Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2027-01-30",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261227-4-7.pdf"
+},
+"yozgat-ili-saraykent-belediye-baskanligi-ilk-defa-atanmak-uz-142b132f": {
+"ad": "20261227-4-8",
+"gun": "20261227",
+"anahtar": "yozgat ili saraykent belediye baskanligi",
+"kurum": "Yozgat İli Saraykent Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE İTFAİYE ERİ ALIM İLANI",
+"son": "2027-02-04",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261227-4-8.pdf"
 }
 },
 "notlar": [
