@@ -1,5 +1,5 @@
 {
-"sonGun": "20261227",
+"sonGun": "20261228",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -1032,7 +1032,12 @@
 "20261227-4-9": "alım ilanı değil",
 "20261227-4-6": "bilecik-il-ozel-idaresi-ilk-defa-atanmak-uzere-sozlesmeli-pe-8a619d2f",
 "20261227-4-7": "rize-ili-pazar-belediye-baskanligi-ilk-defa-atanmak-uzere-so-e85cedc0",
-"20261227-4-8": "yozgat-ili-saraykent-belediye-baskanligi-ilk-defa-atanmak-uz-142b132f"
+"20261227-4-8": "yozgat-ili-saraykent-belediye-baskanligi-ilk-defa-atanmak-uz-142b132f",
+"20261228-4-2": "akademik",
+"20261228-4-5": "akademik",
+"20261228-4-6": "akademik",
+"20261228-4-7": "iptal",
+"20261228-4-4": "hakkari-universitesi-rektorlugu-b53ed9c7"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -2162,6 +2167,30 @@
 "kurum": "Yozgat İli Saraykent Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE İTFAİYE ERİ ALIM İLANI",
 "son": "2027-02-04",
 "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261227-4-8.pdf"
+},
+"hakkari-universitesi-rektorlugu-b53ed9c7": {
+"ad": "20261228-4-4",
+"gun": "20261228",
+"anahtar": "hakkari universitesi rektorlugu",
+"kurum": "Hakkari Üniversitesi Rektörlüğü:",
+"son": "2026-12-29",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-4.pdf"
+},
+"kariyer-kapisi-9758d0b6-8dd1-4173-8648-1ca2ea23c417": {
+"ad": "kk-9758d0b6-8dd1-4173-8648-1ca2ea23c417",
+"gun": "20261228",
+"anahtar": "kiyi emniyeti genel mudurlugu",
+"kurum": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ: 96 KİŞİLİK PERSONEL ALIM İLANI",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=9758d0b6-8dd1-4173-8648-1ca2ea23c417"
+},
+"kariyer-kapisi-48df0491-e4f8-4aaf-9857-a1a516d074f2": {
+"ad": "kk-48df0491-e4f8-4aaf-9857-a1a516d074f2",
+"gun": "20261228",
+"anahtar": "gebze teknik universitesi rektorlugu",
+"kurum": "GEBZE TEKNİK ÜNİVERSİTESİ REKTÖRLÜĞÜ: SÖZLEŞMELİ PERSONEL ALIMI İLANI 2026/02",
+"son": null,
+"url": "https://kariyerkapisi.gov.tr/IlanDetay?i=48df0491-e4f8-4aaf-9857-a1a516d074f2"
 }
 },
 "notlar": [
@@ -2893,6 +2922,20 @@
 "ad": "20261226-4-15",
 "anahtar": "konya teknik universitesi rektorlugu",
 "tarihler": []
+},
+{
+"tur": "iptal",
+"ad": "20261228-4-7",
+"anahtar": "mersin universitesi rektorlugu",
+"tarihler": [
+"20160210",
+"20240315",
+"20261228",
+"20270111",
+"20270118",
+"20270125",
+"20270201"
+]
 }
 ]
 }
