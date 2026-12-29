@@ -1,5 +1,5 @@
 {
-"sonGun": "20261228",
+"sonGun": "20261229",
 "islenen": {
 "20261117-4-2": "duzeltme (yüklü HMB ilanına zaten eklendi)",
 "20261010-4-1": "alım ilanı değil",
@@ -1037,7 +1037,29 @@
 "20261228-4-5": "akademik",
 "20261228-4-6": "akademik",
 "20261228-4-7": "iptal",
-"20261228-4-4": "hakkari-universitesi-rektorlugu-b53ed9c7"
+"20261228-4-4": "hakkari-universitesi-rektorlugu-b53ed9c7",
+"20261229-4-2": "alım ilanı değil",
+"20261229-4-5": "akademik",
+"20261229-4-6": "iptal",
+"20261229-4-7": "iptal",
+"20261229-4-8": "alım ilanı değil",
+"20261229-4-9": "alım ilanı değil",
+"20261229-4-10": "akademik",
+"20261229-4-11": "akademik",
+"20261229-4-12": "akademik",
+"20261229-4-13": "akademik",
+"20261229-4-15": "alım ilanı değil",
+"20261229-4-16": "akademik",
+"20261229-4-17": "akademik",
+"20261229-4-18": "alım ilanı değil",
+"20261229-4-19": "iptal",
+"20261229-4-20": "akademik",
+"20261229-4-21": "akademik",
+"20261229-4-22": "akademik",
+"20261229-4-23": "alım ilanı değil",
+"20261229-4-1": "cumhurbaskanligi-milli-saraylar-idaresi-baskanligi-milli-sar-da9519a0",
+"20261229-4-3": "hazine-ve-maliye-bakanligi-hazine-ve-maliye-uzman-yardimcili-0d8c8bb7",
+"20261229-4-14": "yozgat-ili-candir-belediye-baskanligi-ilk-defa-atanmak-uzere-0c9150a2"
 },
 "yuklu": {
 "adalet-bakanligi-adli-tip-kurumu-baskanligi-sozlesmeli-perso-e4691169": {
@@ -2183,6 +2205,30 @@
 "kurum": "GEBZE TEKNİK ÜNİVERSİTESİ REKTÖRLÜĞÜ: SÖZLEŞMELİ PERSONEL ALIMI İLANI 2026/02",
 "son": null,
 "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=48df0491-e4f8-4aaf-9857-a1a516d074f2"
+},
+"cumhurbaskanligi-milli-saraylar-idaresi-baskanligi-milli-sar-da9519a0": {
+"ad": "20261229-4-1",
+"gun": "20261229",
+"anahtar": "cumhurbaskanligi milli saraylar idaresi baskanligi",
+"kurum": "Cumhurbaşkanlığı Milli Saraylar İdaresi Başkanlığı: MİLLİ SARAYLAR UZMAN YARDIMCILIĞI GİRİŞ SINAVI İLANI A-SINAVA İLİŞKİN BİLGİLER",
+"son": "2027-02-01",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261229-4-1.pdf"
+},
+"hazine-ve-maliye-bakanligi-hazine-ve-maliye-uzman-yardimcili-0d8c8bb7": {
+"ad": "20261229-4-3",
+"gun": "20261229",
+"anahtar": "hazine ve maliye bakanligi",
+"kurum": "Hazine ve Maliye Bakanlığı: HAZİNE VE MALİYE UZMAN YARDIMCILIĞI GİRİŞ SINAVI İLANI",
+"son": "2027-01-23",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261229-4-3.pdf"
+},
+"yozgat-ili-candir-belediye-baskanligi-ilk-defa-atanmak-uzere-0c9150a2": {
+"ad": "20261229-4-14",
+"gun": "20261229",
+"anahtar": "yozgat ili candir belediye baskanligi",
+"kurum": "Yozgat İli Çandır Belediye Başkanlığı: İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
+"son": "2027-02-05",
+"url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261229-4-14.pdf"
 }
 },
 "notlar": [
@@ -2927,6 +2973,33 @@
 "20270118",
 "20270125",
 "20270201"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261229-4-6",
+"anahtar": "saglik bilimleri universitesi rektorlugu",
+"tarihler": [
+"20261223"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261229-4-7",
+"anahtar": "saglik bakanligi halk sagligi genel mudurlugu",
+"tarihler": [
+"20260729",
+"20261105",
+"20261222"
+]
+},
+{
+"tur": "iptal",
+"ad": "20261229-4-19",
+"anahtar": "bilecik seyh edebali universitesi rektor",
+"tarihler": [
+"20261229",
+"20270112"
 ]
 }
 ]
